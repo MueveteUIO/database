@@ -1,4 +1,5 @@
-"""Checks data/transit_uio.json: fails if the app could not use it.
+"""Checks data/transit_uio.json and the streets around its stops
+(data/walk_uio.bin): fails if the app could not use them.
 
     python -I tools/check.py [transit.json]
 
@@ -34,6 +35,55 @@ def off(p, pts):
         t = 0 if n == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n))
         best = min(best, math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy))
     return best
+
+
+def streets(raw, stops):
+    """What is wrong with the streets file (format in build_walk.py)."""
+    if raw[:5] != b"WALK\x01":
+        return ["walk_uio.bin: no es un archivo de calles"]
+    at = 5
+
+    def number():
+        nonlocal at
+        v = shift = 0
+        while True:
+            b = raw[at]
+            at += 1
+            v |= (b & 127) << shift
+            if b < 128:
+                return v
+            shift += 7
+
+    def signed():
+        v = number()
+        return v >> 1 if v % 2 == 0 else -(v >> 1) - 1
+
+    size = number()
+    at += size  # the date
+    nodes, edges = number(), number()
+    bad, lat, lng, high, cells = [], 0, 0, 0, collections.defaultdict(list)
+    for _ in range(nodes):
+        lat, lng, high = lat + signed(), lng + signed(), high + signed()
+        cells[lat // 200, lng // 200].append((lat, lng))
+        if not 5000 < high < 50000:  # decimetres above the sea
+            bad.append(f"walk_uio.bin: altura {high / 10} m")
+    a = 0
+    for _ in range(edges):
+        a += number()
+        b = a + signed()
+        if not (a < nodes and 0 <= b < nodes) or number() > 3:
+            return bad + ["walk_uio.bin: un tramo no tiene sentido"]
+        for _ in range(2 * number()):
+            signed()
+    if at != len(raw):
+        bad.append(f"walk_uio.bin: sobran {len(raw) - at} bytes")
+    for s in stops:  # a new stop needs the file built again
+        y, x = round(s["lat"] * 1e5), round(s["lng"] * 1e5)
+        if not any(math.hypot(p - y, q - x) < 200 for i in (-1, 0, 1) for j in (-1, 0, 1)
+                   for p, q in cells.get((y // 200 + i, x // 200 + j), ())):
+            bad.append(f"{s['id']}: sin calles cerca; repite build_walk.py")
+    print(f"{nodes} esquinas y {edges} tramos de calle")
+    return bad
 
 
 def main(path):
@@ -101,6 +151,8 @@ def main(path):
     for f in d["fares"]:
         if f["mode"] not in MODES:
             bad.append(f"tarifa de {f['mode']}")
+
+    bad += streets(DATA.with_name("walk_uio.bin").read_bytes(), d["stops"])
 
     count = collections.Counter(l["mode"] for l in d["lines"])
     back = sum("returnShape" in l for l in d["lines"])

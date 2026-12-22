@@ -32,10 +32,16 @@ scripts/db psql
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de
   python -I tools/update_lines.py calles.json --write
   python -I tools/name_stops.py calles.json --write
+  python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
   python -I tools/check.py
   ```
 
   Solo hace falta Python 3. Repetirlo con el mismo mapa da el mismo archivo.
+- **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
+  con su altura, para que la app calcule caminatas reales sin conexión. `relieve`
+  es una carpeta con los
+  [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito
+  (`terrarium`, zoom 13, `13_<x>_<y>.png`). Si cambian las paradas, se rehace.
 - El orden entre repositorios es siempre base de datos → API → clientes.
 
 ## ¿El bus está pasando?

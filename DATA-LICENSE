@@ -5,3 +5,6 @@ Contienen información de OpenStreetMap, © colaboradores de OpenStreetMap
 (https://www.openstreetmap.org/copyright). Se puede copiar, modificar y
 distribuir esta base citando a OpenStreetMap y a MuéveteUIO, y manteniendo la
 misma licencia en las bases derivadas.
+
+Las alturas de data/walk_uio.bin vienen de SRTM: SRTM data courtesy of the U.S.
+Geological Survey (https://registry.opendata.aws/terrain-tiles/).
