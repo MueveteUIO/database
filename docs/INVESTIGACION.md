@@ -1,0 +1,325 @@
+# Investigación de la red
+
+Cómo se levantó la red de Quito, de noviembre a diciembre de 2026. Los números de
+las secciones 1 a 4 son de la primera versión; los vigentes están en
+`data/transit_uio.json` (110 líneas, 899 paradas).
+
+Regla: lo que no está en una fuente oficial o en OpenStreetMap se marca como
+aproximado o por verificar.
+
+## 0. Qué cambia el 1 de enero de 2027
+
+Leído en prensa el 21 de diciembre de 2026, no en el texto oficial de la ordenanza.
+
+| Tema | Estado |
+| --- | --- |
+| Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**. Aprobado el 8 de septiembre y confirmado el 11 de diciembre. |
+| Buses eléctricos | USD 0,45 en el borrador de julio; sin confirmar en el texto aprobado. |
+| Discapacidad | Los medios se contradicen (0,20 o eliminada). En la Corte Constitucional desde septiembre. |
+| Metro | Sin fuente para 2027. |
+| Contratos | Los de más de 3.000 buses vencen ese día; el Municipio anunció una prórroga de un año. |
+| GPS de flota (SAE) e información al usuario (SIU) | Previstos para el 31 de diciembre de 2026. No hay GTFS ni GPS público. |
+
+Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retrasos-de-transportistas-municipio-confirma-subida-de-pasaje-el-1-de-enero-20261211-0034.html),
+[Primicias, contratos](https://www.primicias.ec/quito/contratos-buses-alza-pasajes-permisos-operacion-controles-139221/),
+[Primicias, ordenanza](https://www.primicias.ec/quito/pasaje-tarifa-buses-transportistas-municipio-ordenanza-128581/),
+[Expreso](https://www.expreso.ec/quito/alza-pasaje-quito-trae-nuevos-controles-tecnologia-operadoras-buses-295623.html),
+[Extra](https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html).
+
+## 1. Resumen
+
+- El dataset contiene **463 paradas** y **32 líneas** (1 Metro, 3 Trolebús, 4 Ecovía, 2 corredores, 9 alimentadores, 7 buses urbanos, 6 interparroquiales). Cubre de Calderón/Carapungo (norte) a Guamaní (sur), con enlaces a Los Chillos (Conocoto, Selva Alegre, La Salle–Los Cuarteles) y a Cumbayá/Tumbaco/Pifo.
+- **Geometría y paradas**: se tomaron de las relaciones de transporte de **OpenStreetMap** (API oficial `api.openstreetmap.org/api/0.6/relation/{id}/full` y Overpass API). Las 15 estaciones del Metro, los circuitos del Trolebús, la Ecovía y los corredores salen de relaciones OSM PTv2 con paradas ordenadas.
+- **18 líneas `verified: true`** (paradas y trazado tomados de OSM). **14 líneas `verified: false`**: su relación OSM tiene trazado pero no lista paradas (importación masiva de 2019), así que las paradas se **infirieron** (nodos OSM `highway=bus_stop` a ≤ 25 m del trazado y separados ≥ 300 m).
+- **Tarifas 2026**: bus urbano, Trolebús, Ecovía y corredores **USD 0,35** (reducida 0,17; discapacidad 0,10). Metro **USD 0,45** (reducida 0,22; discapacidad 0,10). Algunos medios dan 0,35 para el Metro, así que este valor está por verificar. **No existe tarifa integrada vigente** Metro↔Trole/Ecovía; desde el 1-abr-2026 sólo hay **medio de pago unificado** (Tarjeta Ciudad, SIR). El pasaje urbano sube a **0,40 desde el 1-ene-2027** (aprobado el 8-sep-2026, con condiciones).
+- **Caso de referencia** (CC El Recreo → EPN): hay paradas a menos de 210 m del origen (Trolebús, Ecovía, Metro) y a menos de 300 m del destino (Ecovía E1 "De Las Universidades"; interparroquiales Vingala y Libertadores del Valle). El Metro El Ejido queda a 909 m de la EPN. Ver §4.
+- **Recomendación de mapas**: para el prototipo, `flutter_map` con teselas raster OSM/CARTO (sin API key). Para producción, MapLibre (`maplibre_gl`) con teselas vectoriales propias (Protomaps/OpenMapTiles) o MapTiler, un backend GTFS y OpenTripPlanner 2 (RAPTOR).
+
+---
+
+## 2. Red de transporte de Quito 2026 (por modo)
+
+### 2.1 Metro de Quito – Línea 1 (EPMMQ)
+- **15 estaciones**, de sur a norte: Quitumbe, Morán Valverde, Solanda, Cardenal de la Torre (El Calzado), El Recreo, La Magdalena, San Francisco, La Alameda, El Ejido, Universidad Central, La Pradera, La Carolina, Iñaquito, Jipijapa y El Labrador. Coordenadas tomadas de la relación OSM [10121322](https://www.openstreetmap.org/relation/10121322) (nodos `stop`). Longitud del trazado: 21,4 km.
+- **Horario** (Expreso, jun-2026): de lunes a viernes 05:30–23:00, sábados 07:00–23:00, domingos y feriados 07:00–22:00.
+- **Frecuencia**: unos 5 min en hora pico y 8 min en valle. No es un dato oficial: en abril de 2026 hubo esperas de hasta 8–20 min por mantenimiento.
+- **Recorrido completo**: 30–34 min. Demanda: unos 210 000–213 000 viajes por día laborable (boletín EPMMQ abr-2026 y prensa).
+- **Color**: `#E31D1B` (etiqueta `colour` de OSM).
+- **Integración física**: El Recreo, Quitumbe, Morán Valverde y El Labrador son multimodales con el Trolebús y la Ecovía. La Alameda y El Ejido quedan cerca de las paradas homónimas del Trolebús.
+
+### 2.2 Trolebús (EPMTPQ, red "Metrobus-Q")
+- **C1 El Recreo – El Labrador**: 21 paradas, entre ellas El Recreo, Villaflora, Chimbacalle, Recoleta, Cumandá, Santo Domingo, Plaza Marín, Hermano Miguel, La Alameda, El Ejido, Mariscal, La Colón, Estadio, La Y y El Labrador.
+- **C4 Quitumbe – La Colón**: 26 paradas.
+- **C6 El Recreo – Quitumbe**: 14 paradas.
+- **Alimentadores** desde Morán Valverde (Q07 Guamaní, Q17 Girón-sur) y desde Quitumbe/El Recreo (Q12 Chillogallo).
+- Color OSM `#8FD952`. Horario aproximado: de lunes a viernes 05:00–23:00, fines de semana 06:00–21/22:00. En feriados de 2026 operó de 06:00 a 20/21:00.
+
+### 2.3 Ecovía (EPMTPQ)
+- **E1 Terminal Sur (Guamaní) – Las Universidades** (23 paradas): Guamaní → Corredor Sur Oriental → El Recreo → Marín → Simón Bolívar → Eugenio Espejo → **De Las Universidades** (-0,2082, -78,4904), a unos 290 m de la EPN.
+- **E1R** Terminal El Recreo – Terminal Sur.
+- **E3 Río Coca – Playón de la Marín** (Av. 6 de Diciembre; paradas Galo Plaza y Manuela Cañizares a unos 650 m de la EPN).
+- **E4 Playón de la Marín – Quitumbe** (Corredor Sur Oriental).
+- Color OSM `#FF0000`.
+
+### 2.4 Corredores concesionados
+- **Corredor Central Norte (MetroBus-Q)**, La Marín – La Ofelia (Av. América / 10 de Agosto): 18 paradas. La relación OSM está fragmentada, así que **se omitió el `shape`** y el mapa debe unir las paradas en orden. Sus alimentadores desde La Ofelia (Q08 Calderón, Q025 Carapungo, Q024 Carcelén Bajo) están en el dataset.
+- **Corredor Sur Occidental T1**, Quitumbe – Seminario Mayor (Av. Mariscal Sucre): 19 paradas. Color no oficial `#F28C28`.
+- El **Corredor Sur Oriental** se modela con las líneas Ecovía E1 y E4, que lo recorren.
+
+### 2.5 Alimentadores (9)
+Q08 La Ofelia–Calderón, Q025 La Ofelia–Carapungo, Q024 Carcelén Bajo–La Ofelia, Carapungo–Eloy Alfaro (Río Coca), Río Coca–Terminal Carcelén, Q07 Guamaní–Morán Valverde, Q12 Chillogallo, Q17 Girón (sur)–Morán Valverde y Q22 Río Coca–Cumbayá.
+
+### 2.6 Buses urbanos (7)
+- 061 CATAR El Ejido–Carcelén Bajo
+- 031 Monserrat Marín–Carcelén Bajo
+- 106 Paquisha El Condado–Marín
+- 144 7 de Mayo Rocío de Guamaní–Marín
+- 141 Metrotrans Guamaní–UCE–Estadio Olímpico
+- 056 Quito Marín–Quitumbe (sin shape)
+- 151 Transzeta Forestal Alta–Villaflora–Universidad Central (pasa a unos 250 m de la EPN)
+
+Códigos según OSM (importación GEA 2019): **verificar vigencia en 2026**.
+
+### 2.7 Interparroquiales (6)
+- Vingala El Girón – Selva Alegre (Los Chillos)
+- Libertadores del Valle El Girón – Camal de Conocoto
+- Libertadores del Valle La Marín – La Salle – Los Cuarteles
+- Trans Tumbaco Río Coca – La Morita
+- Pifo Río Coca – Tumbaco – Pifo
+- Sotranor Aeropuerto – Cumbayá – Miravalle – Quitumbe (sin shape)
+
+Las dos líneas de **El Girón** (Av. 12 de Octubre / Patria) tienen paradas a menos de 250 m de la EPN.
+
+---
+
+## 3. Tarifas 2026
+
+| Modo | General | Reducida (estudiantes, 3.ª edad) | Discapacidad | Integración (`integratesWith`) |
+|---|---|---|---|---|
+| Metro | **0,45** (por verificar: hay notas que dicen 0,35) | 0,22 (5–17 años y ≥ 65) | 0,10 | ninguna (se paga aparte) |
+| Trolebús | 0,35 | 0,17 | 0,10 | ecovia, alimentador |
+| Ecovía | 0,35 | 0,17 | 0,10 | trolebus, alimentador |
+| Corredores (CCN, Sur Occ.) | 0,35 | 0,17 | 0,10 (aprox.) | alimentador |
+| Alimentador | 0,35 si se usa solo | 0,17 | 0,10 | trolebus, ecovia, corredor (incluido en el pasaje del troncal) |
+| Bus urbano | 0,35 (congelado hasta el 31-dic-2026) | 0,17 | 0,10 | ninguna |
+| Interparroquial | ≈ 0,50 (varía por tramo, 0,40–0,75) **no verificado** | ≈ 0,25 | — | ninguna |
+
+- **Sistema Integrado de Recaudo (SIR)**: desde el 1-abr-2026, la **Tarjeta Ciudad** (con "Cuenta Ciudad") sirve para pagar el Metro, el Trolebús y la Ecovía. El efectivo sigue aceptándose, y se anunció el pago con cédula y QR. **Cada sistema se cobra por separado**: la "tarifa integrada" de USD 0,60, aprobada en 2020, sigue sin aplicarse en 2026.
+- **Transbordo sin costo** dentro del sistema cerrado Trolebús/Ecovía/alimentadores en estaciones de integración (El Recreo, Quitumbe, Morán Valverde, La Y, El Labrador, Río Coca, Marín). Pasar del Metro al Trole o a la Ecovía implica salir y pagar otra vez.
+- **Alza 2027**: el Concejo Metropolitano aprobó el 8-sep-2026 subir el pasaje a **0,40 desde el 1-ene-2027**, siempre que las operadoras cumplan 8 condiciones. Para buses eléctricos se fija 0,45. Se propone 0,20 para personas con discapacidad, punto con demanda de inconstitucionalidad pendiente.
+- Marco legal del descuento: la LOTTTSV y las leyes orgánicas de Discapacidades y de las Personas Adultas Mayores establecen tarifas preferenciales en el transporte público (50 %).
+- **Regla para el motor de costos**: sumar las tarifas por tramo; si dos tramos consecutivos son de modos incluidos en `integratesWith` y el transbordo ocurre en una estación, cobrar uno solo. El Metro siempre se cobra.
+
+---
+
+## 4. Caso El Recreo → EPN
+
+- **Origen**: CC El Recreo (-0,2526, -78,5222).
+- **Destino**: Escuela Politécnica Nacional, Ladrón de Guevara E11-253 (-0,2105, -78,4891).
+
+**Paradas cercanas en el dataset:**
+
+| Lado | Parada | Distancia | Líneas |
+|---|---|---|---|
+| Origen | Trole El Recreo | 89 m | C1, C4 |
+| Origen | Ecovía El Recreo | 126 m | E1, E4, C6 |
+| Origen | Sur El Recreo | 151 m | E1R, Q12, 141, 144 |
+| Origen | Metro El Recreo | 202 m | L1 |
+| Destino | Andina | 178 m | Vingala, LV-GC |
+| Destino | Las Universidades | 234 m | Vingala, LV-GC |
+| Destino | Parada s/n | 248 m | 151 |
+| Destino | Ecovía De Las Universidades | 289 m | E1 |
+| Destino | Ecovía Galo Plaza / Manuela Cañizares | 642 / 671 m | E3 |
+| Destino | Metro El Ejido | 909 m | L1 |
+
+**Itinerarios (tiempos estimados en hora pico, caminata a 5 km/h con factor 1,3):**
+
+1. **Metro (el más rápido, unos 30 min, USD 0,45 / 0,22 reducida)**
+   - Caminar 200 m al Metro El Recreo: unos 3 min.
+   - Esperar unos 2–3 min.
+   - Viajar 4 estaciones (La Magdalena, San Francisco, La Alameda, El Ejido), unos 6,5 km: unos 10–11 min.
+   - Salir por El Ejido y caminar unos 1,2 km hacia el este por Av. Patria y la zona de la Casa de la Cultura hasta Ladrón de Guevara: unos 14 min.
+2. **Ecovía E1 directa (la de menos caminata, unos 33–36 min, USD 0,35 / 0,17)**
+   - Caminar 130 m a la estación Ecovía El Recreo: unos 2 min.
+   - Esperar unos 3–5 min.
+   - Viajar 7 paradas (Chimbacalle, Teatro México, Playón de la Marín, Marín Central, Simón Bolívar, Eugenio Espejo, De Las Universidades), unos 6,4 km: unos 22–23 min.
+   - Caminar 290 m hasta la EPN: unos 4–5 min.
+   - Es la mejor opción por `fewestTransfers` y `cheapest` con caminata mínima.
+3. **Trolebús C1 + caminata (unos 45 min, USD 0,35 / 0,17)**
+   - Caminar 90 m al Trole El Recreo.
+   - Viajar en C1 10 paradas hasta El Ejido, unos 6,3 km: unos 24 min, más 2 min de espera.
+   - Caminar unos 1,6 km a la EPN: unos 19 min.
+   - Variante: bajar en Plaza Marín y caminar 350 m a la Ecovía Marín Central para tomar la E1 o la E3. Ese transbordo se modela como integrado sin costo, pero está por verificar en campo.
+
+La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que pasa a 250 m de la EPN). Su trazado no toca directamente El Recreo, así que requiere caminar unos 600–900 m o hacer un transbordo.
+
+---
+
+## 5. Tecnologías de mapas dinámicos (estilo Strava)
+
+**Cómo lo hace Strava**, según sus blogs de ingeniería y anuncios públicos:
+- Usa mapas vectoriales de **Mapbox** (Mapbox GL / SDK móviles) con estilos propios.
+- El **Global Heatmap** se genera agregando miles de millones de puntos GPS de actividades públicas. Se rasteriza en teselas precalculadas ("heat tiles") con normalización por percentiles y se sirve como capa raster sobre el mapa base.
+- La animación de rutas (dibujo progresivo y "Flyover" 3D) se hace interpolando la polilínea en el cliente, con un *line-trim*/*line-progress* o reconstruyendo la polilínea por fotograma y moviendo la cámara.
+
+**Técnicas trasladables a Flutter:**
+- Dibujo progresivo: un `AnimationController` recorta la polilínea a una distancia acumulada `t·L`.
+- *Glow*: dos polilíneas superpuestas (ancha y translúcida, y otra fina).
+- Marcador que sigue la ruta por interpolación.
+- Heatmap de reportes mediante una capa de círculos con opacidad o el plugin `flutter_map_heatmap`.
+
+| Opción Flutter | Licencia / costo | API key | Tiles | Animación y rendimiento | Pros | Contras |
+|---|---|---|---|---|---|---|
+| **flutter_map** + `latlong2` | BSD-3, gratis | No | Raster OSM/CARTO/MapTiler; vectorial con plugin `vector_map_tiles` | Widgets Dart puros; `PolylineLayer` fácil de animar | Sin key, 100 % Dart, funciona en web, comunidad grande | Raster pixelado al rotar; la política de uso de tile.openstreetmap.org prohíbe el uso intensivo (no apto para producción con muchos usuarios); 3D limitado |
+| **maplibre_gl** (MapLibre Native) | BSD, gratis | No (depende del proveedor de tiles) | Vectorial (MVT, PMTiles), estilos MapLibre/Mapbox v8 | GPU, 60 fps, rotación e inclinación, *line-gradient* | Calidad tipo Strava sin vendor lock-in; teselas propias (Protomaps) baratas | Plugin con menos madurez; API asíncrona por *platform channels*; web con limitaciones |
+| **mapbox_maps_flutter** | Propietario; gratis hasta unos 25 000 MAU/mes en móvil, luego unos USD 4 por 1 000 MAU (verificar en mapbox.com/pricing) | Sí (token y tarjeta) | Vectorial Mapbox Streets, 3D, terreno | El mejor: *line-trim-offset*, cámara, 3D | Igual que Strava; Studio para estilos | Costo y facturación sin tope; lock-in; requiere tarjeta |
+| **google_maps_flutter** | Maps SDK móvil: mapas dinámicos sin cargo en el plan vigente (verificar); otras APIs (Directions, Places) se pagan | Sí (proyecto de Cloud con facturación) | Google (raster/vector interno) | Polilíneas sí; animación manual; estilos *cloud-based* | Datos de POI y Street View familiares para el usuario | Requiere cuenta de facturación; poca personalización; no se puede cachear offline; términos restrictivos |
+
+**Recomendación:**
+- **Prototipo estudiantil sin presupuesto**: `flutter_map` con teselas **CARTO Voyager/Positron** o OSM estándar (con `userAgentPackageName`, caché moderada y atribución visible "© OpenStreetMap contributors, © CARTO"). La animación tipo Strava se hace sobre `PolylineLayer`. No requiere key ni tarjeta.
+- **Ruta a producción**: migrar a **MapLibre** con teselas vectoriales autoalojadas. Un PMTiles de Ecuador generado con Planetiler/Protomaps se sirve desde un CDN u object storage por unos pocos dólares al mes, o se usa MapTiler (plan gratuito limitado, después de pago). Se mantienen la atribución ODbL y los estilos propios. Mapbox solo se justifica si hace falta 3D/terreno de alta gama y hay presupuesto.
+
+---
+
+## 6. Datos y algoritmos
+
+- **GTFS (General Transit Feed Specification)** estático es el estándar de facto (MobilityData, gtfs.org).
+  - Archivos: `agency.txt`, `stops.txt`, `routes.txt`, `trips.txt`, `stop_times.txt`, `calendar.txt`/`calendar_dates.txt`, `shapes.txt`, `frequencies.txt` (útil en Quito, donde se opera por frecuencia) y `transfers.txt`.
+  - Las tarifas van en `fare_attributes`/`fare_rules` o en **GTFS-Fares v2** (`fare_products`, `fare_leg_rules`, `fare_transfer_rules`, adecuado para modelar "Trole↔Ecovía gratis, Metro aparte").
+  - El esquema JSON de este prototipo se diseñó para mapearse 1:1 a GTFS: `stops` → `stops.txt`, `lines` → `routes` + `trips` + `shapes`, `headwayMin` → `frequencies.txt`.
+- **GTFS-Realtime** (Protocol Buffers) tiene tres entidades: `TripUpdates` (ETAs), `VehiclePositions` (GPS de flota) y `ServiceAlerts` (incidencias). Es la vía para integrar el GPS de flota de la EPMTPQ o los reportes ciudadanos agregados.
+- **Disponibilidad en Quito**: no encontramos un GTFS oficial público y vigente para Quito. Queda pendiente revisar el portal de datos abiertos del MDMQ y la Mobility Database. Moovit y Google tienen datos propios no abiertos. La fuente abierta más completa es OSM (relaciones `route=*`), aunque desigual: la importación de 2019 tiene trazados sin paradas.
+- **RAPTOR** (*Round-bAsed Public Transit Optimized Router*, Delling, Pajor y Werneck, Microsoft Research, 2012):
+  - Trabaja por **rondas**: la ronda *k* da las mejores llegadas con *k* viajes, sin colas de prioridad, recorriendo rutas y no un grafo.
+  - Produce de forma natural el frente Pareto **(tiempo de llegada, nº de transbordos)**.
+  - **McRAPTOR** añade criterios como el costo o la caminata, y **rRAPTOR** (*range*) calcula perfiles por ventana horaria.
+  - Para redes por frecuencia (sin `stop_times` exactos) se aproxima con espera = headway/2, que es lo que hace el motor del prototipo.
+  - Alternativa: CSA (*Connection Scan Algorithm*).
+- **OpenTripPlanner 2 (OTP2)** es un planificador *open source* (LGPL) que consume **GTFS + OSM**. Su núcleo de transporte usa **Range-RAPTOR multicriterio**. Expone GraphQL (GTFS API) y soporta GTFS-RT. Es el camino natural a producción: backend OTP2 con el GTFS de Quito y la app consultando su API. Otras opciones: MOTIS, R5 (Conveyal) y Navitia.
+
+### 6.1 Buscador «¿A dónde vas?» (19-nov-2026)
+
+- **Datos de lugares**: [Overture Maps Places](https://docs.overturemaps.org/guides/places/), versión 2026-11-18.
+  - Licencia CDLA Permissive 2.0 / Apache 2.0, sin datos OSM, así que no hay *share-alike*. La atribución va en «Fuentes de datos».
+  - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: 82.287 lugares, unos 12 min.
+  - `database/tools/build_places.py` filtra y genera el archivo de la app:
+    - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
+    - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
+    - genera `assets/data/places_uio.json`: 30.827 lugares, 2,4 MB, en columnas.
+  - Se regenera cada mes, con cada versión de Overture.
+- **Aperturas 2026**: `assets/data/places_curated_uio.json`, verificadas a mano en prensa y fuentes municipales.
+  - Solo hechos (nombre, dirección, fecha) más el enlace a la fuente.
+  - No se hace *scraping* de comentarios de personas (LOPDP).
+  - `approx` marca las posiciones tomadas de un punto de referencia cercano.
+  - Se descartó la descarga masiva desde Overpass, cuyos límites públicos son 10.000 consultas/día, y Foursquare OS Places, que ahora exige registro.
+- **Motor** (`lib/features/routing/application/place_search.dart`):
+  - **Índice invertido**:
+    - vocabulario ordenado, donde una búsqueda binaria da el rango de palabras con un prefijo;
+    - listas de *postings* y los tokens propios de cada lugar, en `Int32List`;
+    - la consulta toma candidatos de la palabra más selectiva y verifica las demás. Tarda < 15 ms sobre los 30.000 lugares.
+  - **Normalización**: sin tildes; quita palabras vacías como «de», «la» o «avenida»; pliega sinónimos de Quito («cc» = «centro comercial», «diez» = «10», «sto» = «santo»).
+  - **Errores de tipeo**: distancia de edición OSA (Damerau-Levenshtein restringida) contra el *prefijo* de cada palabra. Tolera 1 edición en palabras de 4 a 7 letras y 2 desde 8. Solo se aplica cuando el prefijo exacto casi no da resultados.
+  - **Ranking**: coincidencia de texto (nombre 1, dirección/categoría 0,6), más bonos por empezar igual y por cubrir el nombre, más prioridad de la fuente (guardado > lugar conocido > parada > negocio), más popularidad o confianza (0,35 × prior), más cercanía 0,4·e^(−d/4 km).
+  - **Esquinas «A y B»**: primero busca el cruce exacto de las dos calles en `roads_uio.json`, resolviendo la intersección de segmentos en proyección local en metros. Si no lo encuentra, toma el consenso (mediana y luego media) de las direcciones de negocios que nombran ambas calles. Por ejemplo, «10 de Agosto y Colón» se ubica con 9 direcciones.
+- **Rutas (para el futuro)**: el McRAPTOR actual basta para una red por frecuencias. Con GTFS con horarios, la combinación más rápida conocida es ULTRA + Trip-Based (KIT, «Integrating ULTRA and Trip-Based Routing»), unas 4× más rápida que ULTRA-RAPTOR en transbordos ilimitados. En el mapa, MapLibre ya simplifica geometrías por zoom; si se muestran miles de negocios, conviene agruparlos (*clustering*) en una fuente GeoJSON.
+
+---
+
+## 7. Retroalimentación en tiempo real (crowdsourcing)
+
+**Modelos de referencia:**
+- **Waze** combina datos pasivos (velocidad GPS de usuarios con la app abierta, anonimizados) con **reportes activos** (tráfico, accidente, policía). Cada reporte tiene tiempo de vida, y otros usuarios cercanos lo **confirman o descartan** ("¿Sigue ahí?"). La reputación o nivel del usuario pondera su peso.
+- **Moovit** se apoya en una comunidad de editores (*Mooviters*) que mapea líneas y paradas donde no hay GTFS. Además usa señales pasivas de pasajeros (velocidad y posición mientras se viaja) para estimar ETAs e infiere qué línea toma el usuario.
+
+**Propuesta para MuéveteUIO** (tipos de reporte: bus lleno, demora o no pasa, desvío o cierre, inseguridad, unidad accesible, parada en mal estado):
+- **Anti-spam y calidad:**
+  - Límite de tasa por dispositivo, por ejemplo 1 reporte cada 2 min y 20 por día.
+  - Verificación de proximidad: el reportante debe estar a ≤ 150 m de la parada o línea reportada en el momento del reporte (usando la ubicación sin almacenarla).
+  - **Quórum**: un reporte se muestra como "confirmado" con ≥ 2 confirmaciones independientes, o con 1 de un usuario de alta reputación.
+  - **Decaimiento temporal** (TTL de 15–30 min según el tipo; el peso cae exponencialmente).
+  - **Reputación** basada en el historial de reportes confirmados frente a descartados.
+  - Detección de anomalías: ráfagas desde la misma red o el mismo dispositivo, y velocidad imposible.
+  - En producción, **Play Integrity API** para atestiguar el dispositivo.
+  - Moderación de texto libre (lista de palabras o, mejor, sólo categorías predefinidas).
+- **Privacidad (LOPDP):**
+  - Reportes **anónimos**: un ID de instalación aleatorio y rotativo, sin cuenta obligatoria.
+  - Ubicación **redondeada** o ajustada a la parada (geohash de unos 150 m).
+  - No se guardan trazas continuas.
+  - Retención mínima: el detalle del reporte se borra a las 24 h y sólo se conservan agregados estadísticos.
+  - Consentimiento explícito y granular para la ubicación, pedido en contexto y nunca al arrancar.
+  - Política de privacidad en español y opción de borrar los datos.
+- **Arquitectura futura**:
+  - Ingesta en Firebase/Firestore o en un backend propio.
+  - Agregación por (línea, parada, ventana de 5 min).
+  - Publicación como **GTFS-RT ServiceAlerts / TripUpdates** para que otras apps o la propia OTP2 los consuman.
+
+---
+
+## 8. Normas y estándares
+
+| Norma | Aplicación en MuéveteUIO |
+|---|---|
+| **WCAG 2.2** (W3C, Recomendación del 5-oct-2023), nivel AA | Contraste de texto 4.5:1 (1.4.3) y 3:1 en componentes y polilíneas (1.4.11); objetivos táctiles ≥ 24×24 px (2.5.8, nuevo en 2.2), y en Android se usan **48 dp** según Material; foco no oculto (2.4.11); arrastre con alternativa (2.5.7: el mapa debe ofrecer botones de zoom); autenticación accesible (3.3.8); texto escalable hasta 200 %. Los colores de marca claros (Trole `#8FD952`) necesitan borde o contorno oscuro para cumplir 3:1 sobre el mapa. |
+| **Material Design 3** | Esquema dinámico y tokens; modo oscuro; componentes `NavigationBar`, `SearchBar` y `BottomSheet`; Flutter usa M3 por defecto (`useMaterial3`). |
+| **Google Play – Target API 2026** | Desde el **31-ago-2026**, las apps nuevas y las actualizaciones deben apuntar a **Android 16 (API 36)**; las apps existentes, a API ≥ 35 para seguir disponibles. Además: formulario de *Data safety*, declaración de permisos de ubicación (sólo `ACCESS_FINE`/`COARSE` en primer plano) y política de cuentas de usuario. |
+| **LOPDP Ecuador** (Ley Orgánica de Protección de Datos Personales, R.O. 5.º Supl. 459, 26-may-2021) y su Reglamento General (2023) | La ubicación es un dato personal. Requiere base legal (consentimiento libre, específico, informado e inequívoco), minimización, finalidad, conservación limitada, seguridad, derechos de acceso, rectificación, eliminación, oposición y portabilidad, y evaluación de impacto si hay tratamiento a gran escala. Autoridad: Superintendencia de Protección de Datos Personales. Si hay proveedores fuera del país (Firebase), aplican las reglas de transferencia internacional. |
+| **OpenStreetMap ODbL 1.0** | Atribución visible "© OpenStreetMap contributors" en el mapa y en "Acerca de". Si se redistribuye una base derivada (como este JSON), debe ofrecerse bajo ODbL (*share-alike*). Hay que respetar la [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) (User-Agent identificable, sin descarga masiva). |
+| **GTFS / GTFS-RT** (gtfs.org, MobilityData) | Formato objetivo de intercambio de datos (ver §6). |
+| **NTE INEN** (Servicio Ecuatoriano de Normalización) | **NTE INEN 2292** (accesibilidad al medio físico – transporte), **NTE INEN 2205** (bus urbano – requisitos, incluidos los espacios para personas con discapacidad) y **NTE INEN 2239** (accesibilidad – señalización). Sirven de referencia para los íconos de "unidad accesible" y la señalética de paradas. Versión vigente **por verificar**. |
+| **LOTTTSV**, **Ley Orgánica de Discapacidades** y **Ley Orgánica de las Personas Adultas Mayores** | Fundamento de las tarifas preferenciales del 50 % para adultos mayores y personas con discapacidad. |
+
+---
+
+## 9. Limitaciones y datos por verificar
+
+1. **Tarifa del Metro**: 0,45 según Expreso y El Comercio (2026), 0,35 según Teleamazonas tras el SIR. Hay que confirmarla con la EPMMQ.
+2. **Horarios y frecuencias** del Trolebús, la Ecovía, los corredores y los buses son **aproximados**: no hay tabla oficial por línea. Sólo el horario del Metro tiene fuente de prensa de 2026.
+3. **14 líneas `verified: false`**: paradas inferidas a partir de nodos `bus_stop` cercanos al trazado. Pueden incluir paradas de otras líneas u omitir paradas reales. Las relaciones vienen en su mayoría de una importación de 2019 y los códigos (061, 141, 144…) pueden haber cambiado.
+4. **Sin `shape`** (relación fragmentada en OSM): Corredor Central Norte, Q07 Guamaní, Bus 056 y Sotranor. Otras líneas tienen tramos faltantes unidos en recta (se indica en `notes`).
+5. **Un solo sentido por línea**: se descargó un sentido y se asume bidireccional (`oneWay: false`). Los pares de vías (por ejemplo, la Ecovía en Av. 6 de Diciembre o el Trole en el Centro Histórico, por Guayaquil y Flores) difieren por sentido.
+6. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
+7. **Tarifas interparroquiales** (≈ 0,50) sin fuente oficial.
+8. **Faltan**: otros circuitos del Trolebús (C2, C3, C5…), otros circuitos de la Ecovía, más buses urbanos de Calderón y Carapungo hacia el centro, la línea Quitumbe–Guamaní de la Ecovía como tal, y buses Quito–Sangolquí (Av. General Rumiñahui).
+9. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
+10. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
+
+---
+
+## 10. Fuentes (consultadas el 16/17-nov-2026)
+
+**Datos geográficos**
+- OpenStreetMap, relaciones `route=subway|trolleybus|bus` en Quito (© colaboradores de OpenStreetMap, ODbL 1.0) – https://www.openstreetmap.org/copyright ; API `https://api.openstreetmap.org/api/0.6/relation/{id}/full.json`
+  - Metro L1 [10121322](https://www.openstreetmap.org/relation/10121322)
+  - Trole C1 [12113848](https://www.openstreetmap.org/relation/12113848), C4 [85965](https://www.openstreetmap.org/relation/85965), C6 [12113852](https://www.openstreetmap.org/relation/12113852)
+  - Ecovía E1 [12110365](https://www.openstreetmap.org/relation/12110365), E1R 12110381, E3 2025942, E4 12113855
+  - CCN 2021069 y Sur Occidental 2907995
+  - Alimentadores y buses: 6427507, 6427446, 6427385, 6423398, 3590823, 6425344, 3595144, 86026, 3589574, 6422901, 6433081, 6427514, 6425969, 6422603, 6425174, 6425383
+  - Interparroquiales: 6290054, 6306045, 6280581, 6292413, 6289406, 6287597
+- Overpass API – https://overpass-api.de/api/interpreter (listado de relaciones y nodos `highway=bus_stop`)
+
+**Prensa y fuentes oficiales**
+- Expreso, "Guía Metro de Quito 2026: tarifas, estaciones, horarios" (03-jun-2026) – https://www.expreso.ec/quito/guia-metro-quito-tarifas-estaciones-horarios-recargar-tarjeta-ciudad-2026-284362.html
+- Primicias, Tarjeta Ciudad en Trole, Ecovía y Metro (31-mar-2026) – https://www.primicias.ec/quito/pasaje-tarjeta-ciudad-paradas-estaciones-trole-ecovia-metro-119361/
+- El Diario, SIR unifica pagos (01-abr-2026) – https://www.eldiario.ec/quito/sistema-integrado-de-recaudo-unifica-pagos-en-metro-trolebus-y-ecovia-en-quito-01042026/
+- El Comercio, Qué implica el SIR – https://www.elcomercio.com/actualidad/quito/que-implica-usuario-implementacion-sistema-integrado-recaudo-quito/
+- Expreso, ¿y la tarifa integrada? – https://www.expreso.ec/quito/quito-ya-tiene-un-sistema-de-recaudo-y-la-tarifa-integrada-278682.html
+- Primicias, tarifa integrada USD 0,60 (aplazada) – https://primicias.ec/noticias/quito/pasaje-tarifa-integrada-metro-trole-ecovia-buses
+- El Mercurio, aprueban alza del pasaje (08-sep-2026) – https://elmercurio.com.ec/nacional/2026/09/08/aprueban-alza-del-precio-del-pasaje-en-quito/
+- Extra, pasaje a 0,40 desde enero de 2027 – https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html
+- El Diario, pasaje 0,35 y 0,45 para buses eléctricos (04-jun-2026) – https://www.eldiario.ec/lamarea/quito-mantiene-el-pasaje-urbano-en-0-35-y-fija-una-tarifa-de-0-45-para-futuros-buses-electricos-04062026/
+- Primicias, demanda por tarifa para personas con discapacidad – https://www.primicias.ec/quito/alza-pasaje-demanda-corte-constitucional-personas-discapacidad-tarifa-preferencial-133133/
+- Metro de Quito, Boletín estadístico abril 2026 – https://metrodequito.gob.ec/wp-content/uploads/2026/05/BOLETIN-ABRIL-2026_-1.pdf
+- El Diario, demoras en la frecuencia del Metro (09-abr-2026) – https://www.eldiario.ec/quito/mantenimiento-en-el-metro-de-quito-genera-demoras-en-la-frecuencia-de-trenes-09042026/
+- El Comercio, horarios del Trolebús y la Ecovía en feriados de 2026 – https://www.elcomercio.com/actualidad/quito/horarios-del-trolebus-y-ecovia-feriado-quito-2026/
+
+**Tecnología y normas**
+- Google Play, requisitos de target API – https://developer.android.com/google/play/requirements/target-sdk y https://support.google.com/googleplay/android-developer/answer/11926878
+- Mapbox, precios del SDK móvil – https://docs.mapbox.com/android/maps/guides/pricing/ (cifras de MAU según terceros; verificar en mapbox.com/pricing)
+- WCAG 2.2 – https://www.w3.org/TR/WCAG22/
+- Material 3 – https://m3.material.io/
+- GTFS / GTFS-Realtime – https://gtfs.org/
+- OpenTripPlanner 2 – https://docs.opentripplanner.org/
+- Delling, Pajor, Werneck, "Round-Based Public Transit Routing" (ALENEX 2012 / Transportation Science 2015)
+- OSM Tile Usage Policy – https://operations.osmfoundation.org/policies/tiles/
+- LOPDP Ecuador (Registro Oficial, 26-may-2021) – https://www.finanzas.gob.ec/wp-content/uploads/downloads/2021/06/Ley-Organica-de-Proteccion-de-Datos-Personales.pdf (por verificar URL)
+- Strava Engineering, "Building the Global Heatmap" (2017) – https://medium.com/strava-engineering

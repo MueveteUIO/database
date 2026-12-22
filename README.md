@@ -43,6 +43,8 @@ funciona, la espera se explica sola. Hacen falta dos personas para decir
 Las probabilidades de partida (2 % y 5 %) y los CV por modo son supuestos, no
 mediciones.
 
+De dónde sale cada dato y qué falta verificar: [docs/INVESTIGACION.md](docs/INVESTIGACION.md).
+
 ## Privacidad
 
 No hay cuentas, teléfonos ni recorridos. `contributor` es un hash con un secreto
