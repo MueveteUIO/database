@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# Stop ids are read as keys when the one before contains "api":
+# "bus_capitan_ramon_borja","bus_6_de_diciembre_y_avenida_g".
+[[allowlists]]
+description = "Stop ids of the network"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)transit_uio\.json$''']
+regexes = ['''^(ali|bus|corr|eco|inter|metro|trole)(_[a-z0-9]+)+$''']

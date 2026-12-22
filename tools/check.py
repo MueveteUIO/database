@@ -1,53 +1,119 @@
-import json, math, sys
-from collections import Counter
+"""Checks data/transit_uio.json: fails if the app could not use it.
 
-d = json.load(open(sys.argv[1], encoding='utf-8'))
-print(len(d['stops']), len(d['lines']))
+    python -I tools/check.py [transit.json]
+
+Prints what is odd but allowed: long stretches without stops.
+"""
+import collections
+import json
+import math
+import pathlib
+import re
+import sys
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
+MODES = {"metro", "trolebus", "ecovia", "corredor", "bus_urbano", "alimentador", "interparroquial"}
+BOX = (-0.45, 0.10, -78.65, -78.20)  # Amaguaña to Calacalí, Lloa to El Quinche
+KY, KX = 110574.0, 111320.0  # metres per degree at the equator
 
 
-def hav(a, b):
-    R = 6371000.0
-    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
-    x = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 2 * R * math.asin(math.sqrt(x))
+def xy(p):
+    return p[1] * KX, p[0] * KY
 
 
-ids = [s['id'] for s in d['stops']]
-assert len(ids) == len(set(ids)), 'duplicate stop ids'
-S = {s['id']: s for s in d['stops']}
-MODES = {'metro', 'trolebus', 'ecovia', 'corredor', 'bus_urbano', 'alimentador', 'interparroquial'}
-missing = [(l['id'], sid) for l in d['lines'] for sid in l['stopIds'] if sid not in S]
-print('missing stop refs:', missing)
-lids = [l['id'] for l in d['lines']]
-assert len(lids) == len(set(lids))
-for l in d['lines']:
-    assert l['mode'] in MODES, l['mode']
-    assert len(l['stopIds']) >= 2, l['id']
-    for sid in l['stopIds']:
-        assert l['mode'] in S[sid]['modes'], (l['id'], sid, S[sid]['modes'])
-for s in d['stops']:
-    assert set(s['modes']) <= MODES
-    assert -0.45 < s['lat'] < 0.1 and -78.7 < s['lng'] < -78.25, s
-used = {sid for l in d['lines'] for sid in l['stopIds']}
-print('orphan stops:', len(set(S) - used))
-for f in d['fares']:
-    assert f['mode'] in MODES
-print('fares modes', sorted(f['mode'] for f in d['fares']))
-print('lines by mode', Counter(l['mode'] for l in d['lines']))
-print('verified by mode', Counter(l['mode'] for l in d['lines'] if l['verified']))
-print('stops by mode', Counter(m for s in d['stops'] for m in s['modes']))
-print('unnamed stops', sum(1 for s in d['stops'] if s['name'].startswith('Parada s/n')))
-by_stop = {}
-for l in d['lines']:
-    for sid in l['stopIds']:
-        by_stop.setdefault(sid, set()).add(l['code'])
-for label, p, r in (('ORIGEN CC El Recreo', (-0.2526, -78.5222), 700), ('DESTINO EPN', (-0.2105, -78.4891), 1000)):
-    print('==', label)
-    near = sorted(((hav(p, (s['lat'], s['lng'])), s) for s in d['stops']), key=lambda x: x[0])
-    for dist, s in near:
-        if dist > r:
-            break
-        print('  %4d m  %-40s %-28s %s' % (dist, s['name'][:40], s['id'][:28], ','.join(sorted(by_stop.get(s['id'], [])))))
-for l in d['lines']:
-    a, b = S[l['stopIds'][0]], S[l['stopIds'][-1]]
-    print('%-32s %3d stops  %s -> %s  shape=%s' % (l['id'], len(l['stopIds']), a['name'][:28], b['name'][:28], len(l.get('shape', []))))
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def off(p, pts):
+    """Metres from a point to a line."""
+    best = math.inf
+    for a, b in zip(pts, pts[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = dx * dx + dy * dy
+        t = 0 if n == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n))
+        best = min(best, math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy))
+    return best
+
+
+def main(path):
+    d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    bad, gaps = [], {}
+    stops = {s["id"]: s for s in d["stops"]}
+    lines = {l["id"]: l for l in d["lines"]}
+    if len(stops) != len(d["stops"]):
+        bad.append("ids de parada repetidos")
+    if len(lines) != len(d["lines"]):
+        bad.append("ids de línea repetidos")
+
+    served = collections.defaultdict(set)
+    for l in d["lines"]:
+        i = l["id"]
+        if l["mode"] not in MODES:
+            bad.append(f"{i}: modo {l['mode']}")
+        for k in ("code", "name", "operator", "color", "popularName", "sign"):
+            if not l.get(k):
+                bad.append(f"{i}: falta {k}")
+        if l["mode"] in ("bus_urbano", "interparroquial", "alimentador") and not l.get("badge"):
+            bad.append(f"{i}: falta badge")
+        if ("returnStopIds" in l) != ("returnShape" in l):
+            bad.append(f"{i}: vuelta a medias")
+        if l["oneWay"] and "returnShape" in l:
+            bad.append(f"{i}: es de un solo sentido y tiene vuelta")
+        for ids, shape in (("stopIds", "shape"), ("returnStopIds", "returnShape")):
+            if ids not in l:
+                continue
+            seq, pts = l[ids], [xy(p) for p in l.get(shape) or ()]
+            missing = [s for s in seq if s not in stops]
+            if missing:
+                bad.append(f"{i}: {ids} usa paradas que no existen {missing[:3]}")
+                continue
+            if len(seq) < 2:
+                bad.append(f"{i}: {ids} tiene {len(seq)} paradas")
+            if any(a == b for a, b in zip(seq, seq[1:])):
+                bad.append(f"{i}: {ids} repite una parada seguida")
+            for s in seq:
+                served[s].add(l["mode"])
+            if not pts:
+                bad.append(f"{i}: sin {shape}")
+                continue
+            here = [xy((stops[s]["lat"], stops[s]["lng"])) for s in seq]
+            far = [(round(m), s) for m, s in ((off(p, pts), s) for p, s in zip(here, seq)) if m > 250]
+            if far:
+                bad.append(f"{i}: paradas lejos de {shape} {far[:3]}")
+            jump = max(dist(a, b) for a, b in zip(pts, pts[1:]))
+            if jump > 4000:  # Amazonas runs dead straight for 3.5 km
+                bad.append(f"{i}: {shape} salta {jump:.0f} m")
+            gap = max(dist(a, b) for a, b in zip(here, here[1:]))
+            if gap > 3000 and l["mode"] != "interparroquial":
+                gaps[i] = max(gap, gaps.get(i, 0))
+
+    names = collections.Counter((l["mode"], l.get("badge") or l["code"]) for l in d["lines"])
+    bad += [f"rótulo repetido {k}" for k, n in names.items() if n > 1]
+    for s in d["stops"]:
+        i = s["id"]
+        if not (BOX[0] < s["lat"] < BOX[1] and BOX[2] < s["lng"] < BOX[3]):
+            bad.append(f"{i}: fuera de Quito ({s['lat']}, {s['lng']})")
+        if set(s["modes"]) != served[i]:
+            bad.append(f"{i}: modos {s['modes']} y la sirven {sorted(served[i])}")
+        if not s["name"].strip() or re.match(r"(?i)parada s/n|sin nombre", s["name"]):
+            bad.append(f"{i}: sin nombre")
+    for f in d["fares"]:
+        if f["mode"] not in MODES:
+            bad.append(f"tarifa de {f['mode']}")
+
+    count = collections.Counter(l["mode"] for l in d["lines"])
+    back = sum("returnShape" in l for l in d["lines"])
+    print(f"{len(lines)} líneas, {len(stops)} paradas, {back} líneas con ida y vuelta propias, "
+          f"{sum(l.get('shapeInferred', False) for l in d['lines'])} con recorrido estimado, "
+          f"{sum(l['verified'] for l in d['lines'])} verificadas")
+    print(", ".join(f"{m} {n}" for m, n in count.most_common()))
+    far = sorted(gaps, key=gaps.get, reverse=True)
+    print(f"{len(far)} líneas con más de 3 km sin paradas: " + ", ".join(f"{i} {gaps[i] / 1000:.1f}" for i in far))
+    for b in bad:
+        print("  MAL:", b)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else DATA))
