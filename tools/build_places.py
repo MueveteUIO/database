@@ -1,4 +1,4 @@
-"""Builds assets/data/places_uio.json: Quito's points of interest for search.
+"""Builds ../mobile/assets/data/places_uio.json: Quito's points of interest for search.
 
 Source: Overture Maps Places (CDLA Permissive 2.0 / Apache 2.0), monthly
 release on the public AWS bucket. Hand-checked 2026 openings found in the
@@ -19,9 +19,11 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+# The app's repository, cloned next to this one.
+ROOT = Path(__file__).resolve().parents[2] / 'mobile'
 OUT = ROOT / 'assets' / 'data' / 'places_uio.json'
 CURATED = ROOT / 'assets' / 'data' / 'places_curated_uio.json'
 
@@ -31,6 +33,10 @@ W, S, E, N = -78.62, -0.42, -78.32, 0.05
 
 # Overture's own existence score; below it most entries are stale pages.
 MIN_CONFIDENCE = 0.6
+
+# So many businesses on one exact point are not there: it is where Overture's
+# sources put an address in Quito that they could not find.
+MAX_ON_A_POINT = 20
 
 # basic_category -> (Spanish label, group, prior boost). Groups pick the icon.
 CATS = {
@@ -354,6 +360,9 @@ def build(parquet):
         prior = round(conf * 60) + boost + (8 if brand else 0)
         out.append([name, ci, round(lat * 1e5), round(lng * 1e5),
                     clean_address(addr, name), min(prior, 100)])
+
+    on_point = Counter((r[2], r[3]) for r in out)
+    out = [r for r in out if on_point[r[2], r[3]] < MAX_ON_A_POINT]
 
     data = {
         'version': parquet_release(parquet),
