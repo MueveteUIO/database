@@ -29,7 +29,8 @@ select lives_ok($$
   select network.import_bundle(jsonb_set(doc, '{lines}', (doc -> 'lines') - 0)) from original
 $$, 'a line can disappear from a release');
 select is((select active from network.line where id = 'metro_l1'), false, 'it is retired');
-select is(jsonb_array_length(network.bundle() -> 'lines'), 109, 'and no longer published');
+select is(jsonb_array_length(network.bundle() -> 'lines'), jsonb_array_length(doc -> 'lines') - 1,
+          'and no longer published') from original;
 
 -- Peak hours, in Quito's clock whatever the server's
 set local timezone = 'Asia/Tokyo';

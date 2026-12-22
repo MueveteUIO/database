@@ -26,6 +26,7 @@ jobs:
         run: |
           changed=$(git diff --name-only --diff-filter=MDR "origin/$BASE...HEAD" -- migrations)
           [ -z "$changed" ] || { echo "::error::Ya se aplicaron. Escribe una migración nueva: $changed"; exit 1; }
+      - run: python3 -I tools/check.py
       - run: scripts/db up
       - run: scripts/db test
       - run: scripts/db schema --check

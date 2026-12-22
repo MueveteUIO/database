@@ -1,0 +1,134 @@
+"""Quito's street network, as read by osm_pbf.py, in local metres."""
+import functools
+import json
+import math
+import pathlib
+import re
+import unicodedata
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
+LAT0 = -0.2
+KX, KY = 111320 * math.cos(math.radians(LAT0)), 110540
+
+DRIVABLE = {
+    "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary",
+    "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street",
+}
+
+
+def xy(p):
+    return p[1] * KX, p[0] * KY
+
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def project(p, a, b):
+    """Closest point of segment [a]-[b] to [p]: (distance, t, point)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+    q = (a[0] + dx * t, a[1] + dy * t)
+    return dist(p, q), t, q
+
+
+@functools.lru_cache(1)
+def read(path):
+    """The file osm_pbf.py wrote."""
+    return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+
+
+def load(path):
+    """(positions by node id, ways, barriers by node id)."""
+    raw = read(path)
+    return {int(i): xy(p) for i, p in raw["nodes"].items()}, raw["ways"], {int(i): g for i, g in raw["gates"].items()}
+
+
+class Segments:
+    """Finds the segments near a point."""
+
+    def __init__(self, cell=100):
+        self.cell, self.grid = cell, {}
+
+    def add(self, a, b, item):
+        c = self.cell
+        for x in range(int(min(a[0], b[0]) // c), int(max(a[0], b[0]) // c) + 1):
+            for y in range(int(min(a[1], b[1]) // c), int(max(a[1], b[1]) // c) + 1):
+                self.grid.setdefault((x, y), []).append((a, b, item))
+
+    def near(self, p, r):
+        """(distance, t, point, a, b, item) within [r], nearest first."""
+        c, out = self.cell, {}
+        for x in range(int((p[0] - r) // c), int((p[0] + r) // c) + 1):
+            for y in range(int((p[1] - r) // c), int((p[1] + r) // c) + 1):
+                for a, b, item in self.grid.get((x, y), ()):
+                    d, t, q = project(p, a, b)
+                    if d <= r:
+                        out[a, b, id(item)] = (d, t, q, a, b, item)
+        return sorted(out.values(), key=lambda h: h[0])
+
+
+# Spelling mistakes seen in OpenStreetMap names of Quito.
+SPELLING = {
+    "abdon": "Abdón", "aerea": "Aérea", "aguila": "Águila", "ajavi": "Ajaví", "alamos": "Álamos",
+    "alangasi": "Alangasí", "alegria": "Alegría", "alfaroop": "Alfaro", "alvaro": "Álvaro", "angel": "Ángel",
+    "asis": "Asís", "avionsito": "Avioncito", "barbara": "Bárbara", "belgica": "Bélgica", "benalcazar": "Benalcázar",
+    "benalcazár": "Benalcázar", "benitez": "Benítez", "bolivar": "Bolívar", "calacali": "Calacalí",
+    "calderon": "Calderón", "capitan": "Capitán", "capuli": "Capulí", "carcelen": "Carcelén",
+    "carpinteria": "Carpintería", "cerveceria": "Cervecería", "cesar": "César", "chaquinan": "Chaquiñán",
+    "colibri": "Colibrí", "compania": "Compañía", "condor": "Cóndor", "corazon": "Corazón", "cordova": "Córdova",
+    "cristobal": "Cristóbal", "cumanda": "Cumandá", "cumbaya": "Cumbayá", "cárcelèn": "Carcelén", "desvio": "Desvío",
+    "dominguez": "Domínguez", "echeverria": "Echeverría", "ecovia": "Ecovía", "eden": "Edén", "enriquez": "Enríquez",
+    "expocisiones": "Exposiciones", "fabian": "Fabián", "fernandez": "Fernández", "fiscalia": "Fiscalía",
+    "garcia": "García", "garzon": "Garzón", "guzman": "Guzmán", "itchimbia": "Itchimbía", "jardin": "Jardín",
+    "jarrin": "Jarrín", "jerusalen": "Jerusalén", "jesus": "Jesús", "jijon": "Jijón", "joaquin": "Joaquín",
+    "jose": "José", "leiton": "Leitón", "linea": "Línea", "lopez": "López", "manosca": "Mañosca", "maria": "María",
+    "marin": "Marín", "marriot": "Marriott", "martin": "Martín", "mejia": "Mejía", "mexico": "México",
+    "montufar": "Montúfar", "moran": "Morán", "nicolas": "Nicolás", "ninio": "Niño", "nuñez": "Núñez",
+    "octubre": "Octubre", "paez": "Páez", "panaderia": "Panadería", "perdo": "Pedro", "perez": "Pérez",
+    "pintag": "Píntag", "pio": "Pío", "policia": "Policía", "polit": "Pólit", "porton": "Portón",
+    "providemcia": "Providencia", "punin": "Punín", "ramon": "Ramón", "rene": "René", "republica": "República",
+    "revisison": "Revisión", "rita": "Rita", "ruminahui": "Rumiñahui", "saenz": "Sáenz", "semaforo": "Semáforo",
+    "simon": "Simón", "suarez": "Suárez", "tomas": "Tomás", "trebol": "Trébol", "triangulo": "Triángulo",
+    "tufino": "Tufiño", "union": "Unión", "vasquez": "Vásquez", "vidrieria": "Vidriería", "yanez": "Yánez",
+    "yaruqui": "Yaruquí",
+}
+SMALL = {"cerca", "de", "del", "la", "las", "los", "el", "y", "e", "al", "a", "en"}
+
+
+def title(s):
+    """'casa de la cultura' -> 'Casa de la Cultura'; codes stay as they are,
+    and so does an article already in capitals ('Entrada a La Tolita')."""
+    s = re.sub(r"\b[^\W\d_]{5,}\b", lambda m: m[0].capitalize() if m[0].isupper() and m[0] != "CATAR" else m[0], s)
+    s = re.sub(r"[^\W\d_]+", lambda m: SPELLING.get(m[0].lower(), m[0]), s)
+    s = re.sub(r"\b([Dd]e) (Los|Las|La)\b", lambda m: f"{m[1]} {m[2].lower()}", s)
+    return " ".join(
+        w.lower() if i and w in ("De", "Del", "DE", "DEL")
+        else w if any(c.isdigit() for c in w) or (w.isupper() and len(w) > 1)
+        else w if i and w in SMALL
+        else w[:1].upper() + w[1:]
+        for i, w in enumerate(s.split())
+    )
+
+
+def street(name):
+    """The name people use: 'Avenida 10 de Agosto' -> 'Av. 10 de Agosto'."""
+    name = re.sub(r"\s+", " ", name.split(";")[0]).strip()
+    name = re.sub(r"^(calle|c\.) ", "", name, flags=re.I)
+    name = re.sub(r"^(avenida|avda\.?|ave?\.?) ", "Av. ", name, flags=re.I)
+    name = re.sub(r"^Av\. (la|el) ", lambda m: f"Av. {m[1].capitalize()} ", name)
+    name = re.sub(r"^(pasaje|pje\.?|psje\.?) ", "Pasaje ", name, flags=re.I)
+    return title(name)
+
+
+def key(name):
+    """Two spellings of one street give the same key."""
+    s = unicodedata.normalize("NFD", street(name).lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"^(av\.|pasaje) ", "", s)
+    return re.sub(r"^(de los|de las|de la|del|de|los|las|la|el) ", "", s)
+
+
+def is_code(name):
+    """'N65F', 'Oe5', 'G': on the sign, but nobody says it."""
+    return len(key(name)) < 2 or bool(re.match(r"^(av\. |pasaje )?(n|s|e|oe|sn|no )?\d+[ -]?[a-z]{0,3}$", street(name).lower()))

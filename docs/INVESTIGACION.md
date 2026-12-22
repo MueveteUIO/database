@@ -2,7 +2,7 @@
 
 Cómo se levantó la red de Quito, de noviembre a diciembre de 2026. Los números de
 las secciones 1 a 4 son de la primera versión; los vigentes están en
-`data/transit_uio.json` (110 líneas, 899 paradas).
+`data/transit_uio.json` y se explican en [La red vigente](#la-red-vigente).
 
 Regla: lo que no está en una fuente oficial o en OpenStreetMap se marca como
 aproximado o por verificar.
@@ -26,7 +26,61 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 [Expreso](https://www.expreso.ec/quito/alza-pasaje-quito-trae-nuevos-controles-tecnologia-operadoras-buses-295623.html),
 [Extra](https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html).
 
-## 1. Resumen
+## La red vigente
+
+Rehecha el 22 de diciembre de 2026: **196 líneas y 1.989 paradas**, 3.131 km de
+recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
+4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
+
+### De dónde sale
+
+- **Mapa**: el extracto de Ecuador de OpenStreetMap del 21-dic-2026
+  ([Geofabrik](https://download.geofabrik.de/south-america/ecuador.html)). Se lee
+  sin conexión, así que cualquiera puede repetirlo.
+- **Recorrido**: las calles de la relación de cada línea, unidas en el sentido en
+  que circula el bus. Donde falta una calle, se busca el camino más corto que
+  respeta los sentidos; en la mayoría de líneas eso es menos del 8 % del trazado.
+- **Ida y vuelta**: 180 líneas tienen los dos sentidos por separado
+  (`returnStopIds`, `returnShape`). Las otras 16, incluido el Metro, vuelven por
+  las mismas calles, o nadie ha mapeado la vuelta y la ficha lo dice.
+- **Paradas**: primero las que lista la relación. En los tramos sin ninguna se
+  usan las que hay en la acera por donde pasa ese sentido. En 155 líneas hay
+  alguna deducida así: el bus pasa por ahí, pero puede no detenerse.
+- **Nombres**: una parada sin nombre toma el de su esquina.
+
+### Qué líneas entran
+
+Entra una línea si alguien editó su relación en los últimos dos años, si la prensa
+confirma que circula, o si un barrio no tiene otra. Todas las nuevas quedan con
+`verified: false`, y la app las muestra como «dato aproximado»: un mapa no es una
+visita.
+
+Lo que dice la prensa:
+
+- Los alimentadores son 48 rutas, unas 1.148 paradas y 303 buses, a USD 0,35
+  ([Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/quito/buses-alimentadores-suman-28-millones-viajes-quito-125894/)).
+  No encontramos la lista oficial.
+- El Labrador reemplazó a La Y como terminal norte del Trolebús. De ahí salen
+  Carcelén, Cisne Zabala, Llano Grande, Kennedy-Edén, Comité del Pueblo y Laureles
+  ([Quito Informa](https://quitoinforma.quito.gob.ec/2025/09/26/trolebus-y-alimentadores-modifican-temporalmente-su-operacion-en-el-el-labrador-por-obras-en-la-av-galo-plaza/)).
+- De El Recreo salen Lucha de los Pobres, Solanda, Chillogallo, Argelia, Oriente
+  Quiteño y Ferroviaria
+  ([Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/quito/rutas-trolebus-ecovia-alimentadores-cambiaran-repavimentacion-recreo-103543/)).
+- En octubre de 2025 cambiaron unas 29 rutas. Las que se cortaron o cambiaron tanto
+  que el mapa ya no sirve (R9, R13, R14, R15, R20) no están
+  ([Primicias](https://www.primicias.ec/quito/nuevas-rutas-buses-metro-municipio-transporte-publico-107789/)).
+- En el sur hay 26 rutas de alimentadores, que llegan a La Joya, Solanda, Cutuglagua,
+  Santo Tomás y Caupicho
+  ([Primicias](https://www.primicias.ec/quito/municipio-contrato-buses-alimentadores-empresa-pasajeros-sur-126279/)).
+
+### Qué falta
+
+- `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
+  pero nadie ha mapeado dónde. No las inventamos.
+- Visitar las líneas: solo 18 de 196 tienen `verified: true`, y ninguna por visita.
+- El Trolebús C2, la Ecovía E2, los nocturnos y varios alimentadores del sur.
+
+## 1. Resumen de la primera versión (noviembre)
 
 - El dataset contiene **463 paradas** y **32 líneas** (1 Metro, 3 Trolebús, 4 Ecovía, 2 corredores, 9 alimentadores, 7 buses urbanos, 6 interparroquiales). Cubre de Calderón/Carapungo (norte) a Guamaní (sur), con enlaces a Los Chillos (Conocoto, Selva Alegre, La Salle–Los Cuarteles) y a Cumbayá/Tumbaco/Pifo.
 - **Geometría y paradas**: se tomaron de las relaciones de transporte de **OpenStreetMap** (API oficial `api.openstreetmap.org/api/0.6/relation/{id}/full` y Overpass API). Las 15 estaciones del Metro, los circuitos del Trolebús, la Ecovía y los corredores salen de relaciones OSM PTv2 con paradas ordenadas.
@@ -274,12 +328,12 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 
 1. **Tarifa del Metro**: 0,45 según Expreso y El Comercio (2026), 0,35 según Teleamazonas tras el SIR. Hay que confirmarla con la EPMMQ.
 2. **Horarios y frecuencias** del Trolebús, la Ecovía, los corredores y los buses son **aproximados**: no hay tabla oficial por línea. Sólo el horario del Metro tiene fuente de prensa de 2026.
-3. **14 líneas `verified: false`**: paradas inferidas a partir de nodos `bus_stop` cercanos al trazado. Pueden incluir paradas de otras líneas u omitir paradas reales. Las relaciones vienen en su mayoría de una importación de 2019 y los códigos (061, 141, 144…) pueden haber cambiado.
-4. **Sin `shape`** (relación fragmentada en OSM): Corredor Central Norte, Q07 Guamaní, Bus 056 y Sotranor. Otras líneas tienen tramos faltantes unidos en recta (se indica en `notes`).
-5. **Un solo sentido por línea**: se descargó un sentido y se asume bidireccional (`oneWay: false`). Los pares de vías (por ejemplo, la Ecovía en Av. 6 de Diciembre o el Trole en el Centro Histórico, por Guayaquil y Flores) difieren por sentido.
+3. **Paradas deducidas** en 155 líneas, de las que hay en la acera por donde pasa el bus. Pueden ser de otras líneas o faltar alguna.
+4. **Tramos sin paradas** de hasta 5,3 km en líneas cuyo barrio nadie ha mapeado. `tools/check.py` las lista.
+5. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
 6. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
 7. **Tarifas interparroquiales** (≈ 0,50) sin fuente oficial.
-8. **Faltan**: otros circuitos del Trolebús (C2, C3, C5…), otros circuitos de la Ecovía, más buses urbanos de Calderón y Carapungo hacia el centro, la línea Quitumbe–Guamaní de la Ecovía como tal, y buses Quito–Sangolquí (Av. General Rumiñahui).
+8. **Faltan** el Trolebús C2, la Ecovía E2, los circuitos nocturnos y varios alimentadores del sur.
 9. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
 10. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
 
