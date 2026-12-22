@@ -48,6 +48,28 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
   alguna deducida así: el bus pasa por ahí, pero puede no detenerse.
 - **Nombres**: una parada sin nombre toma el de su esquina.
 
+### Las calles para caminar
+
+`data/walk_uio.bin` tiene 174.439 esquinas y 217.070 tramos del mismo extracto de
+OpenStreetMap, en 1,7 MB. La altura viene de los
+[Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
+punto), suavizada: el satélite ve techos además del suelo. En un puente se
+interpola entre sus extremos.
+
+Sirve para no prometer caminatas imposibles. Entre un lugar cualquiera y una parada
+a menos de 1 km, la caminata mediana mide 1,31 veces la línea recta, y una de cada
+diez, 1,64 veces o más. En las quebradas de los valles, el 3 % de esas paradas no se
+alcanza en 1,6 km a pie.
+
+Límites:
+
+- Faltan cruces peatonales de avenidas con parterre. La app cruza una avenida si el
+  otro lado está a la vista; nunca una autopista.
+- Las autopistas sin vereda y las calles privadas están marcadas, no borradas: a
+  veces son la única salida mapeada.
+- La pendiente sale de los dos extremos de cada tramo (150 m como mucho). Una rampa
+  corta se pierde.
+
 ### Qué líneas entran
 
 Entra una línea si alguien editó su relación en los últimos dos años, si la prensa
