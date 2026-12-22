@@ -33,6 +33,7 @@ scripts/db psql
   python -I tools/update_lines.py calles.json --write
   python -I tools/name_stops.py calles.json --write
   python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
+  python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/check.py
   ```
 
@@ -42,6 +43,10 @@ scripts/db psql
   es una carpeta con los
   [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito
   (`terrarium`, zoom 13, `13_<x>_<y>.png`). Si cambian las paradas, se rehace.
+- **Lugares**: `data/known_uio.json` son los barrios, hospitales, universidades,
+  centros comerciales y demás sitios que se conocen por su nombre, con sus otros
+  nombres («Quicentro Norte», «HCAM»). Los apodos están en `SPOKEN`, dentro de
+  `tools/build_known.py`; si el mapa cambia un nombre de esa lista, el programa avisa.
 - El orden entre repositorios es siempre base de datos → API → clientes.
 
 ## ¿El bus está pasando?

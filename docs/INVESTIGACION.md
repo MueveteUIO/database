@@ -280,9 +280,14 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
   - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: 82.287 lugares, unos 12 min.
   - `database/tools/build_places.py` filtra y genera el archivo de la app:
     - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
+    - quita 234 negocios amontonados en 4 puntos: ahí pone la fuente las direcciones que no encontró (22-dic-2026);
     - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
-    - genera `assets/data/places_uio.json`: 30.827 lugares, 2,4 MB, en columnas.
+    - genera `assets/data/places_uio.json`: 30.593 lugares, 2,4 MB, en columnas.
   - Se regenera cada mes, con cada versión de Overture.
+- **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 2.893 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture porque la licencia es otra.
+  - Overture tiene negocios, no barrios: «Tumbaco» daba primero una tienda, y «Quicentro Norte», nada útil. OpenStreetMap sí tiene parroquias, barrios, hospitales, universidades y edificios públicos.
+  - `tools/build_known.py` elige por etiqueta y nombre, junta los repetidos, añade la zona («sur de Quito») y los nombres que usa la gente.
+  - La fama (0–100) es un criterio nuestro según el tipo de lugar, su tamaño y si está en Wikidata. No es una medición.
 - **Aperturas 2026**: `assets/data/places_curated_uio.json`, verificadas a mano en prensa y fuentes municipales.
   - Solo hechos (nombre, dirección, fecha) más el enlace a la fuente.
   - No se hace *scraping* de comentarios de personas (LOPDP).

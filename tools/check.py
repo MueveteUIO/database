@@ -1,5 +1,6 @@
-"""Checks data/transit_uio.json and the streets around its stops
-(data/walk_uio.bin): fails if the app could not use them.
+"""Checks data/transit_uio.json, the streets around its stops
+(data/walk_uio.bin) and the places people know (data/known_uio.json): fails if
+the app could not use them.
 
     python -I tools/check.py [transit.json]
 
@@ -86,6 +87,27 @@ def streets(raw, stops):
     return bad
 
 
+def known(d):
+    """What is wrong with the known places (format in build_known.py)."""
+    bad, seen = [], set()
+    for row in d["places"]:
+        name, kind, lat, lng, fame, zone, *also = row
+        if not (0 <= kind < len(d["kinds"]) and 0 <= fame <= 100):
+            bad.append(f"known_uio.json: {name}: tipo {kind}, fama {fame}")
+        if not (BOX[0] < lat / 1e5 < BOX[1] and BOX[2] < lng / 1e5 < BOX[3]):
+            bad.append(f"known_uio.json: {name}: fuera de Quito")
+        if not all(isinstance(x, str) and x.strip() for x in (name, zone, *also)):
+            bad.append(f"known_uio.json: {row}: texto vacío")
+        if (name, lat, lng) in seen:
+            bad.append(f"known_uio.json: {name}: repetido")
+        seen.add((name, lat, lng))
+    missing = {"Quicentro Shopping", "Terminal Terrestre Quitumbe", "Aeropuerto de Quito", "Tumbaco"} - {n for n, *_ in seen}
+    if missing:
+        bad.append(f"known_uio.json: faltan {sorted(missing)}")
+    print(f"{len(seen)} lugares conocidos")
+    return bad
+
+
 def main(path):
     d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     bad, gaps = [], {}
@@ -153,6 +175,7 @@ def main(path):
             bad.append(f"tarifa de {f['mode']}")
 
     bad += streets(DATA.with_name("walk_uio.bin").read_bytes(), d["stops"])
+    bad += known(json.loads(DATA.with_name("known_uio.json").read_text(encoding="utf-8")))
 
     count = collections.Counter(l["mode"] for l in d["lines"])
     back = sum("returnShape" in l for l in d["lines"])
