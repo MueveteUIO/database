@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# The whole life of the local database. Only Docker is required.
+#
+#   scripts/db up       start, migrate and load data/transit_uio.json
+#   scripts/db test     run tests/*.sql (pgTAP)
+#   scripts/db schema   write schema/schema.sql   (--check: fail if it is stale)
+#   scripts/db reset    delete the local data and start again
+#   scripts/db psql     open a console
+#   scripts/db down     stop it, keeping nothing
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export MSYS_NO_PATHCONV=1 # Git Bash would rewrite /data and /tests
+
+in_db() { docker compose exec -T db "$@"; }
+sql() { in_db psql -XqAt -v ON_ERROR_STOP=1 -U muevete muevete "$@"; }
+
+dump() {
+  # Without the versions and the random \restrict key, equal schemas dump equal.
+  in_db pg_dump -U muevete --schema-only --no-owner -n network -n live muevete |
+    grep -vE '^(-- Dumped|\\(un)?restrict )'
+}
+
+case "${1:-}" in
+  up)
+    docker compose build -q db
+    docker compose up -d --wait db
+    docker compose run --rm flyway -q migrate
+    sql <<<"\set bundle \`cat /data/transit_uio.json\`
+select 'network ' || network.import_bundle(:'bundle'::jsonb);"
+    ;;
+  test) in_db sh -c 'pg_prove -U muevete -d muevete /tests/*.sql' ;;
+  schema)
+    if [ "${2:-}" = --check ]; then
+      diff -u schema/schema.sql <(dump) ||
+        { echo "schema/schema.sql is stale: run scripts/db schema" >&2; exit 1; }
+    else
+      mkdir -p schema && dump > schema/schema.sql
+    fi
+    ;;
+  reset) "$0" down && "$0" up ;;
+  psql) docker compose exec db psql -U muevete muevete ;;
+  down) docker compose down -v ;;
+  *) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

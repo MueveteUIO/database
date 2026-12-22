@@ -1,0 +1,6682 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-17T13:15:38Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 85969,
+  "tags": {
+    "colour": "#142cd4",
+    "from": "Terminal La Ofelia",
+    "name": "MetroBus Ofelia - Marín",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "ref": "Metrobus-Q",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Marín-Chillos",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 85972,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Trolebus C6 Quitumbe - El Recreo",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "C6",
+    "route": "bus",
+    "state": "connection",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 85976,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Integració Ecovía",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Ruta de Integració",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 85986,
+  "tags": {
+    "name": "MV 09",
+    "ref": "RUTA SAN MARTIN",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 86026,
+  "tags": {
+    "from": "Estacion Morán Valverde",
+    "name": "Q17 Giron Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q17",
+    "route": "bus",
+    "to": "Giron",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 86027,
+  "tags": {
+    "name": "RUTA EJERCITO",
+    "ref": "MV 08",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88537,
+  "tags": {
+    "name": "MV 07",
+    "ref": "RUTA GUAMANI",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88577,
+  "tags": {
+    "from": "Cotocollao",
+    "name": "Q10 Cotocollao - La Y",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q10 Cotocollao",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88713,
+  "tags": {
+    "fixme": "yes",
+    "name": "RUTA KENNEDY",
+    "ref": "AN 40",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88748,
+  "tags": {
+    "fixme": "yes",
+    "name": "RUTA RUMIÑAHUI",
+    "ref": "AN 30",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88867,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q05 La Y - Comité de Pueblo",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q05 Comité de Pueblo",
+    "route": "bus",
+    "to": "Comité del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 88895,
+  "tags": {
+    "from": "Laureles",
+    "name": "Q06 Laureles - La Y",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q06 Laureles",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 1271364,
+  "tags": {
+    "from": "Terminal Seminario Mayor",
+    "name": "Sur Occidental T1 Seminario Mayor - Quitumbe",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "T1",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 1397495,
+  "tags": {
+    "name": "Cristo Rey",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2021069,
+  "tags": {
+    "colour": "#142cd4",
+    "from": "Estación Playón de la Marín",
+    "name": "MetroBus Marín - Ofelia",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Metro-Bus Corredor Central Norte",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal La Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2024092,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Integració Trolebus",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Ruta de Integració",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2024151,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q10 La Y - Cotocollao",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q-10",
+    "route": "bus",
+    "to": "Cotocollao",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2025942,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Ecovía E3 Río Coca - Playón de la Marín",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E3",
+    "route": "bus",
+    "state": "connection",
+    "to": "Playón de la Marín",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2081508,
+  "tags": {
+    "from": "Comité del Pueblo",
+    "name": "Q05 Comité del Pueblo - La Y",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q05 Comité de Pueblo",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2081754,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q06 La Y - Laureles",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q06 Laureles",
+    "route": "bus",
+    "to": "Laureles",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2083300,
+  "tags": {
+    "name": "24 de mayo",
+    "operator": "San Fransisco",
+    "ref": "San Fransisco 24 de mayo",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2083301,
+  "tags": {
+    "colour": "red",
+    "name": "Ciudadela Ibarra",
+    "operator": "San Fransisco",
+    "ref": "San Fransisco Ciudadela Ibarra",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2083302,
+  "tags": {
+    "name": "La Merced",
+    "operator": "San Fransisco",
+    "ref": "San Fransisco La Merced",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2162060,
+  "tags": {
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2523194,
+  "tags": {
+    "designation": "municipal",
+    "name": "Eco Via",
+    "network": "6 de junio-granados",
+    "operator": "Ecovia",
+    "ref": "6 de junio",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2907995,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Sur Occidental T1 Quitumbe - Seminario Mayor",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "T1",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Seminario Mayor",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3583307,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "A4 Cdla. El Ejercito Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A4 Cdla. El Ejercito",
+    "route": "bus",
+    "to": "Cdla. El Ejercito",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3583308,
+  "tags": {
+    "from": "Cdla. El Ejercito",
+    "name": "A4 Cdla. El Ejercito Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A4 Cdla. El Ejercito",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584870,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Q02 Camal Metropolitano Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q02 Camal Metropolitano",
+    "route": "bus",
+    "to": "Camal Metropolitano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584871,
+  "tags": {
+    "from": "Camal Metropolitano",
+    "name": "Q02 Camal Metropolitano Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q02 Camal Metropolitano",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584900,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Manuelita Saez Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A3 Manuelita Sáenz",
+    "route": "bus",
+    "to": "Manuelita Saez",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584901,
+  "tags": {
+    "from": "Manuelita Saez",
+    "name": "Manuelita Saez Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A3 Manuelita Sáenz",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584926,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Los Condores Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A6 Los Cóndores",
+    "route": "bus",
+    "to": "Los Condores",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3584927,
+  "tags": {
+    "from": "Los Condores",
+    "name": "Los Condores Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A6 Los Cóndores",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3585113,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Cornejo Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A8 Cornejo",
+    "route": "bus",
+    "to": "Cornejo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3585114,
+  "tags": {
+    "from": "Cornejo",
+    "name": "Cornejo Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A8 Cornejo",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3585115,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "A5 La Merced Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A5 La Merced",
+    "route": "bus",
+    "to": "La Merced",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3585116,
+  "tags": {
+    "from": "La Merced",
+    "name": "A5 La Merced Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "A5 La Merced",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586003,
+  "tags": {
+    "from": "Parada El Capulí",
+    "name": "La Joya Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "La Joya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586021,
+  "tags": {
+    "from": "La Joya",
+    "name": "La Joya Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Parada El Capulí",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586047,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Solanda Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q11 Solanda",
+    "route": "bus",
+    "to": "Solanda",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586048,
+  "tags": {
+    "from": "Solanda",
+    "name": "Solanda Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q11 Solanda",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586060,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Forestal Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Forestal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586240,
+  "tags": {
+    "from": "Forestal",
+    "name": "Forestal Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586272,
+  "tags": {
+    "from": "Parada El Capulí",
+    "name": "La Cocha Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "La Cocha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586273,
+  "tags": {
+    "from": "La Cocha",
+    "name": "La Cocha Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Parada El Capulí",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586293,
+  "tags": {
+    "fixme": "startpoint?",
+    "from": "Terminal Quitumbe",
+    "name": "Paquisha Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Paquisha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586294,
+  "tags": {
+    "fixme": "endpoint?",
+    "from": "Paquisha",
+    "name": "Paquisha Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586295,
+  "tags": {
+    "colour": "#bb00ff",
+    "name": "Alimentador Paquisha",
+    "network": "Metrobus-Q",
+    "on_demand": "no",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Paquisha",
+    "route": "bus",
+    "route_master": "bus",
+    "type": "route_master",
+    "website": "http://www.trolebus.gob.ec"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586308,
+  "tags": {
+    "from": "Parada El Capulí",
+    "name": "Caupicho Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Caupicho",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586352,
+  "tags": {
+    "from": "Caupicho",
+    "name": "Caupicho Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Parada El Capulí",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586446,
+  "tags": {
+    "from": "Parada Puente de Guajalo",
+    "name": "San Martín Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "San Martin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586447,
+  "tags": {
+    "from": "San Martin",
+    "name": "San Martín Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Parada Puente de Guajalo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586483,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Ferroviaria Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q06 Ferroviaria",
+    "route": "bus",
+    "to": "Ferroviaria",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586484,
+  "tags": {
+    "from": "Ferroviaria",
+    "name": "Ferroviaria Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q06 Ferroviaria",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586766,
+  "tags": {
+    "from": "Puente de Guajalo",
+    "name": "Martha Bucaram Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Martha Bucaram",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586767,
+  "tags": {
+    "from": "Martha Bucaram",
+    "name": "Martha Bucaram Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Puente de Guajalo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586783,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Lucha de los Pobres Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q04 Lucha de los Pobres",
+    "route": "bus",
+    "to": "Lucha de los Pobres",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3586784,
+  "tags": {
+    "from": "Lucha de los Pobres",
+    "name": "Lucha de los Pobres Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q04 Lucha de los Pobres",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587323,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q23 Zámbiza Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q23 Zámbiza",
+    "route": "bus",
+    "to": "Zambiza",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587324,
+  "tags": {
+    "from": "La Luz",
+    "name": "Q18 La Luz Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q18 La Luz",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587404,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q24 Nayón Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q24 Nayón",
+    "route": "bus",
+    "to": "Nayón",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587407,
+  "tags": {
+    "from": "Nayon",
+    "name": "Q24 Nayón Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q24 Nayón",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587501,
+  "tags": {
+    "from": "Zambiza",
+    "name": "Q23 Zámbiza Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q23 Zámbiza",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587526,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q25 6 de Julio Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q25 6 de Julio",
+    "route": "bus",
+    "to": "6 de Julio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587527,
+  "tags": {
+    "from": "6 de Julio",
+    "name": "Q25 6 de Julio Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q25 6 de Julio",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3587551,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q18 La Luz Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q18 La Luz",
+    "route": "bus",
+    "to": "La Luz",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3588894,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q22 Cumbayá Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q22 Cumbayá",
+    "route": "bus",
+    "to": "Cumbaya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589355,
+  "tags": {
+    "from": "Cumbaya",
+    "name": "Q22 Cumbayá Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q22 Cumbayá",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589400,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q19 Agua Clara Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q19 Agua Clara",
+    "route": "bus",
+    "to": "Agua Clara",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589401,
+  "tags": {
+    "from": "Agua Clara",
+    "name": "Q19 Agua Clara Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q19 Agua Clara",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589435,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Llano Chico Ida",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Llano Chico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589448,
+  "tags": {
+    "from": "Llano Chico",
+    "name": "Llano Chico Retorno",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589467,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q17 Monteserrín Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q17 Monteserrín",
+    "route": "bus",
+    "to": "Monteserrin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589468,
+  "tags": {
+    "from": "Monteserrin",
+    "name": "Q17 Monteserrín Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q17 Monteserrín",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589529,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Q20 Comité del Pueblo Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q20 Comité del Pueblo",
+    "route": "bus",
+    "to": "Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589530,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Q20 Comité del Pueblo Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q20 Comité del Pueblo",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589573,
+  "tags": {
+    "from": "Carapungo - Eloy Alfaro",
+    "name": "Carapungo - Eloy Alfaro Retorno",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589574,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Carapungo - Eloy Alfaro Ida",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Carapungo - Eloy Alfaro",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589651,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Carapungo - Simón Bolívar Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Carapungo - Simón Bolívar",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3589652,
+  "tags": {
+    "from": "Carapungo - Simón Bolívar",
+    "name": "Carapungo - Simón Bolívar Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "route": "bus",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590637,
+  "tags": {
+    "from": "Giron",
+    "name": "Q17 Giron Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q17",
+    "route": "bus",
+    "to": "Estacion Morán Valverde",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590738,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Q07 Guamani Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Guamani",
+    "route": "bus",
+    "to": "Guamani",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590739,
+  "tags": {
+    "from": "Guamani",
+    "name": "Q07 Guamani Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Guamani",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590823,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Q12 Chillogallo Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q12 Chillogallo",
+    "route": "bus",
+    "to": "Chillogallo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590824,
+  "tags": {
+    "from": "Chillogallo",
+    "name": "Q12 Chillogallo Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q12 Chillogallo",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590852,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Q13 Oriente Quitenio Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q13 Oriente Quitenio",
+    "route": "bus",
+    "to": "Oriente Quitenio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590853,
+  "tags": {
+    "from": "Oriente Quitenio",
+    "name": "Q13 Oriente Quitenio Retorno",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q13 Oriente Quitenio",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590921,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q03 Rumiñahui Ida",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q03 Rumiñahui",
+    "route": "bus",
+    "to": "Rumiñahui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590922,
+  "tags": {
+    "from": "Rumiñahui",
+    "name": "Q03 Rumiñahui Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q03 Rumiñahui",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590948,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q04 Kennedy Ida",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q04 Kennedy",
+    "route": "bus",
+    "to": "Kennedy",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590949,
+  "tags": {
+    "from": "Kennedy",
+    "name": "Q04 Kennedy Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q04 Kennedy",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590992,
+  "tags": {
+    "from": "Terminal La Y",
+    "name": "Q08 Carapungo Ida",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q08 Carapungo",
+    "route": "bus",
+    "to": "Carapungo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3590993,
+  "tags": {
+    "from": "Carapungo",
+    "name": "Q08 Carapungo Retorno",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "Q08 Carapungo",
+    "route": "bus",
+    "to": "Terminal La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3595144,
+  "tags": {
+    "from": "Terminal Río Coca",
+    "name": "Terminal Rio Coca - Terminal Carcelen",
+    "network": "Metrobus-Q",
+    "not:network:wikidata": "Q6012030",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "route": "bus",
+    "to": "Terminal Carcelen",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4857104,
+  "tags": {
+    "name": "Q23 Zambiza Ida",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4857107,
+  "tags": {
+    "name": "Q23 Zambiza Ida",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4857116,
+  "tags": {
+    "name": "Q23 Zambiza Ida",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4857117,
+  "tags": {
+    "name": "Q23 Zambiza Ida",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4857118,
+  "tags": {
+    "name": "Q23 Zambiza Retorno",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6081767,
+  "tags": {
+    "name": "Mitad del Mundo",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6252257,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - Yaruqui",
+    "operator": "YARUQUI",
+    "ref": "YARUQUI Terminal Rio Coca Yaruqui",
+    "route": "bus",
+    "to": "Yaruqui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6258190,
+  "tags": {
+    "from": "Las Palmeras",
+    "name": "Las Palmeras - La Marin",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS La Marin Las Palmeras",
+    "route": "bus",
+    "to": "La Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6270676,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Río Coca - Checa - El Quinche",
+    "operator": "REINA DEL QUINCHE",
+    "ref": "REINA DEL QUINCHE Termina Rio Coca - Checa - El Quinche",
+    "route": "bus",
+    "to": "El Quinche",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6273752,
+  "tags": {
+    "from": "Terminal rio coca",
+    "name": "Terminal Rio Coca - Lumbisi",
+    "operator": "TRANS TUMBACO",
+    "ref": "TUMBACO Terminal rio coca lumbisi",
+    "route": "bus",
+    "to": "Lumbisi",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6274420,
+  "tags": {
+    "from": "Lumbisi",
+    "name": "Lumbisi - Terminal Rio coca",
+    "operator": "TRANS TUMBACO",
+    "ref": "TUMBACO Terminal rio coca lumbisi",
+    "route": "bus",
+    "to": "Terminal Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6277651,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - Naiq",
+    "operator": "Puembo",
+    "ref": "PUEMBO Terminal Rio Coca - Naiq",
+    "route": "bus",
+    "to": "Naiq",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6280581,
+  "tags": {
+    "from": "La Marin",
+    "name": "La Marin-La Salle-Cuarteles",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Terminal La Marin - La Salle - Cuarteles",
+    "route": "bus",
+    "to": "Cuarteles",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6283858,
+  "tags": {
+    "from": "La Marin",
+    "name": "Marin - Las Palmeras",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS La Marin Las Palmeras",
+    "route": "bus",
+    "to": "Las Palmeras",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6286842,
+  "tags": {
+    "from": "El Quinche",
+    "name": "El Quinche - Guayllabamba - Ofelia",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA El Quinche Guayllabamba Ofelia",
+    "route": "bus",
+    "to": "Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6286981,
+  "tags": {
+    "from": "Naiq",
+    "name": "Naiq – Terminal Rio Coca",
+    "operator": "PUEMBO",
+    "ref": "PUEMBO Terminal Rio Coca – Naiq",
+    "route": "bus",
+    "to": "Terminal Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287107,
+  "tags": {
+    "from": "El Arenal",
+    "name": "El Arenal - Centro de Tumbaco - Centro de Cumbaya",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR El Arenal Centro de Tumbaco Centro de Cumbaya",
+    "route": "bus",
+    "to": "Centro de Cumbaya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287527,
+  "tags": {
+    "from": "Centro de Cumbaya",
+    "name": "Centro de Cumbaya - Centro de Tumbaco - El Arenal",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR El Arenal Centro de Tumbaco Centro de Cumbaya",
+    "route": "bus",
+    "to": "El Arenal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287564,
+  "tags": {
+    "from": "Yaruqui",
+    "name": "Yaruqui - Terminal Rio Coca",
+    "operator": "YARUQUI",
+    "ref": "YARUQUI Terminal Rio Coca Yaruqui",
+    "route": "bus",
+    "to": "Terminal Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287576,
+  "tags": {
+    "from": "Oyacoto",
+    "name": "Oyacoto - Carpungo - Eloy Alfaro",
+    "operator": "GUADALAJARA",
+    "ref": "OYACOTO Carapungo Eloy Alfaro",
+    "route": "bus",
+    "to": "Eloy Alfaro",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287597,
+  "tags": {
+    "from": "Rio Coca",
+    "name": "Terminal Rio Coca - Pifo",
+    "operator": "Pifo",
+    "ref": "PIFO Terminal Río Coca Pifo",
+    "route": "bus",
+    "to": "Pifo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287668,
+  "tags": {
+    "from": "Eloy Alfaro",
+    "name": "Eloy Alfaro - Carpungo - Oyacoto",
+    "operator": "GUADALAJARA",
+    "ref": "OYACOTO Carapungo Eloy Alfaro",
+    "route": "bus",
+    "to": "Oyacoto",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287694,
+  "tags": {
+    "from": "Centro de Tumbaco",
+    "name": "Centro de Tumbaco - Chiviqui",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Centro de Tumbaco Chiviqui",
+    "route": "bus",
+    "to": "Chiviqui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287697,
+  "tags": {
+    "from": "Rumihuayco",
+    "name": "Rumihuayco - Centro de Tumbaco",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Centro de Tumbaco Rumihuayco",
+    "route": "bus",
+    "to": "Centro de Tumbaco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287699,
+  "tags": {
+    "from": "Centro de Tumbaco",
+    "name": "Centro de Tumbaco - Rumihuayco",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Centro de Tumbaco Rumihuayco",
+    "route": "bus",
+    "to": "Rumihuayco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287743,
+  "tags": {
+    "from": "Yaruqui",
+    "name": "Yaruqui - Oton de Velez",
+    "operator": "CARABURO",
+    "ref": "CARABURO Yaruqui Oton de Velez",
+    "route": "bus",
+    "to": "Oteon de Velez",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287745,
+  "tags": {
+    "from": "Santa Inés",
+    "name": "Santa Inés - Cumbaya",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Cumbaya - Santa Inés",
+    "route": "bus",
+    "to": "Cumbaya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287755,
+  "tags": {
+    "from": "Cumbaya",
+    "name": "Cumbaya - Santa Inés",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Cumbaya - Santa Inés",
+    "route": "bus",
+    "to": "Santa Inés",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287761,
+  "tags": {
+    "from": "Chiviqui",
+    "name": "Chiviqui - Centro de Tumbaco",
+    "operator": "SOTRANOR",
+    "ref": "SOTRANOR Centro de Tumbaco Chiviqui",
+    "route": "bus",
+    "to": "Centro de Tumbaco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287787,
+  "tags": {
+    "from": "Ofelia",
+    "name": "Ofelia - Guayllabamba - El Quinche",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA El Quinche Guayllabamba Ofelia",
+    "route": "bus",
+    "to": "El Quinche",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287790,
+  "tags": {
+    "from": "Oton de Velez",
+    "name": "Oton de Velez - Yaruqui",
+    "operator": "CARABURO",
+    "ref": "CARABURO Yaruqui Oton de Velez",
+    "route": "bus",
+    "to": "Yaruqui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287824,
+  "tags": {
+    "from": "Rio Coca",
+    "name": "Terminal Rio Coca - Puembo",
+    "operator": "PUEMBO",
+    "ref": "PUEMBO Terminal Río Coca Puembo",
+    "route": "bus",
+    "to": "Pembo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287829,
+  "tags": {
+    "from": "pifo",
+    "name": "Pifo - Terminal Rio Coca",
+    "operator": "PIFO",
+    "ref": "PIFO Terminal Río Coca Pifo",
+    "route": "bus",
+    "to": "rio coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6287830,
+  "tags": {
+    "from": "puembo",
+    "name": "Puembo - Terminal Rio Coca",
+    "operator": "PUEMBO",
+    "ref": "PUEMBO Terminal Río Coca Puembo",
+    "route": "bus",
+    "to": "rio coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6288612,
+  "tags": {
+    "from": "El quinche",
+    "name": "El Quinche - Cusubamba",
+    "operator": "REINA DEL QUINCHE",
+    "ref": "REINA DEL QUINCHE, El Quinche - Cusubamba",
+    "route": "bus",
+    "to": "Cusubamba",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6288952,
+  "tags": {
+    "from": "Cusbamba",
+    "name": "Cusubamba - El Quinche",
+    "operator": "Reina del Quinche",
+    "ref": "Reina del Quinche, El Quinche - Cusubamba",
+    "route": "bus",
+    "to": "El Quinche",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289212,
+  "tags": {
+    "from": "El quinche",
+    "name": "El Quinche - Checa - Terminal Rio Coca",
+    "operator": "Reina del Quinche",
+    "ref": "REINA DEL QUINCHE El Quinche - checa - Terminal Rio coca",
+    "route": "bus",
+    "to": "Terminal río coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289406,
+  "tags": {
+    "from": "Naiq",
+    "name": "Naiq - Cumbaya - Miravalle - Terminal Quitumbe",
+    "operator": "COSIB SOTRANOR",
+    "ref": "COSIB SOTRANOR Terminal Quitumbe - Miravalle - Cumbaya - Naiq",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289638,
+  "tags": {
+    "from": "Selva Alegre (Gavilanes)",
+    "name": "Selva Alegre (Gavilanes) - Giron",
+    "operator": "VINGALA",
+    "ref": "VINGALA Giron - Selva Alegre (Gavilanes)",
+    "route": "bus",
+    "to": "Giron",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289703,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - Collaqui",
+    "operator": "TUMBACO",
+    "ref": "TUMBACO Terminal Rio Coca Collaqui",
+    "route": "bus",
+    "to": "Collaqui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289723,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - El Arenal",
+    "operator": "TUMBACO",
+    "ref": "TUMBACO Terminal Rio coca El arenal",
+    "route": "bus",
+    "to": "El Arenal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6289984,
+  "tags": {
+    "from": "Collaqui",
+    "name": "Collaqui - Terminal Rio Coca",
+    "operator": "TUMBACO",
+    "ref": "TUMBACO Terminal Rio Coca Collaqui",
+    "route": "bus",
+    "to": "Terminal Rio coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6290054,
+  "tags": {
+    "from": "El Giron",
+    "name": "Giron - Selva Alegre (Gavilanes)",
+    "operator": "VINGALA",
+    "ref": "VINGALA Giron - Selva Alegre (Gavilanes)",
+    "route": "bus",
+    "to": "Selva Alegre",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6291852,
+  "tags": {
+    "from": "Los cuarteles",
+    "name": "Los Cuarteles - La salle - La Marin",
+    "operator": "LIBERTADORES DE VALLE",
+    "ref": "LIBERTADORES DEL VALLE La Marin - La salle - Cuarteles",
+    "route": "bus",
+    "to": "La Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6291985,
+  "tags": {
+    "from": "La marin",
+    "name": "La Marin - San Pedro de Taboada - Los Cuarteles",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE La Marin - San Pedro de Taboada - Los Cuarteles",
+    "route": "bus",
+    "to": "San Pedro de Taboada Los cuarteles",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292413,
+  "tags": {
+    "from": "terminal rio coca",
+    "name": "Terminal Río Coca - La Morita",
+    "operator": "TUMBACO",
+    "ref": "TUMBACO Terminal Río Coca - La Morita",
+    "route": "bus",
+    "to": "la morita",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292425,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - Cocotog",
+    "operator": "COCOTOG",
+    "ref": "COCOTOG Rio Coca Cocotog",
+    "route": "bus",
+    "to": "Cocotog",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292427,
+  "tags": {
+    "from": "Los Cuarteles - San Pedro",
+    "name": "Los cuarteles - San Pedro de Taboada - La Marin",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE La Marin - San Pedro - Los Cuartele",
+    "route": "bus",
+    "to": "La marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292467,
+  "tags": {
+    "from": "la morita",
+    "name": "La Morita - Río Coca",
+    "operator": "TUMBACO",
+    "ref": "TUMBACO La Morita Río Coca",
+    "route": "bus",
+    "to": "rio coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292517,
+  "tags": {
+    "from": "cocotog",
+    "name": "Cocotog - Terminal Río Coca",
+    "operator": "COCOTOG",
+    "ref": "COCOTOG Cocotog Terminal Río Coca",
+    "route": "bus",
+    "to": "rio coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6292612,
+  "tags": {
+    "from": "Gualo",
+    "name": "Gualo - Zabala",
+    "operator": "KINARA",
+    "ref": "KINARA Zabala Gualo",
+    "route": "bus",
+    "to": "Zabala",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6302376,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Terminal Quitumbe - Miravalle - Cumbaya - Naiq",
+    "operator": "COSIB SOTRANOR",
+    "ref": "COSIB SOTRANOR Terminal Quitumbe - Miravalle - Cumbaya - Naiq",
+    "route": "bus",
+    "to": "Naiq",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6302544,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Pintag",
+    "operator": "EXPRESANTISANA",
+    "ref": "EXPRESANTISANA Marin Pintag",
+    "route": "bus",
+    "to": "Pintag",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6304222,
+  "tags": {
+    "from": "Zabala",
+    "name": "Zabala - Gualo",
+    "operator": "KINARA",
+    "ref": "KINARA Zabala Gualo",
+    "route": "bus",
+    "to": "Gualo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6304534,
+  "tags": {
+    "from": "Capilla",
+    "name": "Capilla - Carapungo",
+    "operator": "KINARA",
+    "ref": "KINARA Capilla Carapungo",
+    "route": "bus",
+    "to": "Carapungo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6304537,
+  "tags": {
+    "from": "Carapungo",
+    "name": "Carapungo - Capilla",
+    "operator": "KINARA",
+    "ref": "KINARA Capilla Carapungo",
+    "route": "bus",
+    "to": "Capilla",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6304543,
+  "tags": {
+    "name": "Pintag - La Marin",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6304544,
+  "tags": {
+    "from": "San Alonso",
+    "name": "San Afonso - Pintag - La Marin",
+    "operator": "EXPRESANTISANA",
+    "ref": "EXPRESANTISANA San Afonso Pintag La Marin",
+    "route": "bus",
+    "to": "La Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6306014,
+  "tags": {
+    "from": "Camal de Conocoto",
+    "name": "Camal de Conocoto - El Giron",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Camal de Conocoto El Giron",
+    "route": "bus",
+    "to": "El Giron",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6306045,
+  "tags": {
+    "from": "El Giron",
+    "name": "El Giron - Camal de Conocoto",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Camal de Conocoto El Giron",
+    "route": "bus",
+    "to": "Camal de Conocoto",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6307747,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ontaneda Alta",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Marin Ontaneda Alta",
+    "route": "bus",
+    "to": "Ontaneda Alta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6307816,
+  "tags": {
+    "from": "Ontaneda",
+    "name": "Ontaneda - Mercado Conocoto",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Mercado Conocoto Ontaneda",
+    "route": "bus",
+    "to": "Mercado Conocoto",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6307854,
+  "tags": {
+    "from": "Mercado Conocoto",
+    "name": "Mercado Conocoto - Ontaneda",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Mercado Conocoto Ontaneda",
+    "route": "bus",
+    "to": "Ontaneda",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6307882,
+  "tags": {
+    "from": "Ontaneda Alta",
+    "name": "Ontaneda Alta - Marin",
+    "operator": "LIBERTADORES DEL VALLE",
+    "ref": "LIBERTADORES DEL VALLE Marin Ontaneda Alta",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6309253,
+  "tags": {
+    "from": "La Merced",
+    "name": "La Merced - Marin",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS Marin La Merced",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6309254,
+  "tags": {
+    "from": "La Merced",
+    "name": "La Merced - El Tingo - El Giron",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS El Giron El Tingo La Merced",
+    "route": "bus",
+    "to": "El Giron",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6309641,
+  "tags": {
+    "from": "El Giron",
+    "name": "El Giron - El Tingo - La Merced",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS El Giron El Tingo La Merced",
+    "route": "bus",
+    "to": "La Merced",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6309690,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - La Merced",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS Marin La Merced",
+    "route": "bus",
+    "to": "La Merced",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6310612,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - El Nacional",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS Marin El Nacional",
+    "route": "bus",
+    "to": "El Nacional",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6311444,
+  "tags": {
+    "from": "El Nacional",
+    "name": "El Nacional - Marin",
+    "operator": "TERMAS TURIS",
+    "ref": "TERMAS TURIS Marin El Nacional",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6311482,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Terminal Quitumbe - NAIQ (Ruta Viva)",
+    "operator": "REINA DEL QUINCHE",
+    "ref": "REINA DEL QUINCHE Terminal Quitumbe NAIQ (Ruta Viva)",
+    "route": "bus",
+    "to": "NAIQ (Ruta Viva)",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6311492,
+  "tags": {
+    "from": "NAIQ (Ruta Viva)",
+    "name": "NAIQ (Ruta Viva) - Terminal Quitumbe",
+    "operator": "REINA DEL QUINCHE",
+    "ref": "REINA DEL QUINCHE Terminal Quitumbe NAIQ (Ruta Viva)",
+    "route": "bus",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6311585,
+  "tags": {
+    "from": "Cumbaya",
+    "name": "Cumbaya - La Floresta",
+    "operator": "TRANSFLORESTA",
+    "ref": "TRANSFLORESTA Cumbaya - La Floresta",
+    "route": "bus",
+    "to": "La Floresta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6311607,
+  "tags": {
+    "from": "La Floresta",
+    "name": "La Floresta - Cumbaya",
+    "operator": "TRANSFLORESTA",
+    "ref": "TRANSFLORESTA Cumbaya - La Floresta",
+    "route": "bus",
+    "to": "Cumbaya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422495,
+  "tags": {
+    "from": "Colinas del Norte",
+    "name": "Colinas del Norte - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q017",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422500,
+  "tags": {
+    "from": "Santa Rosa III",
+    "name": "Santa Rosa III - Hospitaln Militar",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R9",
+    "route": "bus",
+    "to": "Hospitaln Militar",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422501,
+  "tags": {
+    "from": "Santa Rosa III",
+    "name": "Santa Rosa III - Hospital Militar",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R9",
+    "route": "bus",
+    "to": "Hospital Militar",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422521,
+  "tags": {
+    "from": "La Joya",
+    "name": "La Joya - Capuli - Estación Quitumbe",
+    "operator": "SUR ORIENTAL",
+    "ref": "SUR ORIENTAL-A01",
+    "route": "bus",
+    "to": "Estacion Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422591,
+  "tags": {
+    "from": "Panecillo",
+    "name": "Panecillo - Pululahua",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-208",
+    "route": "bus",
+    "to": "Pululahua",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422600,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Camal Metropolitano - 18 de Octubre",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-44A",
+    "route": "bus",
+    "to": "18 de Octubre",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422603,
+  "tags": {
+    "from": "marin",
+    "name": "Marin - Carcelen Bajo",
+    "operator": "MONSERRAT-031",
+    "ref": "MONSERRAT-031",
+    "route": "bus",
+    "to": "carcelen bajo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422605,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Comite del Pueblo (Zona 11) - Marin 119",
+    "operator": "QUITENO LIBRE-119",
+    "ref": "QUITENO LIBRE-119",
+    "route": "bus",
+    "to": "La Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422607,
+  "tags": {
+    "from": "Estacion Seminario Mayor",
+    "name": "Estación Seminario Mayor - El Placer",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q053",
+    "route": "bus",
+    "to": "El Placer",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422624,
+  "tags": {
+    "from": "El Placer",
+    "name": "El Placer - Estación Seminario Mayor",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q053",
+    "route": "bus",
+    "to": "Estacion Seminario Mayor",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422641,
+  "tags": {
+    "from": "Estacion Quitumbe",
+    "name": "Estación Quitumbe - Capuli - La Joya",
+    "operator": "SUR ORIENTAL",
+    "public_transport:version": "2",
+    "ref": "SUR ORIENTAL-A01",
+    "route": "bus",
+    "to": "La Joya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422642,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - La Pampa",
+    "operator": "CENTRAL NORTE",
+    "public_transport:version": "2",
+    "ref": "CENTRAL NORTE-SNR4",
+    "route": "bus",
+    "to": "La Pamba",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422746,
+  "tags": {
+    "from": "Santa Rosa",
+    "name": "Santa Rosa - Vicentina",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R10",
+    "route": "bus",
+    "to": "Vicentina",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422766,
+  "tags": {
+    "from": "Martha Bucaram",
+    "name": "Martha Bucaram - Estación Quitumbe",
+    "operator": "SUR ORIENTAL",
+    "ref": "SUR ORIENTAL-A112",
+    "route": "bus",
+    "to": "Estacion Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422786,
+  "tags": {
+    "from": "Estacion Quitumbe",
+    "name": "Estación Quitumbe - Martha Bucaram",
+    "operator": "SUR ORIENTAL",
+    "ref": "SUR ORIENTAL-A112",
+    "route": "bus",
+    "to": "Martha Bucaram",
+    "tourism": "Martha Bucaram",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422800,
+  "tags": {
+    "from": "La Pampa",
+    "name": "La Pampa - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "public_transport:version": "2",
+    "ref": "CENTRAL NORTE-SNR4",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422811,
+  "tags": {
+    "from": "Las Cuadras",
+    "name": "Las Cuadras - Marin",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-097",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422817,
+  "tags": {
+    "from": "Vicentina",
+    "name": "Vicentina - Santa Rosa",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R10",
+    "route": "bus",
+    "to": "Santa Rosa",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422819,
+  "tags": {
+    "from": "carcelen bajo",
+    "name": "Carcelen Bajo - Marin",
+    "operator": "MONSERRAT",
+    "ref": "MONSERRAT-031",
+    "route": "bus",
+    "to": "marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422820,
+  "tags": {
+    "from": "La Y",
+    "name": "La Y - Mena del Hierro",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q041",
+    "route": "bus",
+    "to": "Mena del Hierro",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422823,
+  "tags": {
+    "from": "La Independencia",
+    "name": "La Independencia - 24 de Mayo",
+    "operator": "PUEMBO Terminal Río Coca Puembo",
+    "ref": "PUEMBO Terminal Río Coca Puembo",
+    "route": "bus",
+    "to": "24 de Mayo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422825,
+  "tags": {
+    "from": "La Marin",
+    "name": "Marin - Comite del Pueblo (Zona 11) 119",
+    "operator": "QUITENO LIBRE",
+    "ref": "QUITENO LIBRE-119",
+    "route": "bus",
+    "to": "El Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422844,
+  "tags": {
+    "from": "Mena del Hierro",
+    "name": "Mena del Hierro - La Y",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q041",
+    "route": "bus",
+    "to": "La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422867,
+  "tags": {
+    "from": "IESS",
+    "name": "IESS - La Merced",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R11",
+    "route": "bus",
+    "to": "La Merced",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422871,
+  "tags": {
+    "from": "Pululahua",
+    "name": "Pululahua - Panecillo",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-208",
+    "route": "bus",
+    "to": "Panecillo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422872,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Mitad del Mundo",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR11",
+    "route": "bus",
+    "to": "Mitad del Mundo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422876,
+  "tags": {
+    "from": "La Cocha",
+    "name": "La Cocha - Estación Quitumbe",
+    "operator": "SUR ORIENTAL",
+    "ref": "SUR ORIENTAL-A77",
+    "route": "bus",
+    "to": "Estacion Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422898,
+  "tags": {
+    "from": "24 de Mayo",
+    "name": "24 de Mayo - La Independencia",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-027",
+    "route": "bus",
+    "to": "La Independencia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422901,
+  "tags": {
+    "from": "ejido",
+    "name": "Ejido - Brasilia - Carcelen - CarcelenBajo 061",
+    "operator": "CATAR",
+    "ref": "CATAR-061",
+    "route": "bus",
+    "to": "carcelen bajo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422912,
+  "tags": {
+    "from": "Quitus Colonial",
+    "name": "Quitus Colonial - Universidad Central",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-012",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422916,
+  "tags": {
+    "from": "Mitad del Mundo",
+    "name": "Mitad del Mundo - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR11",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6422948,
+  "tags": {
+    "from": "Camal",
+    "name": "Camal - Hipodromo - E. Olimpico 025",
+    "operator": "NACIONAL",
+    "ref": "NACIONAL-025",
+    "route": "bus",
+    "to": "Hipodromo - E. Olimpico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423092,
+  "tags": {
+    "from": "Carcelen Bajo",
+    "name": "CarcelenBajo - Carcelen - Brasilia - Ejido 061",
+    "operator": "CATAR",
+    "ref": "CATAR-061",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423258,
+  "tags": {
+    "from": "Estacion Quitumbe",
+    "name": "Estación Quitumbe - La Cocha",
+    "operator": "SUR ORIENTAL",
+    "ref": "SUR ORIENTAL-A77",
+    "route": "bus",
+    "to": "La Cocha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423263,
+  "tags": {
+    "from": "ejido",
+    "name": "Ejido - La Josefina 062",
+    "operator": "CATAR",
+    "ref": "CATAR-062",
+    "route": "bus",
+    "to": "la josefina",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423273,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Las Cuadras",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-097",
+    "route": "bus",
+    "to": "Las Cuadras",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423281,
+  "tags": {
+    "from": "E. Olimpico - Hipodromo",
+    "name": "E. Olimpico - Hipodromo - Camal 025",
+    "operator": "NACIONAL",
+    "ref": "NACIONAL-025",
+    "route": "bus",
+    "to": "Camal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423288,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Pisuli",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q021",
+    "route": "bus",
+    "to": "Pisuli",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423292,
+  "tags": {
+    "from": "La Merced",
+    "name": "La Merced - IESS",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R11",
+    "route": "bus",
+    "to": "IESS",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423296,
+  "tags": {
+    "from": "Lucha de los Pobres",
+    "name": "Lucha de los Pobres - Estación El Recreo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q14",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423298,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - Velasco",
+    "operator": "AGUILA DORADA",
+    "ref": "AGUILA DORADA-156",
+    "route": "bus",
+    "to": "Velasco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423301,
+  "tags": {
+    "from": "La Josefina",
+    "name": "La Josefina - Ejido 062",
+    "operator": "CATAR",
+    "ref": "CATAR-062",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423343,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Estación El Recreo - Lucha de los Pobres",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q14",
+    "route": "bus",
+    "to": "Lucha de los Pobres",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423344,
+  "tags": {
+    "from": "Pisuli",
+    "name": "Pisuli - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q021",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423347,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Planada",
+    "operator": "RAPITRANS",
+    "ref": "RAPITRANS-154",
+    "route": "bus",
+    "to": "Planada",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423385,
+  "tags": {
+    "from": "UCE",
+    "name": "UCE - Mena 2",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R15",
+    "route": "bus",
+    "to": "Mena 2",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423389,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Planada",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR2",
+    "route": "bus",
+    "to": "Planada",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423398,
+  "tags": {
+    "from": "Guamani",
+    "name": "Guamani - Estación Moran Valverde",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q07",
+    "route": "bus",
+    "to": "Estacion Moran Valverde",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423404,
+  "tags": {
+    "from": "Universidad Central",
+    "name": "Universidad Central - Quitus Colonial",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-012",
+    "route": "bus",
+    "to": "Quitus Colonial",
+    "tourism": "Quitus Colonial",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423407,
+  "tags": {
+    "from": "Cochapamba",
+    "name": "Cochapamba Sur - Cochapamba Norte - Don Bosco 064",
+    "operator": "CATAR",
+    "ref": "CATAR-064",
+    "route": "bus",
+    "to": "Don Bosco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423415,
+  "tags": {
+    "from": "Planada",
+    "name": "Planada - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR2",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423417,
+  "tags": {
+    "from": "La Mena 2",
+    "name": "Mena 2 - UCE",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R15",
+    "route": "bus",
+    "to": "UCE",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423418,
+  "tags": {
+    "from": "Jardin del Valle",
+    "name": "Jardin del Valle - Monjas - Las Casas",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-040",
+    "route": "bus",
+    "to": "Las Casas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423444,
+  "tags": {
+    "from": "Velasco",
+    "name": "Velasco - Ejido",
+    "operator": "AGUILA DORADA",
+    "ref": "AGUILA DORADA-156",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423446,
+  "tags": {
+    "from": "Estacion Moran Valverde",
+    "name": "Estación Moran Valverde - Guamani",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q07",
+    "route": "bus",
+    "to": "Guamani",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423448,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Roldos",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q018",
+    "route": "bus",
+    "to": "Roldos",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423457,
+  "tags": {
+    "from": "Roldos",
+    "name": "Roldos - Jardin 153",
+    "operator": "AGUILA DORADA",
+    "ref": "AGUILA DORADA-153",
+    "route": "bus",
+    "to": "Jardin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423459,
+  "tags": {
+    "from": "Roldos",
+    "name": "Roldos - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q018",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423460,
+  "tags": {
+    "from": "Ferroviaria",
+    "name": "Ferroviaria - Estación El Recreo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q15",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423463,
+  "tags": {
+    "from": "Don Bosco",
+    "name": "Don Bosco - Cochapamba Norte - Cochapamba Sur 064",
+    "operator": "CATAR",
+    "ref": "CATAR-064",
+    "route": "bus",
+    "to": "Cochapamba Sur",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423468,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Estación El Recreo - Ferroviaria",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q15",
+    "route": "bus",
+    "to": "Ferroviaria",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423470,
+  "tags": {
+    "from": "La Prensa",
+    "name": "La Prensa - Santa Maria de Cotocollao",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q039",
+    "route": "bus",
+    "to": "Santa Maria de Cotocollao",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423476,
+  "tags": {
+    "from": "Santa Maria de Cotocollao",
+    "name": "Santa Maria de Cotocollao - La Prensa",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q039",
+    "route": "bus",
+    "to": "La Prensa",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423477,
+  "tags": {
+    "from": "Seminario Mayor",
+    "name": "Seminario Mayor - Santa Clara",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R20",
+    "route": "bus",
+    "to": "Santa Clara",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423480,
+  "tags": {
+    "from": "Carcelen",
+    "name": "Carcelen - Marin 113",
+    "operator": "CATAR",
+    "ref": "CATAR-113",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423482,
+  "tags": {
+    "from": "Laureles",
+    "name": "Laureles - Estación La Y",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q06",
+    "route": "bus",
+    "to": "Estacion La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423501,
+  "tags": {
+    "from": "Jardin",
+    "name": "Jardin - Roldos 153",
+    "operator": "AGUILA DORADA",
+    "ref": "AGUILA DORADA-153",
+    "route": "bus",
+    "to": "Roldos",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423664,
+  "tags": {
+    "from": "marin",
+    "name": "Marin - Carcelen 113",
+    "operator": "CATAR",
+    "ref": "CATAR-113",
+    "route": "bus",
+    "to": "carcelen",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423675,
+  "tags": {
+    "from": "La Pulida",
+    "name": "La Pulida - Ejido 130",
+    "operator": "CATAR",
+    "ref": "CATAR-130",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423686,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - La Pulida 130",
+    "operator": "CATAR",
+    "ref": "CATAR-130",
+    "route": "bus",
+    "to": "La Pulida",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423695,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - 23 de Junio",
+    "operator": "PAQUISHA",
+    "ref": "PAQUISHA-074",
+    "route": "bus",
+    "to": "23 de Junio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6423748,
+  "tags": {
+    "from": "23 de Junio",
+    "name": "23 de Junio - Ejido",
+    "operator": "PAQUISHA",
+    "ref": "PAQUISHA-074",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424084,
+  "tags": {
+    "from": "Las Casas",
+    "name": "Las Casas - Monjas - Jardin del Valle",
+    "operator": "TRANSPLANETA",
+    "public_transport:version": "2",
+    "ref": "TRANSPLANETA-040",
+    "route": "bus",
+    "to": "Jardin del Valle",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424171,
+  "tags": {
+    "from": "Ciudad Serrán",
+    "name": "Ciudad Serrán - San José - Cutuglagua - San Roque",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-046",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424269,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Cutuglagua - San José - Ciudad Serrán",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-046",
+    "route": "bus",
+    "to": "Ciudad Serrán",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424618,
+  "tags": {
+    "from": "Parque Metrosur",
+    "name": "Parque Metrosur - San Juan de Turubamba - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-078",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424634,
+  "tags": {
+    "from": "Parque Metrosur",
+    "name": "Parque Metrosur - San Juan de Turubamba - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-078",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6424677,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - San Juan de Turubamba - Parque Metrosur",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-078",
+    "route": "bus",
+    "to": "Parque Metrosur",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425068,
+  "tags": {
+    "from": "Planada",
+    "name": "Planada - Marin",
+    "operator": "RAPITRANS",
+    "ref": "RAPITRANS-154",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425069,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Zabala",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q07",
+    "route": "bus",
+    "to": "Zabala",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425161,
+  "tags": {
+    "from": "Santa Clara",
+    "name": "Santa Clara - Seminario Mayor",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R20",
+    "route": "bus",
+    "to": "Seminario Mayor",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425165,
+  "tags": {
+    "from": "Zabala",
+    "name": "Zabala - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q07",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425168,
+  "tags": {
+    "from": "Ferroviaria",
+    "name": "Ferroviaria - Marin",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-152",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425174,
+  "tags": {
+    "from": "Condado",
+    "name": "El Condado - La Marin",
+    "operator": "PAQUISHA",
+    "ref": "PAQUISHA-106",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425177,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ferroviaria",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-152",
+    "route": "bus",
+    "to": "Ferroviaria",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425178,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - 6 de Julio",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-25",
+    "route": "bus",
+    "to": "6 de Julio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425186,
+  "tags": {
+    "from": "La Dolorosa",
+    "name": "La Dolorosa - Estadio Olimpico",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-R2",
+    "route": "bus",
+    "to": "Estadio Olímpico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425203,
+  "tags": {
+    "from": "Atacazo",
+    "name": "Atacazo - Mariana de Jesús",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-005",
+    "route": "bus",
+    "to": "Mariana de Jesús",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425205,
+  "tags": {
+    "from": "Santo Domingo",
+    "name": "Santo Domingo - Cutuglagua - San Roque",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-46A",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425209,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - Carapungo - Ecuador - Bicentenario",
+    "operator": "SEMGYLLFOR",
+    "ref": "SEMGYLLFOR-069",
+    "route": "bus",
+    "to": "Bicentenario",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425211,
+  "tags": {
+    "from": "6 de Julio",
+    "name": "6 de Julio - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-25",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425213,
+  "tags": {
+    "from": "Estadio Olimpico",
+    "name": "Estadio Olimpico - La Dolorosa",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-R2",
+    "route": "bus",
+    "to": "La Dolorosa",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425214,
+  "tags": {
+    "from": "Mariana de Jesús",
+    "name": "Mariana de Jesús - Atacazo",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-005",
+    "route": "bus",
+    "to": "Atacazo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425215,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Agua Clara",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-19",
+    "route": "bus",
+    "to": "Agua Clara",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425223,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Cutuglagua - Santo Domingo",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-46A",
+    "route": "bus",
+    "to": "Santo Domingo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425224,
+  "tags": {
+    "from": "El Paraiso",
+    "name": "El Paraiso - La Magdalena",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-R8",
+    "route": "bus",
+    "to": "La Magdalena",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425232,
+  "tags": {
+    "from": "Reino de Quito",
+    "name": "Reino de Quito - Marin",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-024",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425236,
+  "tags": {
+    "from": "La Magdalena",
+    "name": "La Magdalena - El Paraiso",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-R8",
+    "route": "bus",
+    "to": "El Paraiso",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425238,
+  "tags": {
+    "from": "Agua Clara",
+    "name": "Agua Clara - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-19",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425254,
+  "tags": {
+    "from": "Marin",
+    "name": "La Marin - El Condado",
+    "operator": "PAQUISHA",
+    "ref": "PAQUISHA-106",
+    "route": "bus",
+    "to": "Condado",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425255,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Caupicho - Ciudad Jardin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78A",
+    "route": "bus",
+    "to": "Ciudad Jardin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425262,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Reino de Quito",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-024",
+    "route": "bus",
+    "to": "Reino de Quito",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425263,
+  "tags": {
+    "from": "Camal",
+    "name": "Camal - El Inca 090",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-090",
+    "route": "bus",
+    "to": "El Inca",
+    "tourism": "El Inca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425265,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Comite del Pueblo",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-20",
+    "route": "bus",
+    "to": "Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425290,
+  "tags": {
+    "from": "Parlamento",
+    "name": "Parlamento - Ciudadela Alegria - Pueblo Blanco",
+    "operator": "GUADALAJARA",
+    "ref": "GUADALAJARA-009",
+    "route": "bus",
+    "to": "Pueblo Blanco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425292,
+  "tags": {
+    "from": "San Francisco de Asis",
+    "name": "San Francisco de Asis - Floresta",
+    "operator": "LATINA",
+    "ref": "LATINA-R12",
+    "route": "bus",
+    "to": "Floresta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425300,
+  "tags": {
+    "from": "Ciudad Jardin",
+    "name": "Ciudad Jardin - Caupicho - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78A",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425301,
+  "tags": {
+    "from": "Musculos y Rieles",
+    "name": "Musculos y Rieles - Caupicho - UCE",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-028",
+    "route": "bus",
+    "to": "UCE",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425303,
+  "tags": {
+    "from": "Bicentenario",
+    "name": "Bicentenario - Ecuador - Carapungo - Ejido",
+    "operator": "SEMGYLLFOR",
+    "ref": "SEMGYLLFOR-069",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425312,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Santo Tomas 2 - Garrochal - Ciudad Jardin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78B",
+    "route": "bus",
+    "to": "Ciudad Jardi",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425319,
+  "tags": {
+    "from": "Floresta",
+    "name": "Floresta - San Francisco de Asis",
+    "operator": "LATINA",
+    "ref": "LATINA-R12",
+    "route": "bus",
+    "to": "San Francisco de Asis",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425321,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Comite del Pueblo - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-20",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425322,
+  "tags": {
+    "from": "UCE",
+    "name": "UCE - Caupicho - Musculos y Rieles",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-028",
+    "route": "bus",
+    "to": "Musculos y Rieles",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425323,
+  "tags": {
+    "from": "El Inca",
+    "name": "El Inca - Camal 090",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-090",
+    "route": "bus",
+    "to": "Camal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425326,
+  "tags": {
+    "from": "Ciudad Jardin",
+    "name": "Ciudad Jardi - Garrochal - Santo Tomas 2 - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78B",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425340,
+  "tags": {
+    "from": "Seminario Mayor",
+    "name": "Seminario Mayor - Union Popular - Beaterio",
+    "operator": "TRANSLATINOS",
+    "ref": "TRANSLATINOS-135",
+    "route": "bus",
+    "to": "Beaterio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425344,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Cumbaya",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-22",
+    "route": "bus",
+    "to": "Cumbaya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425346,
+  "tags": {
+    "from": "Ciudadela Tarqui",
+    "name": "Ciudadela Tarqui - Marin",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-047",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425348,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Venecia - Terranova - Ciudad Jardin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78C",
+    "route": "bus",
+    "to": "Ciudad Jardin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425351,
+  "tags": {
+    "from": "Hospital Carolo",
+    "name": "Hospital Carolo - Registro Civil - Floresta",
+    "operator": "LATINA",
+    "ref": "LATINA-R13",
+    "route": "bus",
+    "to": "Floresta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425353,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Venecia - Terranova - Ciudad Jardin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78C",
+    "route": "bus",
+    "to": "Ciudad Jardin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425381,
+  "tags": {
+    "from": "Pueblo Blanco",
+    "name": "Pueblo Blanco - Ciudadela Alegria - Parlamento",
+    "operator": "GUADALAJARA",
+    "ref": "GUADALAJARA-009",
+    "route": "bus",
+    "to": "Parlamento",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425383,
+  "tags": {
+    "from": "Forestal Alta",
+    "name": "Forestal Alta - Villaflora - Universidad Central",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-151",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425385,
+  "tags": {
+    "from": "Trebol",
+    "name": "Trebol - Buenos Aires 093",
+    "operator": "REINO DE QUITO",
+    "ref": "REINO DE QUITO-093",
+    "route": "bus",
+    "to": "Buenos Aires",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425448,
+  "tags": {
+    "from": "Buenos Aires",
+    "name": "Buenos Aires - Trebol 093",
+    "operator": "REINO DE QUITO",
+    "ref": "REINO DE QUITO-093",
+    "route": "bus",
+    "to": "Trebol",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425494,
+  "tags": {
+    "from": "Universidad Central",
+    "name": "Universidad Central - Villaflora - Forestal Alta",
+    "operator": "TRANSZETA",
+    "ref": "TRANSZETA-151",
+    "route": "bus",
+    "to": "Forestal Alta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425497,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ciudadela Tarqui",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-047",
+    "route": "bus",
+    "to": "Ciudadela Tarqui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425498,
+  "tags": {
+    "from": "Beaterio",
+    "name": "Beaterio - Union Popular - Seminario Mayor",
+    "operator": "TRANSLATINOS",
+    "ref": "TRANSLATINOS-135",
+    "route": "bus",
+    "to": "Seminario Mayor",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425499,
+  "tags": {
+    "from": "Ciudad Jardin",
+    "name": "Ciudad Jardin - Terranova - Venecia - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-78C",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425501,
+  "tags": {
+    "from": "Eden",
+    "name": "Eden - San Pablo 096",
+    "operator": "REINO DE QUITO",
+    "ref": "REINO DE QUITO-096",
+    "route": "bus",
+    "to": "San Pablo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425504,
+  "tags": {
+    "from": "Luz y Vida",
+    "name": "Luz y Vida - Nuevo Amanecer - Jardin",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-098",
+    "route": "bus",
+    "to": "Jardin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425510,
+  "tags": {
+    "from": "Terminal M. Ofelia",
+    "name": "Terminal M. Ofelia - Bellavista - Ana María",
+    "operator": "SAN JUAN DE CALDERÓN",
+    "ref": "SAN JUAN DE CALDERÓN-245",
+    "route": "bus",
+    "to": "Ana María",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425515,
+  "tags": {
+    "from": "La Isla",
+    "name": "La Isla - Las Casas",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-R14",
+    "route": "bus",
+    "to": "Las Casas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425518,
+  "tags": {
+    "from": "Chorrera",
+    "name": "Chorrera - San Juan - Bolivia",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109",
+    "route": "bus",
+    "to": "Bolivia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425536,
+  "tags": {
+    "from": "San Pablo",
+    "name": "San Pablo - Eden 096",
+    "operator": "REINO DE QUITO",
+    "ref": "REINO DE QUITO-096",
+    "route": "bus",
+    "to": "Eden",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425538,
+  "tags": {
+    "from": "Bolivia",
+    "name": "Bolivia - San Juan - Chorrera",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109",
+    "route": "bus",
+    "to": "Chorrera",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425551,
+  "tags": {
+    "from": "Floresta",
+    "name": "Floresta - Registro Civil - Hospital Carolo",
+    "operator": "LATINA",
+    "ref": "LATINA-R13",
+    "route": "bus",
+    "to": "Hospital Carolo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425556,
+  "tags": {
+    "from": "San Salvador",
+    "name": "San Salvador - Colegio Mejia",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109A",
+    "route": "bus",
+    "to": "Colegio Mejia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425595,
+  "tags": {
+    "from": "Las Casas",
+    "name": "Las Casas - La Isla",
+    "operator": "JUAN PABLO",
+    "public_transport:version": "2",
+    "ref": "JUAN PABLO II-R14",
+    "route": "bus",
+    "to": "La Isla",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425596,
+  "tags": {
+    "from": "Ana María",
+    "name": "Ana María - Bellavista - Terminal M. Ofelia",
+    "operator": "SAN JUAN DE CALDERÓN",
+    "ref": "SAN JUAN DE CALDERÓN-245",
+    "route": "bus",
+    "to": "Terminal M. Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425597,
+  "tags": {
+    "bus": "yes",
+    "from": "Cumbaya",
+    "name": "Cumbaya - Estación Río Coca",
+    "operator": "ECOVIA",
+    "public_transport": "stop_position",
+    "ref": "ECOVIA-Q-22",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425642,
+  "tags": {
+    "from": "Colegio Mejia",
+    "name": "Colegio Mejia - San Salvador",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109A",
+    "route": "bus",
+    "to": "San Salvador",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425643,
+  "tags": {
+    "from": "San Juan de Calderon",
+    "name": "San Juan de Calderon - Calderon",
+    "operator": "SAN JUAN DE CALDERON",
+    "ref": "SAN JUAN DE CALDERON-246",
+    "route": "bus",
+    "to": "Calderon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425647,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - La Luz",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-18",
+    "route": "bus",
+    "to": "La Luz",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425649,
+  "tags": {
+    "from": "Focalpi",
+    "name": "Focalpi - Universidad Central",
+    "operator": "MARISCAL SUCRE",
+    "ref": "MARISCAL SUCRE-084",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425651,
+  "tags": {
+    "from": "Bolivia",
+    "name": "Bolivia - Tejar - Chorrera",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109B",
+    "route": "bus",
+    "to": "Chorrera",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425653,
+  "tags": {
+    "from": "Calderon",
+    "name": "Calderon - San Juan de Calderon",
+    "operator": "SAN JUAN DE CALDERON",
+    "ref": "SAN JUAN DE CALDERON-246",
+    "route": "bus",
+    "to": "San Juan de Calderon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425657,
+  "tags": {
+    "from": "Estadio Olimpico",
+    "name": "Estadio Olimpico - Chillogallo - Cristo Rey",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-R01",
+    "route": "bus",
+    "to": "Cristo Rey",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425660,
+  "tags": {
+    "from": "Chorrera",
+    "name": "Chorrera - Tejar - Bolivia",
+    "operator": "21 DE JULIO",
+    "ref": "21 DE JULIO-109B",
+    "route": "bus",
+    "to": "Bolivia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425663,
+  "tags": {
+    "from": "San Juan",
+    "name": "San Juan - San Roque",
+    "operator": "SAN JUAN DE CALDERON",
+    "ref": "SAN JUAN DE CALDERON-247",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425666,
+  "tags": {
+    "from": "La Luz",
+    "name": "La Luz - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-18",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425678,
+  "tags": {
+    "from": "Universidad Central",
+    "name": "Universidad Central - La Victoria",
+    "operator": "LUJOTURISSA",
+    "ref": "LUJOTURISSA-075",
+    "route": "bus",
+    "to": "La Victoria",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425686,
+  "tags": {
+    "from": "Universidad Central",
+    "name": "Universidad Central - Focalpi",
+    "operator": "MARISCAL SUCRE",
+    "ref": "MARISCAL SUCRE-084",
+    "route": "bus",
+    "to": "Focalpi",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425714,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - San Juan",
+    "operator": "SAN JUAN DE CALDERON",
+    "ref": "SAN JUAN DE CALDERON-247",
+    "route": "bus",
+    "to": "San Juan",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425724,
+  "tags": {
+    "from": "Orquideas",
+    "name": "Orquideas - Hospital Metropolitano",
+    "operator": "MARISCAL SUCRE",
+    "ref": "MARISCAL SUCRE-085",
+    "route": "bus",
+    "to": "Hospital Metropolitano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425726,
+  "tags": {
+    "from": "Esperanza",
+    "name": "Esperanza - Chillogallo - Marin",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-059",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425744,
+  "tags": {
+    "from": "Orquideas",
+    "name": "Orquideas - Hospital Metropolitano",
+    "operator": "MARISCAL SUCRE",
+    "ref": "MARISCAL SUCRE-085",
+    "route": "bus",
+    "to": "Hospital Metropolitano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425777,
+  "tags": {
+    "from": "Hospital Metropolitano",
+    "name": "Hospital Metropolitano - Orquideas",
+    "operator": "MARISCAL SUCRE",
+    "ref": "MARISCAL SUCRE-085",
+    "route": "bus",
+    "to": "Orquideas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425780,
+  "tags": {
+    "from": "Guapulo",
+    "name": "Guapulo - Las Alcantarillas",
+    "operator": "QUITO",
+    "ref": "QUITO-021",
+    "route": "bus",
+    "to": "Las Alcantarillas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425817,
+  "tags": {
+    "from": "Las Alcantarillas",
+    "name": "Las Alcantarillas - Guapulo",
+    "operator": "QUITO",
+    "ref": "QUITO-021",
+    "route": "bus",
+    "to": "Guapulo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425835,
+  "tags": {
+    "from": "Mastodontes",
+    "name": "Mastodontes - Cotocollao",
+    "operator": "MONSERRAT",
+    "ref": "MONSERRAT-063",
+    "route": "bus",
+    "to": "Cotocollao",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425841,
+  "tags": {
+    "from": "Quitumbe",
+    "name": "Quitumbe - Marin",
+    "operator": "QUITO",
+    "ref": "QUITO-056",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425846,
+  "tags": {
+    "from": "Cotocollao",
+    "name": "Cotocollao - Mastodontes",
+    "operator": "MONSERRAT",
+    "ref": "MONSERRAT-063",
+    "route": "bus",
+    "to": "Mastodontes",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425969,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Quitumbe",
+    "operator": "QUITO",
+    "ref": "QUITO-056",
+    "route": "bus",
+    "to": "Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425971,
+  "tags": {
+    "from": "Marin",
+    "name": "La Marin - Comite del Pueblo 022",
+    "operator": "ALBORADA",
+    "ref": "ALBORADA-022",
+    "route": "bus",
+    "to": "Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6425996,
+  "tags": {
+    "from": "La Cocha",
+    "name": "La Cocha - San Martín de Porres - Villaflora",
+    "operator": "SEIS DE DICIEMBRE",
+    "ref": "SEIS DE DICIEMBRE-014",
+    "route": "bus",
+    "to": "Villaflora",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426000,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Comite del Pueblo - La Marin 022",
+    "operator": "ALBORADA",
+    "ref": "ALBORADA-022",
+    "route": "bus",
+    "to": "La Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426007,
+  "tags": {
+    "from": "Villaflora",
+    "name": "Villaflora - San Martín de Porres - La Cocha",
+    "operator": "SEIS DE DICIEMBRE",
+    "ref": "SEIS DE DICIEMBRE-014",
+    "route": "bus",
+    "to": "La Cocha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426010,
+  "tags": {
+    "from": "Chillogallo",
+    "name": "Chillogallo - 23 de Mayo - Marin",
+    "operator": "LATINA",
+    "ref": "LATINA-068",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426018,
+  "tags": {
+    "from": "La Gasca",
+    "name": "La Gasca - Barrionuevo",
+    "operator": "SEIS DE DICIEMBRE",
+    "ref": "SEIS DE DICIEMBRE-036",
+    "route": "bus",
+    "to": "Barrionuevo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426036,
+  "tags": {
+    "from": "Barrionuevo",
+    "name": "Barrionuevo - La Gasca",
+    "operator": "SEIS DE DICIEMBRE",
+    "ref": "SEIS DE DICIEMBRE-036",
+    "route": "bus",
+    "to": "La Gasca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426037,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - 23 de Mayo - Chillogallo",
+    "operator": "LATINA",
+    "ref": "LATINA-068",
+    "route": "bus",
+    "to": "Chillogallo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426052,
+  "tags": {
+    "from": "Llano Grande",
+    "name": "Llano Grande - Terminal Rio Coca",
+    "operator": "LLANO GRANDE",
+    "ref": "LLANO GRANDE-248",
+    "route": "bus",
+    "to": "Terminal Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426058,
+  "tags": {
+    "from": "Terminal Rio Coca",
+    "name": "Terminal Rio Coca - Llano Grande",
+    "operator": "LLANO GRANDE",
+    "ref": "LLANO GRANDE-248",
+    "route": "bus",
+    "to": "Llano Grande",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6426059,
+  "tags": {
+    "from": "Colon",
+    "name": "Colón - Camal - La Clemencia",
+    "operator": "VICTORIA",
+    "ref": "VICTORIA-002",
+    "route": "bus",
+    "to": "La Clemencia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427154,
+  "tags": {
+    "from": "La Gasca",
+    "name": "La Gasca - Oriente Quiteno",
+    "operator": "VICTORIA",
+    "ref": "VICTORIA-019",
+    "route": "bus",
+    "to": "Oriente Quiteno",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427204,
+  "tags": {
+    "from": "Oriente Quiteno",
+    "name": "Oriente Quiteno - La Gasca",
+    "operator": "VICTORIA",
+    "ref": "VICTORIA-019",
+    "route": "bus",
+    "to": "La Gasca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427241,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Monteserrin",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-17",
+    "route": "bus",
+    "to": "Monteserrin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427262,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Chillogallo - Esperanza",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-059",
+    "route": "bus",
+    "to": "Esperanza",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427271,
+  "tags": {
+    "from": "Monteserrin",
+    "name": "Monteserrin - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-17",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427277,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Nayon",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-24",
+    "route": "bus",
+    "to": "Nayon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427285,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Quintana 118",
+    "operator": "QUITENO LIBRE",
+    "ref": "QUITENO LIBRE-118",
+    "route": "bus",
+    "to": "Quintana",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427287,
+  "tags": {
+    "from": "Mariana de Jesús",
+    "name": "Mariana de Jesús - Chillogallo - La Esperanza",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-R03",
+    "route": "bus",
+    "to": "La Esperanza",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427307,
+  "tags": {
+    "from": "Nayon",
+    "name": "Nayon - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-24",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427309,
+  "tags": {
+    "from": "Estacion Rio Coca",
+    "name": "Estación Río Coca - Zambiza",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-23",
+    "route": "bus",
+    "to": "Zambiza",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427312,
+  "tags": {
+    "from": "Estadio Olimpico",
+    "name": "Estadio Olimpico - San Fernando - Peralta 140",
+    "operator": "METROTRANS",
+    "ref": "METROTRANS-140",
+    "route": "bus",
+    "to": "Peralta",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427329,
+  "tags": {
+    "from": "Quintana",
+    "name": "Quintana - Marin 118",
+    "operator": "QUITENO LIBRE",
+    "ref": "QUITENO LIBRE-118",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427362,
+  "tags": {
+    "from": "Zambiza",
+    "name": "Zambiza - Estación Río Coca",
+    "operator": "ECOVIA",
+    "ref": "ECOVIA-Q-23",
+    "route": "bus",
+    "to": "Estacion Rio Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427363,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Colinas del Norte",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q017",
+    "route": "bus",
+    "to": "Colinas del Norte",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427385,
+  "tags": {
+    "from": "Carcelen bajo",
+    "name": "Carcelen bajo - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "public_transport:version": "2",
+    "ref": "CENTRAL NORTE-Q024",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427388,
+  "tags": {
+    "from": "Estacion Moran Valverde",
+    "name": "Estación Moran Valverde - Camal Metropolitano",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q02",
+    "route": "bus",
+    "to": "Camal Metropolitano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427390,
+  "tags": {
+    "from": "Atucucho",
+    "name": "Atucucho - Dos Puentes - Terminal La Magdalena",
+    "operator": "SAN CARLOS-051",
+    "ref": "SAN CARLOS-051",
+    "route": "bus",
+    "to": "Terminal La Magdalena",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427423,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Carcelen bajo",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q024",
+    "route": "bus",
+    "to": "Carcelen Bajo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427431,
+  "tags": {
+    "from": "Camal Metropolitano",
+    "name": "Camal Metropolitano - Estación Moran Valverde",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q02",
+    "route": "bus",
+    "to": "Estacion Moran Valverde",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427434,
+  "tags": {
+    "from": "Terminal La Magdalena",
+    "name": "Terminal La Magdalena - Dos Puentes - Atucucho",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-051",
+    "route": "bus",
+    "to": "Atucucho",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427437,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Estación El Recreo - Chillogallo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q12",
+    "route": "bus",
+    "to": "Chillogallo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427446,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Carapungo",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q025",
+    "route": "bus",
+    "to": "Carapungo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427455,
+  "tags": {
+    "from": "Peralta",
+    "name": "Peralta - San Fernando - Estadio Olimpico 140",
+    "operator": "METROTRANS",
+    "ref": "METROTRANS-140",
+    "route": "bus",
+    "to": "Estadio Olimpico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427473,
+  "tags": {
+    "from": "Carapungo",
+    "name": "Carapungo - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q025",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427499,
+  "tags": {
+    "from": "Curiquingue",
+    "name": "Curiquingue - Roldos - Dos Puentes - La Magdalena",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-089",
+    "route": "bus",
+    "to": "La Magdalena",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427504,
+  "tags": {
+    "from": "Chillogallo",
+    "name": "Chillogallo - Estación El Recreo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q12",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427507,
+  "tags": {
+    "from": "Terminal La Ofelia",
+    "name": "Estación Ofelia - Calderon",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q08",
+    "route": "bus",
+    "to": "Calderon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427514,
+  "tags": {
+    "from": "Rocio de Guamani",
+    "name": "Rocio de Guamani - UCE - Estadio Olimpico",
+    "operator": "METROTRANS",
+    "ref": "METROTRANS-141",
+    "route": "bus",
+    "to": "Estadio Olimpico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427516,
+  "tags": {
+    "from": "Calderon",
+    "name": "Calderon - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q08",
+    "route": "bus",
+    "to": "Estacion la Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427517,
+  "tags": {
+    "from": "La Magdalena",
+    "name": "La Magdalena - Dos Puentes - Roldos - Curiquingue",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-089",
+    "route": "bus",
+    "to": "Curiquingue",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427545,
+  "tags": {
+    "from": "La Victoria",
+    "name": "La Victoria - Universidad Central",
+    "operator": "LUJOTURISSA",
+    "ref": "LUJOTURISSA-075",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427553,
+  "tags": {
+    "from": "Calacali",
+    "name": "Calacali - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "public_transport:version": "2",
+    "ref": "CENTRAL NORTE-SNR3",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427555,
+  "tags": {
+    "from": "Magdalena",
+    "name": "Magdalena - 2 Puentes - Estadio de Liga - Ofelia",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-088",
+    "route": "bus",
+    "to": "Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427560,
+  "tags": {
+    "from": "Estadio Olimpico",
+    "name": "Estadio Olimpico - UCE - Rocio de Guamani",
+    "operator": "METROTRANS",
+    "ref": "METROTRANS-141",
+    "route": "bus",
+    "to": "Rocio de Guamani",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427561,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Atucucho",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR5",
+    "route": "bus",
+    "to": "Atucucho",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427565,
+  "tags": {
+    "from": "Estacion Ofelia",
+    "name": "Estación Ofelia - Calacali",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR3",
+    "route": "bus",
+    "to": "Calacali",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427567,
+  "tags": {
+    "from": "Atucucho",
+    "name": "Atucucho - Estación Ofelia",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-SNR5",
+    "route": "bus",
+    "to": "Estacion Ofelia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427573,
+  "tags": {
+    "from": "Atacucho",
+    "name": "Atucucho - Comite del Pueblo",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q051",
+    "route": "bus",
+    "to": "Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427581,
+  "tags": {
+    "from": "Ofelia",
+    "name": "Ofelia - Estadio de Liga - 2 Puentes - Magdalena",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-088",
+    "route": "bus",
+    "to": "Magdalena",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427588,
+  "tags": {
+    "from": "Trinidad",
+    "name": "Trinidad - Guamani - Marin",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-126",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427590,
+  "tags": {
+    "from": "Centro Historic",
+    "name": "Centro Historic - Solanda - Ciudadela el Ejercito",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-008",
+    "route": "bus",
+    "to": "Ciudadela el Ejercito",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427593,
+  "tags": {
+    "from": "Ciudadela el Ejercito",
+    "name": "Ciudadela el Ejercito - Solanda - Centro Historic",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-008",
+    "route": "bus",
+    "to": "Centro Historic",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427594,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Comite del Pueblo - Atucucho",
+    "operator": "CENTRAL NORTE",
+    "ref": "CENTRAL NORTE-Q051",
+    "route": "bus",
+    "to": "Atuchuco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427625,
+  "tags": {
+    "from": "La Esperanza",
+    "name": "La Esperanza - Chillogallo - Mariana de Jesus",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-R03",
+    "route": "bus",
+    "to": "Mariana de Jesus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427644,
+  "tags": {
+    "from": "Los Andes",
+    "name": "Los Andes - Solanda - Marin",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-121",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427651,
+  "tags": {
+    "from": "Cima de la Libertad",
+    "name": "Cima de la Libertad - Bellavista 054",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-054",
+    "route": "bus",
+    "to": "Bellavista",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427669,
+  "tags": {
+    "from": "Cristo Rey",
+    "name": "Cristo Rey - Chillogallo - Estadio Olimpico",
+    "operator": "SETRAMAS",
+    "ref": "SETRAMAS-R01",
+    "route": "bus",
+    "to": "Estadio Olimpico",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427673,
+  "tags": {
+    "from": "Buenaventura de Ch.",
+    "name": "Buenaventura de Ch. - Libertad - P. Artigas",
+    "operator": "SERVIAGOSTO",
+    "ref": "SERVIAGOSTO-R18",
+    "route": "bus",
+    "to": "P. Artigas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427676,
+  "tags": {
+    "from": "Bellavista",
+    "name": "Bellavista - Cima de la Libertad 054",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-054",
+    "route": "bus",
+    "to": "Cima de la Libertad",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427694,
+  "tags": {
+    "from": "P. Artigas",
+    "name": "P. Artigas - Libertad - Buenaventura de Ch.",
+    "operator": "SERVIAGOSTO",
+    "ref": "SERVIAGOSTO-R18",
+    "route": "bus",
+    "to": "Buenaventura de Ch.",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427726,
+  "tags": {
+    "from": "Universidad Central",
+    "name": "Universidad Central - La Victoria",
+    "operator": "LUJOTURISSA",
+    "ref": "LUJOTURISSA-075",
+    "route": "bus",
+    "to": "La Victoria",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427747,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Solanda - Los Andes",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-121",
+    "route": "bus",
+    "to": "Los Andes",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427748,
+  "tags": {
+    "from": "La Joya",
+    "name": "La Joya - Cutuglagua - Universidad Central",
+    "operator": "LUJOTURISSA",
+    "ref": "LUJOTURISSA-076",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427757,
+  "tags": {
+    "from": "La Joya",
+    "name": "La Joya - Cutuglagua - Universidad Central",
+    "operator": "LUJOTURISSA",
+    "ref": "LUJOTURISSA-076",
+    "route": "bus",
+    "to": "Universidad Central",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427784,
+  "tags": {
+    "from": "Ciudadela Lozada",
+    "name": "Ciudadela Lozada - Guamani - San Roque",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-038",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427807,
+  "tags": {
+    "bus": "yes",
+    "from": "Universidad Central",
+    "name": "Universidad Central - Cutuglagua - La Joya",
+    "operator": "LUJOTURISSA",
+    "public_transport": "stop_position",
+    "ref": "LUJOTURISSA-076",
+    "route": "bus",
+    "to": "La Joya",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427827,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Guamani - Ciudadela Lozada",
+    "operator": "JUAN PABLO II",
+    "ref": "JUAN PABLO II-038",
+    "route": "bus",
+    "to": "Ciudadela Lozada",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427846,
+  "tags": {
+    "from": "T. Carcelen",
+    "name": "T. Carcelen - Cotocollao - Rancho San Antonio",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-053",
+    "route": "bus",
+    "to": "Rancho San Antonio",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427849,
+  "tags": {
+    "from": "Hospital Eugenio Espejo",
+    "name": "Hospital Eugenio Espejo - Primero de Mayo",
+    "operator": "TRANSMETROPOLI",
+    "ref": "TRANSMETROPOLI-083",
+    "route": "bus",
+    "to": "Primero de Mayo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427890,
+  "tags": {
+    "from": "Rancho San Antonio",
+    "name": "Rancho San Antonio - Cotocollao - T. Carcelen",
+    "operator": "SAN CARLOS",
+    "ref": "SAN CARLOS-053",
+    "route": "bus",
+    "to": "T. Carcelen",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427896,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Quitumbe",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-032",
+    "route": "bus",
+    "to": "Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427904,
+  "tags": {
+    "from": "Primero de Mayo",
+    "name": "Primero de Mayo - Hospital Eugenio Espejo",
+    "operator": "TRANSMETROPOLI",
+    "ref": "TRANSMETROPOLI-083",
+    "route": "bus",
+    "to": "Hospital Eugeniop Espejo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427938,
+  "tags": {
+    "from": "Quitumbe",
+    "name": "Quitumbe - San Roque",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-032",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427939,
+  "tags": {
+    "from": "Hospital Eugenio Espejo",
+    "name": "Hospital Eugenio Espejo - Monjas Alto",
+    "operator": "TRANSMETROPOLI",
+    "ref": "TRANSMETROPOLI-082",
+    "route": "bus",
+    "to": "Monjas Alto",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6427973,
+  "tags": {
+    "from": "Khon",
+    "name": "Khon - Nueva Aurora - San Roque",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-034",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6428353,
+  "tags": {
+    "from": "Bellavista",
+    "name": "Bellavista - Jesús del Gran Poder - Magadalena",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-54A",
+    "route": "bus",
+    "to": "Magadalena",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6428376,
+  "tags": {
+    "from": "Magadalena",
+    "name": "Magadalena - Jesús del Gran Poder - Bellavista 054A",
+    "operator": "VENCEDORES DE PICHINCHA",
+    "ref": "VENCEDORES DE PICHINCHA-54A",
+    "route": "bus",
+    "to": "Bellavista",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6428397,
+  "tags": {
+    "from": "San Gabriel",
+    "name": "San Gabriel - Quitumbe",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R4",
+    "route": "bus",
+    "to": "Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6428993,
+  "tags": {
+    "from": "Parque Metrosur",
+    "name": "Parque Metrosur - San Juan de Turubamba - Marin",
+    "operator": "TRANSPLANETA",
+    "ref": "TRANSPLANETA-078",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6428995,
+  "tags": {
+    "from": "Santospamba 3",
+    "name": "Santospamba 3 - Camal Metropolitano - Marin",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-137",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429083,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Camal Metropolitano - Santospamba 3",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-137",
+    "route": "bus",
+    "to": "Santospamba 3",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429126,
+  "tags": {
+    "from": "Reino de Quito",
+    "name": "Reino de Quito - Vicentina - San Pablo",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-115",
+    "route": "bus",
+    "to": "San Pablo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429416,
+  "tags": {
+    "from": "Quitumbe",
+    "name": "Quitumbe - San Gabriel",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R4",
+    "route": "bus",
+    "to": "San Gabriel",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429446,
+  "tags": {
+    "from": "San Vicente de las Casas",
+    "name": "San Vicente de las Casas - Quitumbe",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R5",
+    "route": "bus",
+    "to": "Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429452,
+  "tags": {
+    "from": "San Pablo",
+    "name": "San Pablo - Vicentina - Reino de Quito",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-115",
+    "route": "bus",
+    "to": "Reino de Quito",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429477,
+  "tags": {
+    "from": "Quitumbe",
+    "name": "Quitumbe - San Vicente de las Casas",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R5",
+    "route": "bus",
+    "to": "San Vicente de las Casas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429513,
+  "tags": {
+    "from": "Santa Barbara",
+    "name": "Santa Bárbara - Itchimbia",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R17",
+    "route": "bus",
+    "to": "Itchimbia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429532,
+  "tags": {
+    "from": "Itchimbia",
+    "name": "Itchimbia - Santa Bárbara",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R17",
+    "route": "bus",
+    "to": "Santa Barbara",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429552,
+  "tags": {
+    "from": "Itchimbia",
+    "name": "Itchimbia - Dorado - Quitumbe",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R21",
+    "route": "bus",
+    "to": "Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429563,
+  "tags": {
+    "from": "San Roque",
+    "name": "San Roque - Nueva Aurora - Khon",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-034",
+    "route": "bus",
+    "to": "Khon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429615,
+  "tags": {
+    "colour": "#00FFFF",
+    "from": "Andalucia",
+    "name": "Andalucia - Aeropuerto - Camal 134",
+    "operator": "COLECTRANS",
+    "ref": "COLECTRANS-134",
+    "route": "bus",
+    "to": "Camal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429626,
+  "tags": {
+    "from": "Quitumbe",
+    "name": "Quitumbe - Dorado - Itchimbia",
+    "operator": "DISUTRAN",
+    "ref": "DISUTRAN-R21",
+    "route": "bus",
+    "to": "Itchimbia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429641,
+  "tags": {
+    "from": "Hospitaln Militar",
+    "name": "Hospitaln Militar - Santa Rosa III",
+    "operator": "SAN FRANCISCO DE CHILLOGALLO",
+    "ref": "SAN FRANCISCO DE CHILLOGALLO-R9",
+    "route": "bus",
+    "to": "Santa Rosa III",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429934,
+  "tags": {
+    "colour": "#00FFFF",
+    "from": "Camal",
+    "name": "Camal - Aeropuerto - Andalucia 134",
+    "operator": "COLECTRANS",
+    "ref": "COLECTRANS-134",
+    "route": "bus",
+    "to": "Andalucia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6429964,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ecuatoriana - Los Pedestales",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-049",
+    "route": "bus",
+    "to": "Los Pedestales",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6430133,
+  "tags": {
+    "from": "Ciudadela del Ejercito 2",
+    "name": "Ciudadela del Ejercito 2 - Marin",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-050",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6430197,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ciudadela del Ejercito 2",
+    "operator": "QUITUMBE",
+    "ref": "QUITUMBE-050",
+    "route": "bus",
+    "to": "Ciudadela del Ejercito 2",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6430226,
+  "tags": {
+    "from": "Los Pedestales",
+    "name": "Los Pedestales - Ecuatoriana - Marin",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-049",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6430238,
+  "tags": {
+    "from": "S. Roque",
+    "name": "S. Roque - Camal Metropolitano - T. de Monjas",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-044",
+    "route": "bus",
+    "to": "T. de Monjas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6430256,
+  "tags": {
+    "from": "T. de Monjas",
+    "name": "T. de Monjas - Camal Metropolitano - S. Roque",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-044",
+    "route": "bus",
+    "to": "S. Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6431978,
+  "tags": {
+    "from": "San Alfonso",
+    "name": "San Alfonso - Nuevos Horizontes - Marin",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-146",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432741,
+  "tags": {
+    "from": "Monjas Alto",
+    "name": "Monjas Alto - Hospital Eugenio Espejo",
+    "operator": "TRANSMETROPOLI-082",
+    "ref": "TRANSMETROPOLI-082",
+    "route": "bus",
+    "to": "Hospital Eugenio Espejo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432771,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - San Isidro de Puengasi",
+    "operator": "CONDOR MIRADOR",
+    "ref": "CONDOR MIRADOR-155",
+    "route": "bus",
+    "to": "San Isidro de Puengasi",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432815,
+  "tags": {
+    "from": "Comuna",
+    "name": "Comuna - Obrero Independiente",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-131",
+    "route": "bus",
+    "to": "Obrero Indpendiente",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432856,
+  "tags": {
+    "from": "San Isidro de Puengasi",
+    "name": "San Isidro de Puengasi - Marin",
+    "operator": "CONDOR MIRADOR",
+    "ref": "CONDOR MIRADOR-155",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432894,
+  "tags": {
+    "from": "Obrero Independiente",
+    "name": "Obrero Independiente - Comuna",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-131",
+    "route": "bus",
+    "to": "Comuna",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6432901,
+  "tags": {
+    "from": "Eloy Alfaro",
+    "name": "Eloy Alfaro - Obrero Independiente - Rosapamba",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-131A",
+    "route": "bus",
+    "to": "Rosapamba",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433023,
+  "tags": {
+    "from": "Heroes de Paquisha",
+    "name": "Heroes de Paquisha - Marin",
+    "operator": "7 DE MAYO",
+    "ref": "7 DE MAYO-033",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433027,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Nuevos Horizontes - San Alfonso",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-146",
+    "route": "bus",
+    "to": "San Alfonso",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433059,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Heroes de Paquisha",
+    "operator": "7 DE MAYO",
+    "ref": "7 DE MAYO-033",
+    "route": "bus",
+    "to": "Heroes de Paquisha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433065,
+  "tags": {
+    "from": "18 de Octubre",
+    "name": "18 de Octubre - Camal Metropolitano - San Roque",
+    "operator": "TRANSHEROICA",
+    "ref": "TRANSHEROICA-44A",
+    "route": "bus",
+    "to": "San Roque",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433081,
+  "tags": {
+    "from": "Rocio de Guamani",
+    "name": "Rocio de Guamani - Marin",
+    "operator": "7 DE MAYO",
+    "ref": "7 DE MAYO-144",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433155,
+  "tags": {
+    "from": "Colon",
+    "name": "Colón - Camal - La Clemencia",
+    "operator": "BELLAVISTA",
+    "ref": "BELLAVISTA-002",
+    "route": "bus",
+    "to": "La Clemencia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433241,
+  "tags": {
+    "from": "La Clemencia",
+    "name": "La Clemencia - Camal - Colón",
+    "operator": "BELLAVISTA",
+    "ref": "BELLAVISTA-002",
+    "route": "bus",
+    "to": "Colon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433276,
+  "tags": {
+    "from": "Solanda",
+    "name": "Solanda - Estación El Recreo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q11",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433278,
+  "tags": {
+    "from": "Santa RIta",
+    "name": "Santa RIta - Pintado - San Juan - Toctiuco",
+    "operator": "BELLAVISTA",
+    "ref": "BELLAVISTA-006",
+    "route": "bus",
+    "to": "Toctiuco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433334,
+  "tags": {
+    "from": "Toctiuco",
+    "name": "Toctiuco - San Juan - Pintado - Santa Rita",
+    "operator": "BELLAVISTA",
+    "ref": "BELLAVISTA-006",
+    "route": "bus",
+    "to": "Santa Rita",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433353,
+  "tags": {
+    "from": "Estacion Moran Valverde",
+    "name": "Estación Morán Valverde - San Martín",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q07",
+    "route": "bus",
+    "to": "San Martin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433362,
+  "tags": {
+    "from": "La Dolorosa",
+    "name": "La Dolorosa - Pintado",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-057",
+    "route": "bus",
+    "to": "Pintado",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433371,
+  "tags": {
+    "from": "San Martin",
+    "name": "San Martín - Estación Morán Valverde",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q07",
+    "route": "bus",
+    "to": "Estacion Moran Valverde",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433392,
+  "tags": {
+    "from": "Pintado",
+    "name": "Pintado - La Dolorosa",
+    "operator": "PICHINCHA",
+    "ref": "PICHINCHA-057",
+    "route": "bus",
+    "to": "La Dolorosa",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433415,
+  "tags": {
+    "from": "San Juan de Calderon",
+    "name": "San Juan de Calderon - Ejido",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-099",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433442,
+  "tags": {
+    "from": "Rosapamba",
+    "name": "Rosapamba - Obrero Independiente - Eloy Alfaro",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-131A",
+    "route": "bus",
+    "to": "Eloy Alfaro",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433451,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - San Juan de Calderon 099",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-099",
+    "route": "bus",
+    "to": "San Juan de Calderon",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433488,
+  "tags": {
+    "from": "Primavera",
+    "name": "Primavera - Balcon del Valle",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-132",
+    "route": "bus",
+    "to": "Balcon del Valle",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433493,
+  "tags": {
+    "from": "Jardin",
+    "name": "Jardin - Nuevo Amanecer - Luz y Vida",
+    "operator": "TRANSPORSEL",
+    "ref": "TRANSPORSEL-098",
+    "route": "bus",
+    "to": "Luz y Vida",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433495,
+  "tags": {
+    "from": "Primavera",
+    "name": "Primavera - Balcon del Valle",
+    "operator": "TRANSALFA",
+    "ref": "TRANSALFA-132",
+    "route": "bus",
+    "to": "Balcon del Valle",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433609,
+  "tags": {
+    "bus": "yes",
+    "from": "Balcon del Valle",
+    "name": "Balcon del Valle - Primavera",
+    "operator": "TRANSALFA",
+    "public_transport": "stop_position",
+    "ref": "TRANSALFA-132",
+    "route": "bus",
+    "to": "Primavera",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433610,
+  "tags": {
+    "from": "San Luis de Chillogallo",
+    "name": "San Luis de Chillogallo - Marin",
+    "operator": "SAN CRISTOBAL",
+    "ref": "SAN CRISTOBAL-018",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433640,
+  "tags": {
+    "from": "Ciudadela Ibarra",
+    "name": "Ciudadela Ibarra - Marin",
+    "operator": "SAN CRISTOBAL",
+    "ref": "SAN CRISTOBAL-029",
+    "route": "bus",
+    "to": "Marin",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433669,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - San Luis de Chillogallo",
+    "operator": "SAN CRISTOBAL",
+    "ref": "SAN CRISTOBAL-018",
+    "route": "bus",
+    "to": "San Luis de Chillogallo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433682,
+  "tags": {
+    "from": "Marin",
+    "name": "Marin - Ciudadela Ibarra",
+    "operator": "SAN CRISTOBAL",
+    "ref": "SAN CRISTOBAL-029",
+    "route": "bus",
+    "to": "Ciudadela Ibarra",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433683,
+  "tags": {
+    "from": "San Vicente",
+    "name": "San Vicente - Ejido 066",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-066",
+    "route": "bus",
+    "to": "Ejido",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433688,
+  "tags": {
+    "bus": "yes",
+    "from": "Pululahua",
+    "name": "Pululahua - Miraflores",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-207",
+    "route": "bus",
+    "to": "Miraflores",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433691,
+  "tags": {
+    "from": "Ejido",
+    "name": "Ejido - San Vicente 066",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-066",
+    "route": "bus",
+    "to": "San Vicente",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433714,
+  "tags": {
+    "from": "Pululahua",
+    "name": "Pululahua - Miraflores",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-207",
+    "route": "bus",
+    "to": "Miraflores",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433717,
+  "tags": {
+    "from": "Miraflores",
+    "name": "Miraflores - Pululahua",
+    "operator": "TRANSHEMISFERICOS",
+    "ref": "TRANSHEMISFERICOS-207",
+    "route": "bus",
+    "to": "Pululahua",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433738,
+  "tags": {
+    "from": "Oriente Quiteno",
+    "name": "Oriente Quiteno - Estación El Recreo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q13",
+    "route": "bus",
+    "to": "Estacion El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433745,
+  "tags": {
+    "from": "Estacion El Recreo",
+    "name": "Estación El Recreo - Oriente Quiteno",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q13",
+    "route": "bus",
+    "to": "Oriente Quiteno",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433746,
+  "tags": {
+    "from": "Estacion La Y",
+    "name": "Estación La y - Cotocollao",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q10",
+    "route": "bus",
+    "to": "Cotocollao",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433756,
+  "tags": {
+    "from": "Cotocollao",
+    "name": "Cotocollao - Estación La Y",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q10",
+    "route": "bus",
+    "to": "Estacion La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6433757,
+  "tags": {
+    "from": "Ruminahui",
+    "name": "Ruminahui - Estación La y Q03",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q03",
+    "route": "bus",
+    "to": "Estacion La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435307,
+  "tags": {
+    "from": "Estacion La Y",
+    "name": "Estación La y - Ruminahui Q03",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q03",
+    "route": "bus",
+    "to": "Ruminahui",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435311,
+  "tags": {
+    "from": "Estacion La Y",
+    "name": "Estación La y - Kennedy",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q04",
+    "route": "bus",
+    "to": "Kennedy",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435317,
+  "tags": {
+    "from": "Kennedy",
+    "name": "Kennedy - Estación La y Q04",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q04",
+    "route": "bus",
+    "to": "Estacion La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435320,
+  "tags": {
+    "from": "Estacion La Y",
+    "name": "Estación La y - Comite del Pueblo",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q05",
+    "route": "bus",
+    "to": "Comite del Pueblo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435323,
+  "tags": {
+    "from": "Comite del Pueblo",
+    "name": "Comite del Pueblo - Estación La Y",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q05",
+    "route": "bus",
+    "to": "Estacion La Y",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6435329,
+  "tags": {
+    "from": "Estacion La Y",
+    "name": "Estación La y - Laureles",
+    "operator": "TROLEBUS",
+    "ref": "TROLEBUS-Q06",
+    "route": "bus",
+    "to": "Laureles",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675168,
+  "tags": {
+    "name": "Carapungo - La Marin 120",
+    "ref": "120",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675172,
+  "tags": {
+    "name": "Amagasí del Inca - La Marin 094",
+    "ref": "094",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675176,
+  "tags": {
+    "name": "Llano Chico - Trebol 092",
+    "ref": "092",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675177,
+  "tags": {
+    "name": "Batan - Colmena 003",
+    "ref": "003",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675181,
+  "tags": {
+    "name": "Carcelen - Parlamento 062",
+    "ref": "062",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675186,
+  "tags": {
+    "name": "La Marin - Carapungo 120",
+    "ref": "120",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675189,
+  "tags": {
+    "name": "Trebol - Llano Chico 092",
+    "ref": "092",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675191,
+  "tags": {
+    "name": "La Marin - Amagasí del Inca 094",
+    "ref": "094",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675192,
+  "tags": {
+    "name": "Colmena - Batan 003",
+    "ref": "003",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675194,
+  "tags": {
+    "name": "Parlamento - Carcelen 062",
+    "ref": "062",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6675196,
+  "tags": {
+    "name": "El Jardin - Nuevo Amanecer 100",
+    "ref": "100",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6676404,
+  "tags": {
+    "name": "Bellavista - Jarrin 013",
+    "ref": "013",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6676406,
+  "tags": {
+    "name": "Cdla. Alegria - xxx 009",
+    "ref": "009",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6676518,
+  "tags": {
+    "from": "Jarrin",
+    "name": "Jarrin - Bellavista 013",
+    "ref": "013",
+    "route": "bus",
+    "to": "Bellavista",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6676903,
+  "tags": {
+    "name": "Inca - Jipijapa - Parlamento 063",
+    "ref": "063",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6676904,
+  "tags": {
+    "name": "Cotocollao - Parlamento (central norte) Q151",
+    "ref": "Q151",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12110323,
+  "tags": {
+    "from": "De Las Universidades",
+    "name": "Ecovía E1 Las Universidades - T. Sur",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E1",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Sur Ecovía",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12110365,
+  "tags": {
+    "from": "Terminal Sur Ecovía",
+    "name": "Ecovía E1 T. Sur - Las Universidades",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E1",
+    "route": "bus",
+    "state": "connection",
+    "to": "De Las Universidades",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12110381,
+  "tags": {
+    "from": "Terminal El Recreo",
+    "name": "Ecovía E1R Terminal El Recreo - T. Sur",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E1R",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Sur Ecovía",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12110382,
+  "tags": {
+    "from": "Terminal Sur Ecovía",
+    "name": "Ecovía E1R T. Sur - Terminal El Recreo",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E1R",
+    "route": "bus",
+    "state": "connection",
+    "to": "De Las Universidades",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12110437,
+  "tags": {
+    "colour": "#FF0000",
+    "from": "Playón de la Marín",
+    "name": "Ecovia E3 Playón de la Marín - Río Coca",
+    "network": "Metrobus-Q",
+    "network:wikidata": "Q6012030",
+    "network:wikipedia": "en:MetrobusQ",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "ref": "E3",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Río Coca",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12113853,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Ecovia E6 Quitumbe - El Recreo",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "E6",
+    "route": "bus",
+    "state": "connection",
+    "to": "El Recreo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12113854,
+  "tags": {
+    "from": "El Recreo",
+    "name": "Ecovia E6 El Recreo - Quitumbe",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "E6",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12113855,
+  "tags": {
+    "from": "Playón de la Marín",
+    "name": "Ecovia E4 Playón de la Marín - Quitumbe",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "E4",
+    "route": "bus",
+    "state": "connection",
+    "to": "Terminal Quitumbe",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12113856,
+  "tags": {
+    "from": "Terminal Quitumbe",
+    "name": "Ecovia E4 Quitumbe - Playón de la Marín",
+    "network": "Metrobus-Q",
+    "operator": "Empresa Publica Metropolitana de Pasajeros de Quito",
+    "public_transport:version": "2",
+    "ref": "E4",
+    "route": "bus",
+    "state": "connection",
+    "to": "Playón de la Marín",
+    "type": "route"
+  }
+}
+
+  ]
+}

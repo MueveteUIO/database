@@ -1,0 +1,31 @@
+# Local database: scripts/db up
+name: muevete-db
+services:
+  db:
+    build: docker
+    environment:
+      POSTGRES_DB: muevete
+      POSTGRES_USER: muevete
+      # Only for this machine: the port is not reachable from outside.
+      POSTGRES_PASSWORD: local
+    ports: ["127.0.0.1:${DB_PORT:-54329}:5432"]
+    volumes:
+      - ./data:/data:ro
+      - ./tests:/tests:ro
+    healthcheck:
+      # The first start restarts the server once; ask through TCP, which only
+      # answers after that.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "muevete"]
+      interval: 1s
+      retries: 60
+  flyway:
+    image: flyway/flyway:13-alpine
+    profiles: [tools]
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/muevete
+      FLYWAY_USER: muevete
+      FLYWAY_PASSWORD: local
+      FLYWAY_LOCATIONS: filesystem:/migrations
+      FLYWAY_VALIDATE_MIGRATION_NAMING: "true"
+    volumes: [./migrations:/migrations:ro]

@@ -1,0 +1,47 @@
+begin;
+create extension if not exists pgtap;
+select plan(13);
+
+\set original `cat /data/transit_uio.json`
+create temp table original as select :'original'::jsonb as doc;
+
+select is(network.bundle() -> k, doc -> k, 'the bundle comes back the same: ' || k)
+from original, unnest(array['meta', 'fares', 'stops', 'lines']) k;
+
+select lives_ok(
+  'select network.import_bundle(doc) from original', 'importing twice is harmless');
+select is(network.bundle(), doc, 'and changes nothing') from original;
+
+-- 1 January 2027
+select results_eq(
+  $$ select full_cents, reduced_cents from network.fare_on('bus_urbano', '2026-12-31') $$,
+  $$ values (35, 17) $$, 'last day at the old fare');
+select results_eq(
+  $$ select full_cents, reduced_cents from network.fare_on('bus_urbano', '2027-01-01') $$,
+  $$ values (40, 20) $$, 'first day at the new fare');
+select throws_ok(
+  $$ insert into network.fare
+     values ('bus_urbano', '[2027-06-01,)', 99, 45, 22, false, '{}') $$,
+  '23P01', null, 'two fares cannot cover the same day');
+
+-- Retired, not deleted
+select lives_ok($$
+  select network.import_bundle(jsonb_set(doc, '{lines}', (doc -> 'lines') - 0)) from original
+$$, 'a line can disappear from a release');
+select is((select active from network.line where id = 'metro_l1'), false, 'it is retired');
+select is(jsonb_array_length(network.bundle() -> 'lines'), 109, 'and no longer published');
+
+-- Peak hours, in Quito's clock whatever the server's
+set local timezone = 'Asia/Tokyo';
+select is(
+  array(select network.headway_min(l, t) from network.line l,
+        unnest(array['2027-01-04 07:30-05', '2027-01-04 11:00-05',
+                     '2027-01-09 07:30-05']::timestamptz[]) with ordinality u(t, n)
+        where l.id = 'trole_c1' or l.id = (select min(id) from network.line where mode = 'trolebus')
+        order by l.id, n limit 3),
+  array(select unnest(array[headway_peak_min, headway_off_min, headway_off_min])
+        from network.line where id = (select min(id) from network.line where mode = 'trolebus')),
+  'weekday peak, weekday noon, Saturday');
+
+select * from finish();
+rollback;
