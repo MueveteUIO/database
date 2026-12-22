@@ -99,9 +99,9 @@ sources = [
 ]
 
 meta = {
-    "version": "2026.11.0", "generatedAt": A,
+    "version": "2026.12.0", "generatedAt": A,
     "coverage": "Calderón – Guamaní (+ enlaces a Los Chillos y Cumbayá/Tumbaco)", "currency": "USD", "sources": sources,
-    "disclaimer": "Prototipo académico. Paradas y trazados derivados de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL 1.0; atribución obligatoria). Las relaciones OSM pueden no reflejar la operación real 2026. Se descargó un solo sentido por línea y se asume bidireccional. Horarios y frecuencias son aproximados salvo indicación. Tarifas según prensa local 2026 (no hay tarifa integrada vigente). La parroquia de cada parada es aproximada (centroide más cercano). No usar para decisiones críticas.",
+    "disclaimer": "Paradas y trazados derivados de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL 1.0). Las relaciones de OSM pueden no reflejar la operación actual. Horarios y frecuencias son aproximados salvo indicación. Tarifas según prensa local; no hay tarifa integrada con el Metro. La parroquia de cada parada es aproximada.",
 }
 json.dump({"meta": meta, "fares": fares, "lines": lines}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(lines))
