@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Migrates the database in DATABASE_URL and loads the network. Used by CI.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export MSYS_NO_PATHCONV=1
+: "${DATABASE_URL:?}"
+
+# Flyway wants the parts apart. They travel as variables, never as arguments,
+# which any process could read.
+# In two steps: `eval "$(…)"` would go on after an error.
+parts=$("${PYTHON:-python3}" - <<'PY'
+import os, shlex, urllib.parse as u
+p = u.urlsplit(os.environ["DATABASE_URL"])
+q = f"?{p.query}" if p.query else ""
+for name, value in {
+    "FLYWAY_URL": f"jdbc:postgresql://{p.hostname}:{p.port or 5432}{p.path}{q}",
+    "FLYWAY_USER": u.unquote(p.username or ""),
+    "FLYWAY_PASSWORD": u.unquote(p.password or ""),
+}.items():
+    print(f"export {name}={shlex.quote(value)}")
+PY
+)
+eval "$parts"
+docker run --rm --network "${DOCKER_NETWORK:-bridge}" -e FLYWAY_URL -e FLYWAY_USER -e FLYWAY_PASSWORD \
+  -e FLYWAY_LOCATIONS=filesystem:/migrations -v "$PWD/migrations:/migrations:ro" \
+  flyway/flyway:13-alpine migrate
+
+docker run --rm -i --network "${DOCKER_NETWORK:-bridge}" -e DATABASE_URL -v "$PWD/data:/data:ro" \
+  postgis/postgis:18-3.6 sh -c 'psql -XqAt -v ON_ERROR_STOP=1 "$DATABASE_URL"' <<'SQL'
+\set bundle `cat /data/transit_uio.json`
+select 'network ' || network.import_bundle(:'bundle'::jsonb);
+SQL

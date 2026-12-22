@@ -1,0 +1,37 @@
+# dev: on every change in main. prod: by hand, with approval.
+name: Migrar
+
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions: { contents: read, pull-requests: read }
+
+  migrate:
+    name: Migrar ${{ github.event_name == 'push' && 'dev' || 'prod' }}
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ github.event_name == 'push' && 'dev' || 'prod' }}
+    concurrency:
+      group: migrate-${{ github.event_name == 'push' && 'dev' || 'prod' }}
+      cancel-in-progress: false
+    permissions: { contents: read }
+    env:
+      # postgresql://user:password@host/database
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Sin base de datos todavía
+        if: env.DATABASE_URL == ''
+        run: echo "Este entorno no tiene DATABASE_URL. No hay nada que migrar." >> "$GITHUB_STEP_SUMMARY"
+      - name: Migrar y cargar la red
+        if: env.DATABASE_URL != ''
+        run: scripts/deploy

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push: { branches: [main] }
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Migrar y probar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Las migraciones publicadas no cambian
+        if: github.event_name == 'pull_request'
+        env: { BASE: "${{ github.base_ref }}" }
+        run: |
+          changed=$(git diff --name-only --diff-filter=MDR "origin/$BASE...HEAD" -- migrations)
+          [ -z "$changed" ] || { echo "::error::Ya se aplicaron. Escribe una migración nueva: $changed"; exit 1; }
+      - run: scripts/db up
+      - run: scripts/db test
+      - run: scripts/db schema --check
+
+  security:
+    uses: MueveteUIO/.github/.github/workflows/security.yml@main
+    permissions: { contents: read, pull-requests: read }
+
+  done:
+    name: Listo
+    if: always()
+    needs: [test, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env: { RESULTS: "${{ join(needs.*.result, ' ') }}" }
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
