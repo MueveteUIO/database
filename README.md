@@ -25,6 +25,11 @@ scripts/db psql
 - **Red o tarifas**: `data/transit_uio.json` es la única fuente; la app lleva una
   copia para funcionar sin conexión. Un cambio de precio es una entrada nueva con
   `validFrom`, y se cierra la anterior con `validUntil`.
+- **Recorridos que faltan**: `tools/fill_shapes.py` los reconstruye sobre las
+  avenidas y los recorridos conocidos de otras líneas, y los marca con
+  `shapeInferred`, que la app muestra como «Recorrido estimado».
+  `tools/check_fill.py` mide su acierto escondiendo recorridos reales: 86 % del
+  trazado cae a menos de 40 m del verdadero (16 líneas, diciembre de 2026).
 - El orden entre repositorios es siempre base de datos → API → clientes.
 
 ## ¿El bus está pasando?
