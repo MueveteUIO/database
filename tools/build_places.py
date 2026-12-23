@@ -10,6 +10,10 @@ Refresh (about once a month, when Overture publishes a release):
     python -P tools/build_places.py fetch  <work_dir>  [release]
     python -P tools/build_places.py build  <work_dir>/quito_places.parquet
 
+After a change in place_names.py, without downloading anything again:
+
+    python tools/build_places.py clean
+
 `fetch` reads only Quito's bounding box from the remote Parquet (about
 100 MB of transfer, ~10 min) and stores it locally; `build` filters,
 translates the categories to Spanish, deduplicates and writes the compact
@@ -21,6 +25,9 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from place_names import clean_name, tidy  # noqa: E402
 
 # The app's repository, cloned next to this one.
 ROOT = Path(__file__).resolve().parents[2] / 'mobile'
@@ -292,32 +299,17 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 
 
-def plain(s):
-    """Without the dots some businesses decorate their names with."""
-    s = s.replace('\\n', '\n').strip(' \u2022\u00b7\n')
-    s = re.sub(r'\s+[\u2022\u00b7]\s+', ', ', s)
-    s = re.sub(r'\s*[\u2022\u00b7]\s*', ' ', s)
-    return re.sub(r'\s+(,|$)', r'\1', re.sub(r'\s+', ' ', s))
-
-
 _JUNK = re.compile(r'\b\d{7,}\b|\b170\d{3}\b|,?\s*Quito\b.*$|,?\s*Ecuador\b.*$', re.I)
 
 
 def clean_address(a, name):
     if not a:
         return ''
-    a = _JUNK.sub('', plain(a)).strip(' ,;-')
+    a = _JUNK.sub('', tidy(a)).strip(' ,;-')
     a = re.sub(r'\s{2,}', ' ', a)
     if norm(a) == norm(name) or len(a) < 4:
         return ''
     return a if len(a) <= 64 else a[:61].rstrip(' ,') + '…'
-
-
-def clean_name(n):
-    n = re.sub(r'\s{2,}', ' ', plain(n))
-    if n.isupper() and len(n) > 4:
-        n = n.title()
-    return n
 
 
 def build(parquet):
@@ -359,8 +351,7 @@ def build(parquet):
         name = clean_name(name)
         if len(name) < 2 or len(name) > 70:
             continue
-        # Same name within ~55 m: one place listed twice (keeps the best).
-        key = (norm(name), round(lat / 0.0005), round(lng / 0.0005))
+        key = same_place(name, lat, lng)
         if key in seen:
             continue
         seen.add(key)
@@ -381,9 +372,33 @@ def build(parquet):
         'groups': groups,
         'places': out,
     }
+    write(data)
+
+
+def same_place(name, lat, lng):
+    """Same name within ~55 m: one place listed twice (keeps the best)."""
+    return norm(name), round(lat / 0.0005), round(lng / 0.0005)
+
+
+def clean():
+    data = json.loads(OUT.read_text(encoding='utf-8'))
+    seen, places = set(), []
+    for name, cat, lat, lng, address, prior in data['places']:
+        name = clean_name(name)
+        key = same_place(name, lat / 1e5, lng / 1e5)
+        if key in seen:
+            continue
+        seen.add(key)
+        if norm(address) == norm(name):
+            address = ''
+        places.append([name, cat, lat, lng, address, prior])
+    write(data | {'places': places})
+
+
+def write(data):
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')),
                    encoding='utf-8')
-    print(f'{len(out)} places, {len(labels)} categories, '
+    print(f"{len(data['places'])} places, {len(data['categories'])} categories, "
           f'{OUT.stat().st_size / 1e6:.1f} MB -> {OUT.relative_to(ROOT)}')
 
 
@@ -398,5 +413,7 @@ if __name__ == '__main__':
         fetch(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else DEFAULT_RELEASE)
     elif cmd == 'build':
         build(sys.argv[2])
+    elif cmd == 'clean':
+        clean()
     else:
         sys.exit(__doc__)

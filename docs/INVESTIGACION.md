@@ -282,6 +282,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
     - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
     - quita 234 negocios amontonados en 4 puntos: ahí pone la fuente las direcciones que no encontró (22-dic-2026);
     - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
+    - escribe los nombres como los escribiría una persona (`tools/place_names.py`, 23-dic-2026): sin adornos, emojis, mayúsculas gritadas ni las descripciones en sueco que traían ríos y cerros. Cambia unos 1.550;
     - genera `assets/data/places_uio.json`: 30.593 lugares, 2,4 MB, en columnas.
   - Se regenera cada mes, con cada versión de Overture.
 - **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 2.893 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture porque la licencia es otra.
