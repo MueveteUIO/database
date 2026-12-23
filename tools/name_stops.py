@@ -25,6 +25,8 @@ CALLED = {
     "inter_aki": "Akí", "inter_aki_2": "Akí", "inter_espe_2": "ESPE", "inter_espe_3": "ESPE", "inter_la_y_2": "La Y",
     "bus_parada_cci": "CCI", "bus_q10_cotocollao": "Cotocollao", "bus_r3_setramas": "Setramas",
     "inter_oyacoto_sector_1_integrado_trole_termina": "Oyacoto Sector 1", "inter_2km_ofelia": "La Ofelia",
+    "bus_issac_barrero": "Isaac Barrera", "inter_lizardo_berrera": "Lizardo Becerra", "bus_amuru_nan_trole": "Amaru Ñan",
+    "inter_neptal_y_godoy": "Neptaly Godoy", "inter_colegio_san_vicente_paul": "Colegio San Vicente de Paúl",
 }
 
 NAMELESS = re.compile(
