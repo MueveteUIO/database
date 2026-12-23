@@ -169,6 +169,9 @@ def main(path):
         bad.append("ids de parada repetidos")
     if len(lines) != len(d["lines"]):
         bad.append("ids de línea repetidos")
+    for s in d["stops"]:
+        if re.search(r"^[^\w¿¡(]|[^\w).\"°]$|[^\W\d_]{3,}\d", s["name"]):
+            bad.append(f"{s['id']}: nombre raro, {s['name']!r}")
 
     served = collections.defaultdict(set)
     for l in d["lines"]:
@@ -180,6 +183,8 @@ def main(path):
                 bad.append(f"{i}: falta {k}")
         if l["mode"] in ("bus_urbano", "interparroquial", "alimentador") and not l.get("badge"):
             bad.append(f"{i}: falta badge")
+        if " – " not in l.get("sign", ""):
+            bad.append(f"{i}: el letrero no dice de dónde a dónde va")
         if ("returnStopIds" in l) != ("returnShape" in l):
             bad.append(f"{i}: vuelta a medias")
         if l["oneWay"] and "returnShape" in l:
