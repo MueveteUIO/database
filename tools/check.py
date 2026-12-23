@@ -97,6 +97,38 @@ def streets(raw, stops):
     return bad
 
 
+def sections(l):
+    """What is wrong with the prices by section (format in section_fares.py)."""
+    s, n = l["sections"], len(l["sections"]["points"])
+    bad = []
+    for way, ids, order in (("stops", "stopIds", 1), ("returnStops", "returnStopIds", -1)):
+        if (way in s) != (ids in l):
+            bad.append(f"{way} sin {ids}, o al revés")
+        elif way in s:
+            at = s[way]
+            if len(at) != len(l[ids]):
+                bad.append(f"{len(at)} {way} para {len(l[ids])} paradas; repite section_fares.py")
+            if set(at) != set(range(n)) and way == "stops" or not set(at) <= set(range(n)):
+                bad.append(f"{way} no usa sus {n} puntos")
+            if at != sorted(at, reverse=order < 0):
+                bad.append(f"{way} va y vuelve")
+    for k in ("full", "reduced"):
+        m = s[k]
+        if len(m) != n or any(len(row) != n for row in m):
+            bad.append(f"{k} no es de {n} por {n}")
+            continue
+        for i in range(n):
+            for j in range(n):
+                if m[i][j] != m[j][i]:
+                    bad.append(f"{k}: {s['points'][i]} – {s['points'][j]} cambia según el sentido")
+                if i < j and m[i][j] < max(m[i][j - 1], m[i + 1][j]):
+                    bad.append(f"{k}: {s['points'][i]} – {s['points'][j]} cuesta menos que un tramo suyo")
+    if not bad and not all(0.4 <= f <= 2.5 and 0.4 * f <= r <= 0.51 * f
+                           for a, b in zip(s["full"], s["reduced"]) for f, r in zip(a, b)):
+        bad.append("un precio fuera de rango")
+    return [f"{l['id']}: tarifa por tramo: {b}" for b in bad]
+
+
 def known(d):
     """What is wrong with the known places (format in build_known.py)."""
     bad, seen = [], set()
@@ -142,6 +174,8 @@ def main(path):
             bad.append(f"{i}: vuelta a medias")
         if l["oneWay"] and "returnShape" in l:
             bad.append(f"{i}: es de un solo sentido y tiene vuelta")
+        if "sections" in l:
+            bad += sections(l)
         for ids, shape in (("stopIds", "shape"), ("returnStopIds", "returnShape")):
             if ids not in l:
                 continue
@@ -196,6 +230,7 @@ def main(path):
           f"{sum(l.get('shapeInferred', False) for l in d['lines'])} con recorrido estimado, "
           f"{sum(l['verified'] for l in d['lines'])} verificadas")
     print(", ".join(f"{m} {n}" for m, n in count.most_common()))
+    print(f"{sum('sections' in l for l in d['lines'])} líneas con tarifa por tramo")
     far = sorted(gaps, key=gaps.get, reverse=True)
     print(f"{len(far)} líneas con más de 3 km sin paradas: " + ", ".join(f"{i} {gaps[i] / 1000:.1f}" for i in far))
     for b in bad:
