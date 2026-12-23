@@ -1,4 +1,4 @@
-# MuéveteUIO · database
+# Base de datos de MuéveteUIO
 
 PostgreSQL 18 + PostGIS: la red de transporte de Quito y lo que los pasajeros
 cuentan de ella.
@@ -53,7 +53,7 @@ scripts/db psql
 
 `live.line_status(linea)` compara dos hipótesis con Bayes. Si la línea funciona,
 esperar *w* minutos sin ver un bus tiene probabilidad `exp(-w/m)`, donde
-`m = H/2·(1 + CV²)` es la espera media para una frecuencia *H* irregular. Si no
+`m = H/2 × (1 + CV²)` es la espera media para una frecuencia *H* irregular. Si no
 funciona, la espera se explica sola. Hacen falta dos personas para decir
 `posible_corte`, y ver pasar un bus borra las esperas anteriores.
 

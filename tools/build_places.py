@@ -292,13 +292,21 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 
 
+def plain(s):
+    """Without the dots some businesses decorate their names with."""
+    s = s.replace('\\n', '\n').strip(' \u2022\u00b7\n')
+    s = re.sub(r'\s+[\u2022\u00b7]\s+', ', ', s)
+    s = re.sub(r'\s*[\u2022\u00b7]\s*', ' ', s)
+    return re.sub(r'\s+(,|$)', r'\1', re.sub(r'\s+', ' ', s))
+
+
 _JUNK = re.compile(r'\b\d{7,}\b|\b170\d{3}\b|,?\s*Quito\b.*$|,?\s*Ecuador\b.*$', re.I)
 
 
 def clean_address(a, name):
     if not a:
         return ''
-    a = _JUNK.sub('', a).strip(' ,;-')
+    a = _JUNK.sub('', plain(a)).strip(' ,;-')
     a = re.sub(r'\s{2,}', ' ', a)
     if norm(a) == norm(name) or len(a) < 4:
         return ''
@@ -306,7 +314,7 @@ def clean_address(a, name):
 
 
 def clean_name(n):
-    n = re.sub(r'\s{2,}', ' ', n.strip())
+    n = re.sub(r'\s{2,}', ' ', plain(n))
     if n.isupper() and len(n) > 4:
         n = n.title()
     return n

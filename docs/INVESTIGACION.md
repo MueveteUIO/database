@@ -239,7 +239,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 - La animación de rutas (dibujo progresivo y "Flyover" 3D) se hace interpolando la polilínea en el cliente, con un *line-trim*/*line-progress* o reconstruyendo la polilínea por fotograma y moviendo la cámara.
 
 **Técnicas trasladables a Flutter:**
-- Dibujo progresivo: un `AnimationController` recorta la polilínea a una distancia acumulada `t·L`.
+- Dibujo progresivo: un `AnimationController` recorta la polilínea a una distancia acumulada `t × L`.
 - *Glow*: dos polilíneas superpuestas (ancha y translúcida, y otra fina).
 - Marcador que sigue la ruta por interpolación.
 - Heatmap de reportes mediante una capa de círculos con opacidad o el plugin `flutter_map_heatmap`.
@@ -300,7 +300,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
     - la consulta toma candidatos de la palabra más selectiva y verifica las demás. Tarda < 15 ms sobre los 30.000 lugares.
   - **Normalización**: sin tildes; quita palabras vacías como «de», «la» o «avenida»; pliega sinónimos de Quito («cc» = «centro comercial», «diez» = «10», «sto» = «santo»).
   - **Errores de tipeo**: distancia de edición OSA (Damerau-Levenshtein restringida) contra el *prefijo* de cada palabra. Tolera 1 edición en palabras de 4 a 7 letras y 2 desde 8. Solo se aplica cuando el prefijo exacto casi no da resultados.
-  - **Ranking**: coincidencia de texto (nombre 1, dirección/categoría 0,6), más bonos por empezar igual y por cubrir el nombre, más prioridad de la fuente (guardado > lugar conocido > parada > negocio), más popularidad o confianza (0,35 × prior), más cercanía 0,4·e^(−d/4 km).
+  - **Ranking**: coincidencia de texto (nombre 1, dirección/categoría 0,6), más bonos por empezar igual y por cubrir el nombre, más prioridad de la fuente (guardado > lugar conocido > parada > negocio), más popularidad o confianza (0,35 × prior), más cercanía 0,4 × e^(−d/4 km).
   - **Esquinas «A y B»**: primero busca el cruce exacto de las dos calles en `roads_uio.json`, resolviendo la intersección de segmentos en proyección local en metros. Si no lo encuentra, toma el consenso (mediana y luego media) de las direcciones de negocios que nombran ambas calles. Por ejemplo, «10 de Agosto y Colón» se ubica con 9 direcciones.
 - **Rutas (para el futuro)**: el McRAPTOR actual basta para una red por frecuencias. Con GTFS con horarios, la combinación más rápida conocida es ULTRA + Trip-Based (KIT, «Integrating ULTRA and Trip-Based Routing»), unas 4× más rápida que ULTRA-RAPTOR en transbordos ilimitados. En el mapa, MapLibre ya simplifica geometrías por zoom; si se muestran miles de negocios, conviene agruparlos (*clustering*) en una fuente GeoJSON.
 
