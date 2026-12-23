@@ -220,7 +220,7 @@ Las dos líneas de **El Girón** (Av. 12 de Octubre / Patria) tienen paradas a m
 
 ## 3. Tarifas 2026
 
-| Modo | General | Reducida (estudiantes, 3.ª edad) | Discapacidad | Integración (`integratesWith`) |
+| Modo | General | Reducida (escuela, colegio, 65 años o más) | Discapacidad | Integración (`integratesWith`) |
 |---|---|---|---|---|
 | Metro | **0,45** (por verificar: hay notas que dicen 0,35) | 0,22 (5–17 años y ≥ 65) | 0,10 | ninguna (se paga aparte) |
 | Trolebús | 0,35 | 0,17 | 0,10 | ecovia, alimentador |
@@ -233,6 +233,7 @@ Las dos líneas de **El Girón** (Av. 12 de Octubre / Patria) tienen paradas a m
 - **Sistema Integrado de Recaudo (SIR)**: desde el 1-abr-2026, la **Tarjeta Ciudad** (con "Cuenta Ciudad") sirve para pagar el Metro, el Trolebús y la Ecovía. El efectivo sigue aceptándose, y se anunció el pago con cédula y QR. **Cada sistema se cobra por separado**: la "tarifa integrada" de USD 0,60, aprobada en 2020, sigue sin aplicarse en 2026.
 - **Transbordo sin costo** dentro del sistema cerrado Trolebús/Ecovía/alimentadores en estaciones de integración (El Recreo, Quitumbe, Morán Valverde, La Y, El Labrador, Río Coca, Marín). Pasar del Metro al Trole o a la Ecovía implica salir y pagar otra vez.
 - **Alza 2027**: el Concejo Metropolitano aprobó el 8-sep-2026 subir el pasaje a **0,40 desde el 1-ene-2027**, siempre que las operadoras cumplan 8 condiciones. Para buses eléctricos se fija 0,45. Se propone 0,20 para personas con discapacidad, punto con demanda de inconstitucionalidad pendiente.
+- **La universidad paga completo.** La reducida es de escuela y colegio. La ordenanza de 2026 le da al Municipio cinco meses para estudiar si crea una tarifa para universitarios; los gremios estudiantiles proponen 0,20 ([Teleamazonas](https://www.teleamazonas.com/actualidad/reportajes-24horas/municipio-quito-analiza-tarifa-pasaje-universitarios-127835/), [Expreso](https://www.expreso.ec/quito/incremento-pasaje-quito-estudiantes-universitarios-plantean-tarifa-diferenciada-286963.html)).
 - Marco legal del descuento: la LOTTTSV y las leyes orgánicas de Discapacidades y de las Personas Adultas Mayores establecen tarifas preferenciales en el transporte público (50 %).
 - **Regla para el motor de costos**: sumar las tarifas por tramo; si dos tramos consecutivos son de modos incluidos en `integratesWith` y el transbordo ocurre en una estación, cobrar uno solo. El Metro siempre se cobra.
 
