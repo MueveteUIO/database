@@ -420,7 +420,9 @@ def new_line(n, today):
 
 def main(source, write):
     today = datetime.date.today().isoformat()
-    data = json.loads(st.DATA.read_text(encoding="utf-8"))
+    text = st.DATA.read_text(encoding="utf-8")
+    data = json.loads(text)
+    before = {l["id"]: l for l in json.loads(text)["lines"]}
     roads = tr.Roads(source)
     stops = Stops(roads, data)
     old = {l["id"]: l for l in data["lines"]}
@@ -448,6 +450,12 @@ def main(source, write):
         work(roads, stops, line, there, back, hub and stops.by_id[hub], bool(n and n.get("hub") == "El Labrador"), today)
 
     finish(data, stops, source)
+    for line in data["lines"]:
+        was = before.get(line["id"], {})
+        if {**was, "lastVerified": today} == {**line, "lastVerified": today}:
+            line["lastVerified"] = was["lastVerified"]
+        else:
+            print(f"cambia {line['id']}")
     if write:
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         st.DATA.write_text(text, encoding="utf-8", newline="\n")

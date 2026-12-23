@@ -13,10 +13,14 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from osm_pbf import BOX as CUT  # noqa: E402
+
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
 MODES = {"metro", "trolebus", "ecovia", "corredor", "bus_urbano", "alimentador", "interparroquial"}
 BOX = (-0.45, 0.10, -78.65, -78.20)  # Amaguaña to Calacalí, Lloa to El Quinche
 KY, KX = 110574.0, 111320.0  # metres per degree at the equator
+EDGE = 1500  # metres; a line this close to where the map was cut may go on past it
 
 
 def xy(p):
@@ -36,6 +40,12 @@ def off(p, pts):
         t = 0 if n == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n))
         best = min(best, math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy))
     return best
+
+
+def to_edge(p):
+    """Metres from [lat, lng] to where osm_pbf.py cuts the map."""
+    s, w, n, e = CUT
+    return min((p[0] - s) * KY, (n - p[0]) * KY, (p[1] - w) * KX, (e - p[1]) * KX)
 
 
 def streets(raw, stops):
@@ -153,6 +163,9 @@ def main(path):
             far = [(round(m), s) for m, s in ((off(p, pts), s) for p, s in zip(here, seq)) if m > 250]
             if far:
                 bad.append(f"{i}: paradas lejos de {shape} {far[:3]}")
+            edge = min(map(to_edge, l[shape]))
+            if edge < EDGE:
+                bad.append(f"{i}: {shape} llega a {edge:.0f} m del borde del mapa; amplía BOX en osm_pbf.py")
             jump = max(dist(a, b) for a, b in zip(pts, pts[1:]))
             if jump > 4000:  # Amazonas runs dead straight for 3.5 km
                 bad.append(f"{i}: {shape} salta {jump:.0f} m")

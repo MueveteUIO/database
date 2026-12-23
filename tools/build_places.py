@@ -36,7 +36,7 @@ CURATED = ROOT / 'assets' / 'data' / 'places_curated_uio.json'
 
 DEFAULT_RELEASE = '2026-11-18.0'
 # lib/core/geo/quito_bounds.dart
-W, S, E, N = -78.62, -0.42, -78.32, 0.05
+W, S, E, N = -78.62, -0.43, -78.26, 0.05
 
 # Overture's own existence score; below it most entries are stale pages.
 MIN_CONFIDENCE = 0.6

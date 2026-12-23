@@ -15,8 +15,9 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 from itertools import accumulate
 
-# South, west, north, east: 3 km around every stop of the network.
-BOX = (-0.404, -78.604, 0.0438, -78.298)
+# South, west, north, east: every line, whole, and the 2 km around its stops that
+# build_walk.py wants. A line that leaves the box loses its end in update_lines.py.
+BOX = (-0.436, -78.604, 0.0438, -78.267)
 
 WAY_TAGS = {
     "highway", "name", "alt_name", "ref", "oneway", "foot", "access", "sidewalk",
