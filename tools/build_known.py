@@ -21,6 +21,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from osm_pbf import BOX, blobs, deltas, fields, packed  # noqa: E402
+from streets import spell  # noqa: E402
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "known_uio.json"
@@ -189,7 +190,8 @@ def key(s):
 def title(s):
     """SHOUTED NAMES, as anybody would write them."""
     words = s.lower().split()
-    return " ".join(w if i and w in ("de", "del", "la", "las", "los", "el", "y", "e", "en", "a", "al") else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    return " ".join(w if i and w in ("de", "del", "la", "las", "los", "el", "y", "e", "en", "a", "al") else "GAD" if w == "gad" else w[:1].upper() + w[1:]
+                    for i, w in enumerate(words))
 
 
 def kind(t):
@@ -362,14 +364,16 @@ def tidy(found):
             said.add(name)
             also = [name, *more.split("|"), *also] if show else [*more.split("|"), *also]
             name, fame = show or name, fame + extra
-        elif len(name) > 6 and sum(c.isupper() for c in name) > 0.8 * sum(c.isalpha() for c in name):
+        elif name.islower() or len(name) > 6 and sum(c.isupper() for c in name) > 0.7 * sum(c.isalpha() for c in name):
             name = title(name)
+        else:  # "Hospital COMITE DEL PUEBLO"
+            name = re.sub(r"\b(?:[^\W\d_a-z]{2,} )+[^\W\d_a-z]{5,}\b", lambda m: title(m[0]) if m[0].isupper() else m[0], name)
         if what == "Parque" and words[0] == "plaza":
             what, group = "Plaza", "cultura"
         elif what == "Mercado" and not re.search("mercado|feria|plaza|centro|^bar ", fold(name)):
             name = f"Mercado {name}"
         also += [short for long, short in INITIALS.items() if long in fold(t["name"])]
-        out.append({"name": name, "kind": (what, group), "at": at, "fame": min(fame, 100), "also": also, "size": size})
+        out.append({"name": spell(name), "kind": (what, group), "at": at, "fame": min(fame, 100), "also": also, "size": size})
     if gone := SPOKEN.keys() - said:
         raise SystemExit(f"ya no están en el mapa: {sorted(gone)}")
     out += [{"name": n, "kind": k, "at": at, "fame": f, "also": [], "size": 0} for n, k, at, f in PLACED]

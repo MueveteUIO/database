@@ -70,30 +70,67 @@ class Segments:
 
 # Spelling mistakes seen in OpenStreetMap names of Quito.
 SPELLING = {
-    "abdon": "Abdón", "aerea": "Aérea", "aguila": "Águila", "ajavi": "Ajaví", "alamos": "Álamos",
-    "alangasi": "Alangasí", "alegria": "Alegría", "alfaroop": "Alfaro", "alvaro": "Álvaro", "angel": "Ángel",
-    "asis": "Asís", "avionsito": "Avioncito", "barbara": "Bárbara", "belgica": "Bélgica", "benalcazar": "Benalcázar",
-    "benalcazár": "Benalcázar", "benitez": "Benítez", "bolivar": "Bolívar", "calacali": "Calacalí",
-    "calderon": "Calderón", "capitan": "Capitán", "capuli": "Capulí", "carcelen": "Carcelén",
-    "carpinteria": "Carpintería", "cerveceria": "Cervecería", "cesar": "César", "chaquinan": "Chaquiñán",
-    "colibri": "Colibrí", "compania": "Compañía", "condor": "Cóndor", "corazon": "Corazón", "cordova": "Córdova",
-    "cristobal": "Cristóbal", "cumanda": "Cumandá", "cumbaya": "Cumbayá", "cárcelèn": "Carcelén", "desvio": "Desvío",
-    "dominguez": "Domínguez", "echeverria": "Echeverría", "ecovia": "Ecovía", "eden": "Edén", "enriquez": "Enríquez",
-    "expocisiones": "Exposiciones", "fabian": "Fabián", "fernandez": "Fernández", "fiscalia": "Fiscalía",
-    "garcia": "García", "garzon": "Garzón", "guzman": "Guzmán", "itchimbia": "Itchimbía", "jardin": "Jardín",
-    "jarrin": "Jarrín", "jerusalen": "Jerusalén", "jesus": "Jesús", "jijon": "Jijón", "joaquin": "Joaquín",
-    "jose": "José", "leiton": "Leitón", "linea": "Línea", "lopez": "López", "manosca": "Mañosca", "maria": "María",
-    "marin": "Marín", "marriot": "Marriott", "martin": "Martín", "mejia": "Mejía", "mexico": "México",
-    "montufar": "Montúfar", "moran": "Morán", "nicolas": "Nicolás", "ninio": "Niño", "nuñez": "Núñez",
-    "octubre": "Octubre", "paez": "Páez", "panaderia": "Panadería", "perdo": "Pedro", "perez": "Pérez",
-    "pintag": "Píntag", "pio": "Pío", "policia": "Policía", "polit": "Pólit", "porton": "Portón",
-    "providemcia": "Providencia", "punin": "Punín", "ramon": "Ramón", "rene": "René", "republica": "República",
-    "revisison": "Revisión", "rita": "Rita", "ruminahui": "Rumiñahui", "saenz": "Sáenz", "semaforo": "Semáforo",
-    "simon": "Simón", "suarez": "Suárez", "tomas": "Tomás", "trebol": "Trébol", "triangulo": "Triángulo",
-    "tufino": "Tufiño", "union": "Unión", "vasquez": "Vásquez", "vidrieria": "Vidriería", "yanez": "Yánez",
-    "yaruqui": "Yaruquí",
+    "abdon": "Abdón", "aerea": "Aérea", "aguila": "Águila", "aguillera": "Aguilera", "agustin": "Agustín",
+    "ajavi": "Ajaví", "alamos": "Álamos", "alangasi": "Alangasí", "alban": "Albán", "alcantara": "Alcántara",
+    "alcazar": "Alcázar", "alegria": "Alegría", "alejando": "Alejandro", "aleman": "Alemán", "alfaroop": "Alfaro",
+    "alvarez": "Álvarez", "alvaro": "Álvaro", "amagasi": "Amagasí", "americas": "Américas", "andres": "Andrés",
+    "angel": "Ángel", "angeles": "Ángeles", "apostolica": "Apostólica", "aragon": "Aragón", "arbol": "Árbol",
+    "asis": "Asís", "avila": "Ávila", "avionsito": "Avioncito", "balcon": "Balcón", "barbara": "Bárbara",
+    "basica": "Básica", "batan": "Batán", "belgica": "Bélgica", "benalcazar": "Benalcázar",
+    "benalcazár": "Benalcázar", "benitez": "Benítez", "biblica": "Bíblica", "bilingue": "Bilingüe",
+    "bolivar": "Bolívar", "britanico": "Británico", "cajon": "Cajón", "calacali": "Calacalí", "calderon": "Calderón",
+    "capitan": "Capitán", "capuli": "Capulí", "carcelen": "Carcelén", "carpinteria": "Carpintería",
+    "carrion": "Carrión", "catolica": "Católica", "celula": "Célula", "cerveceria": "Cervecería", "cesar": "César",
+    "chacon": "Chacón", "chaquinan": "Chaquiñán", "chavez": "Chávez", "chiviqui": "Chiviquí", "clinica": "Clínica",
+    "cochasqui": "Cochasquí", "colibri": "Colibrí", "collaqui": "Collaquí", "comite": "Comité",
+    "compania": "Compañía", "compañia": "Compañía", "condor": "Cóndor", "condores": "Cóndores",
+    "coperativa": "Cooperativa", "corazon": "Corazón", "cordova": "Córdova", "cristobal": "Cristóbal",
+    "cumanda": "Cumandá", "cumbaya": "Cumbayá", "cárcelèn": "Carcelén", "dario": "Darío", "davila": "Dávila",
+    "defensoria": "Defensoría", "desvio": "Desvío", "dia": "Día", "dias": "Días", "direccion": "Dirección",
+    "dominguez": "Domínguez", "echeverria": "Echeverría", "ecologico": "Ecológico", "ecovia": "Ecovía",
+    "eden": "Edén", "educacion": "Educación", "educaión": "Educación", "ejercito": "Ejército",
+    "electrica": "Eléctrica", "elias": "Elías", "enriquez": "Enríquez", "evangelica": "Evangélica",
+    "evangelicas": "Evangélicas", "expocisiones": "Exposiciones", "fabian": "Fabián", "facultada": "Facultad",
+    "felix": "Félix", "fernandez": "Fernández", "ferrea": "Férrea", "fiscalia": "Fiscalía", "futbol": "Fútbol",
+    "garantias": "Garantías", "garces": "Garcés", "garcia": "García", "garzon": "Garzón", "genova": "Génova",
+    "german": "Germán", "gomez": "Gómez", "gonzalez": "González", "guajalo": "Guajaló", "guamani": "Guamaní",
+    "guzman": "Guzmán", "habitat": "Hábitat", "heroes": "Héroes", "historico": "Histórico", "ilalo": "Ilaló",
+    "indoamerica": "Indoamérica", "ingenieria": "Ingeniería", "itchimbia": "Itchimbía", "jardin": "Jardín",
+    "jarrin": "Jarrín", "jerusalen": "Jerusalén", "jesus": "Jesús", "jijon": "Jijón", "jimenez": "Jiménez",
+    "joaquin": "Joaquín", "jose": "José", "juarez": "Juárez", "julian": "Julián", "leiton": "Leitón",
+    "linea": "Línea", "lopez": "López", "lucia": "Lucía", "lumbisi": "Lumbisí", "magadalena": "Magdalena",
+    "malaga": "Málaga", "manosca": "Mañosca", "maria": "María", "marin": "Marín", "marriot": "Marriott",
+    "martin": "Martín", "mecanica": "Mecánica", "mejia": "Mejía", "mexico": "México", "mision": "Misión",
+    "monteserrin": "Monteserrín", "montufar": "Montúfar", "moran": "Morán", "mortinos": "Mortiños",
+    "musica": "Música", "napoleon": "Napoleón", "nayon": "Nayón", "nicolas": "Nicolás", "ninio": "Niño",
+    "nuñez": "Núñez", "obstetrico": "Obstétrico", "octubre": "Octubre", "odontologica": "Odontológica",
+    "orion": "Orión", "orquideas": "Orquídeas", "pacifico": "Pacífico", "paez": "Páez", "panaderia": "Panadería",
+    "panama": "Panamá", "paraiso": "Paraíso", "perdo": "Pedro", "perez": "Pérez", "pintag": "Píntag", "pio": "Pío",
+    "pisuli": "Pisulí", "placido": "Plácido", "policia": "Policía", "polit": "Pólit", "politecnica": "Politécnica",
+    "politecnico": "Politécnico", "porton": "Portón", "practica": "Práctica", "providemcia": "Providencia",
+    "publica": "Pública", "pucara": "Pucará", "puengasi": "Puengasí", "punin": "Punín", "purisimo": "Purísimo",
+    "pusuqui": "Pusuquí", "quiropractica": "Quiropráctica", "ramon": "Ramón", "raul": "Raúl", "rene": "René",
+    "replica": "Réplica", "republica": "República", "revisison": "Revisión", "rincon": "Rincón", "rio": "Río",
+    "rita": "Rita", "rocio": "Rocío", "rodriguez": "Rodríguez", "roldos": "Roldós", "rosaspamba": "Rosapamba",
+    "ruminahui": "Rumiñahui", "saenz": "Sáenz", "sangolqui": "Sangolquí", "santisima": "Santísima",
+    "sebastian": "Sebastián", "secretaria": "Secretaría", "semaforo": "Semáforo", "septima": "Séptima",
+    "simon": "Simón", "sinai": "Sinaí", "suarez": "Suárez", "tablon": "Tablón", "tecnico": "Técnico",
+    "tecnologica": "Tecnológica", "tecnologico": "Tecnológico", "telegrafo": "Telégrafo", "teran": "Terán",
+    "tipan": "Tipán", "tomas": "Tomás", "transito": "Tránsito", "trebol": "Trébol", "triangulo": "Triángulo",
+    "tufino": "Tufiño", "ultimos": "Últimos", "union": "Unión", "urbanizacion": "Urbanización", "vasquez": "Vásquez",
+    "via": "Vía", "vidrieria": "Vidriería", "vina": "Viña", "yanez": "Yánez", "yaruqui": "Yaruquí",
+    "zambiza": "Zámbiza", "zoologico": "Zoológico",
 }
 SMALL = {"cerca", "de", "del", "la", "las", "los", "el", "y", "e", "al", "a", "en"}
+
+
+def spell(s):
+    """Only the spelling: 'Colegio Mejia' -> 'Colegio Mejía', 'educacion' -> 'educación'."""
+    def fix(m):
+        word = m[0]
+        good = SPELLING.get(word.lower(), word)
+        return good.lower() if word.islower() else good.upper() if word.isupper() else good
+    return re.sub(r"[^\W\d_]+", fix, s)
 
 
 def title(s):
