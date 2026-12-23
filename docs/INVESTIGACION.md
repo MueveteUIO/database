@@ -9,13 +9,15 @@ aproximado o por verificar.
 
 ## 0. Qué cambia el 1 de enero de 2027
 
-Leído en prensa el 21 de diciembre de 2026, no en el texto oficial de la ordenanza.
+Leído en prensa entre el 21 y el 23 de diciembre de 2026, no en el texto oficial de la
+Ordenanza Metropolitana 127-2026.
 
 | Tema | Estado |
 | --- | --- |
-| Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**. Aprobado el 8 de septiembre y confirmado el 11 de diciembre. |
+| Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**; reducido, 0,20. Aprobado el 8 de septiembre y confirmado el 22 de diciembre. |
+| Rurales y combinados | **Por tramo**, de USD 0,40 a 2,45: suben entre 9 % y 33 %. Ver [§3.1](#31-tarifas-por-tramo-2027). |
 | Buses eléctricos | USD 0,45 en el borrador de julio; sin confirmar en el texto aprobado. |
-| Discapacidad | Los medios se contradicen (0,20 o eliminada). En la Corte Constitucional desde septiembre. |
+| Discapacidad | Desaparece la tarifa de 0,10 y se paga la mitad: **0,20**. En la Corte Constitucional desde septiembre. |
 | Metro | Sin fuente para 2027. |
 | Contratos | Los de más de 3.000 buses vencen ese día; el Municipio anunció una prórroga de un año. |
 | GPS de flota (SAE) e información al usuario (SIU) | Previstos para el 31 de diciembre de 2026. No hay GTFS ni GPS público. |
@@ -24,7 +26,10 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 [Primicias, contratos](https://www.primicias.ec/quito/contratos-buses-alza-pasajes-permisos-operacion-controles-139221/),
 [Primicias, ordenanza](https://www.primicias.ec/quito/pasaje-tarifa-buses-transportistas-municipio-ordenanza-128581/),
 [Expreso](https://www.expreso.ec/quito/alza-pasaje-quito-trae-nuevos-controles-tecnologia-operadoras-buses-295623.html),
-[Extra](https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html).
+[Extra](https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html),
+[Primicias, 22 de diciembre](https://www.primicias.ec/quito/alza-pasaje-buses-transportistas-municipio-centavos-140035/),
+[Primicias, rurales](https://www.primicias.ec/quito/pasaje-alza-tarifa-buses-parroquias-rurales-municipio-132212/),
+[Ecuador Chequea, discapacidad](https://ecuadorchequea.com/pasaje-personas-con-discapacidad-pagaran-doble-2027-verificacion-cierto-movilidad-quito/).
 
 ## La red vigente
 
@@ -186,6 +191,29 @@ Las dos líneas de **El Girón** (Av. 12 de Octubre / Patria) tienen paradas a m
 - Marco legal del descuento: la LOTTTSV y las leyes orgánicas de Discapacidades y de las Personas Adultas Mayores establecen tarifas preferenciales en el transporte público (50 %).
 - **Regla para el motor de costos**: sumar las tarifas por tramo; si dos tramos consecutivos son de modos incluidos en `integratesWith` y el transbordo ocurre en una estación, cobrar uno solo. El Metro siempre se cobra.
 
+### 3.1 Tarifas por tramo (2027)
+
+En los buses a los valles y a las parroquias se paga según dónde se sube y dónde se
+baja. Los precios son los del
+[Subanexo 1.2](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf), que publicó
+Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
+pero no lo hemos cotejado con el Registro Oficial.
+
+- **32 líneas** tienen `sections`: 28 de las 32 interparroquiales y cuatro urbanas
+  (098, 245, 247 y 248). Las escribe `tools/section_fares.py`.
+- **Dónde empieza cada tramo** es interpretación nuestra. El anexo nombra lugares
+  («Conocoto»), no paradas, y cada parada toma el último lugar por el que pasó el bus.
+  Cerca de un límite puede haber una diferencia de cinco o diez centavos.
+- **Lo que el anexo no lista** cuesta el mínimo de su ruta, y nunca menos que un tramo
+  suyo que sí esté.
+- **Tres tramos salen dos veces con precios distintos.** Río Coca–Pifo (0,90 y 0,85) y
+  Tumbaco–Aeropuerto (1,85 y 1,50): tomamos el más alto. Tumbaco–Puembo (1,15 y 0,60):
+  0,60, el que encaja con los tramos vecinos.
+- **Sin dato**, siguen «por confirmar»: Vingala a Selva Alegre (intercantonal, la fija la
+  ANT), Cocotog y las dos de Kinara.
+- **247**: el anexo la describe como un servicio de madrugada. Falta confirmar si todo el
+  día cuesta lo mismo.
+
 ---
 
 ## 4. Caso El Recreo → EPN
@@ -275,15 +303,15 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 
 ### 6.1 Buscador «¿A dónde vas?» (19-nov-2026)
 
-- **Datos de lugares**: [Overture Maps Places](https://docs.overturemaps.org/guides/places/), versión 2026-11-18.
+- **Datos de lugares**: [Overture Maps Places](https://docs.overturemaps.org/guides/places/), versión 2026-12-16.
   - Licencia CDLA Permissive 2.0 / Apache 2.0, sin datos OSM, así que no hay *share-alike*. La atribución va en «Fuentes de datos».
-  - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: 82.287 lugares, unos 12 min.
+  - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: unos 12 min.
   - `database/tools/build_places.py` filtra y genera el archivo de la app:
     - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
     - quita 234 negocios amontonados en 4 puntos: ahí pone la fuente las direcciones que no encontró (22-dic-2026);
     - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
     - escribe los nombres como los escribiría una persona (`tools/place_names.py`, 23-dic-2026): sin adornos, emojis, mayúsculas gritadas ni las descripciones en sueco que traían ríos y cerros. Cambia unos 1.550;
-    - genera `assets/data/places_uio.json`: 30.593 lugares, 2,4 MB, en columnas.
+    - genera `assets/data/places_uio.json`: 32.934 lugares, 2,6 MB, en columnas.
   - Se regenera cada mes, con cada versión de Overture.
 - **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 2.893 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture porque la licencia es otra.
   - Overture tiene negocios, no barrios: «Tumbaco» daba primero una tienda, y «Quicentro Norte», nada útil. OpenStreetMap sí tiene parroquias, barrios, hospitales, universidades y edificios públicos.
@@ -360,7 +388,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 4. **Tramos sin paradas** de hasta 5,3 km en líneas cuyo barrio nadie ha mapeado. `tools/check.py` las lista.
 5. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
 6. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
-7. **Tarifas interparroquiales** (≈ 0,50) sin fuente oficial.
+7. **Tarifas interparroquiales**: hasta el 31-dic-2026, ≈ 0,50 sin fuente oficial. Desde 2027 salen de un anexo publicado por la prensa ([§3.1](#31-tarifas-por-tramo-2027)); el límite de cada tramo es nuestro.
 8. **Faltan** el Trolebús C2, la Ecovía E2, los circuitos nocturnos y varios alimentadores del sur.
 9. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
 10. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.

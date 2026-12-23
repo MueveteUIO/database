@@ -25,6 +25,9 @@ scripts/db psql
 - **Red o tarifas**: `data/transit_uio.json` es la única fuente; la app lleva una
   copia para funcionar sin conexión. Un cambio de precio es una entrada nueva con
   `validFrom`, y se cierra la anterior con `validUntil`.
+- **Tarifas por tramo**: los buses a los valles y las parroquias cobran según dónde se
+  sube y dónde se baja. Los precios y el inicio de cada tramo están en
+  `tools/section_fares.py`; el programa los escribe en `sections`, dentro de cada línea.
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
   `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea.
 
@@ -32,6 +35,7 @@ scripts/db psql
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de
   python -I tools/update_lines.py calles.json --write
   python -I tools/name_stops.py calles.json --write
+  python -I tools/section_fares.py --write
   python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/check.py
