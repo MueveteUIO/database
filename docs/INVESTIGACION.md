@@ -28,7 +28,7 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 
 ## La red vigente
 
-Rehecha el 22 de diciembre de 2026: **196 líneas y 1.989 paradas**, 3.131 km de
+Rehecha el 23 de diciembre de 2026: **196 líneas y 2.026 paradas**, 3.146 km de
 recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
 
@@ -50,8 +50,8 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 
 ### Las calles para caminar
 
-`data/walk_uio.bin` tiene 174.439 esquinas y 217.070 tramos del mismo extracto de
-OpenStreetMap, en 1,7 MB. La altura viene de los
+`data/walk_uio.bin` tiene 177.797 esquinas y 220.797 tramos del mismo extracto de
+OpenStreetMap, en 1,8 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
 punto), suavizada: el satélite ve techos además del suelo. En un puente se
 interpola entre sus extremos.
