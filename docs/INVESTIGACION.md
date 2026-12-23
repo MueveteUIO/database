@@ -33,7 +33,7 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 
 ## La red vigente
 
-Rehecha el 23 de diciembre de 2026: **196 líneas y 2.026 paradas**, 3.146 km de
+Rehecha el 23 de diciembre de 2026: **198 líneas y 2.026 paradas**, 3.146 km de
 recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
 
@@ -104,8 +104,51 @@ Lo que dice la prensa:
 
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
-- Visitar las líneas: solo 18 de 196 tienen `verified: true`, y ninguna por visita.
-- El Trolebús C2, la Ecovía E2, los nocturnos y varios alimentadores del sur.
+- Visitar las líneas: solo 18 de 198 tienen `verified: true`, y ninguna por visita.
+- Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
+  2025 salía cada 14 minutos.
+- Quién lleva a Guamaní los domingos y feriados, cuando la E1 no sale. Ninguna fuente lo
+  dice; dejamos la E1R con el horario general.
+- Si la E1 ya volvió a su ruta: en agosto se suspendió «cerca de un mes» por las obras
+  de la 12 de Octubre
+  ([Expreso](https://www.expreso.ec/quito/ecovia-cambia-horarios-quito-conozca-nuevas-horas-servicio-292899.html)).
+
+### Horarios del Trolebús y la Ecovía
+
+Los publica la operadora por circuito, y `tools/trunk_lines.py` los escribe en la red.
+Los domingos valen también para los feriados.
+
+| Circuito | Lunes a viernes | Sábado | Domingo y feriado | Cada (pico / resto) |
+|---|---|---|---|---|
+| Trole C1 | 05:00–22:00 | 06:00–21:00 | 06:00–20:00 | 2 / 4 min |
+| Trole C2 | 05:30–20:53 | no sale | no sale | 11 / 15 min |
+| Trole C4 | 05:00–20:10 | 06:00–18:00 | 06:00–17:06 | 5 / 6 min |
+| Trole C6 | 17:33–22:05 | 18:03–21:05 | 17:15–20:05 | 7 min |
+| Ecovía E1 | 05:00–21:45 | 06:00–21:00 | no sale | 3 / 5 min |
+| Ecovía E2 | 05:00–21:45 | 06:00–21:00 | no sale | 3 / 5 min |
+| Ecovía E3 | 05:00–21:00 | 06:00–21:00 | 06:00–20:00 | 3 / 5 min |
+| Alimentadores | 05:00–22:30 | 06:00–21:30 | 06:00–20:30 | aproximada |
+
+- Las horas del Trolebús son de diciembre de 2026
+  ([El Comercio](https://www.elcomercio.com/actualidad/quito/trolebus-suma-35-millones-viajes-2026/));
+  las de la Ecovía y todas las frecuencias, de agosto de 2025
+  ([El Universo](https://www.eluniverso.com/noticias/ecuador/quito-trolebus-y-ecovia-con-mas-frecuencia-desde-el-1-de-septiembre-nota/)).
+  Con esas frecuencias salen unas 600 unidades al día en el Trolebús y 730 en la
+  Ecovía; la operadora hablaba de 604 y 728
+  ([Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/quito/trole-ecovia-intervalo-espera-reduce-regreso-clases-quito-101425/)).
+- Que la E1 y la E2 no salgan un domingo cualquiera es una deducción: faltan en los
+  avisos de los domingos y feriados de mayo, noviembre y diciembre de 2026
+  ([Quito Informa](https://quitoinforma.quito.gob.ec/2026/12/02/durante-las-fiestas-de-quito-trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad/)).
+  En esos avisos aparece la E4, que falta en los de sábado.
+- La C6 abre y cierra el día de la C4. Un horario tiene una sola franja por día, y
+  guardamos la de la noche; la de la mañana está en `notes`.
+- La C2 y la E2 no están en OpenStreetMap. Van por las mismas calles y paradas que la
+  C4 y la C1, y que la E4 y la E3, así que su recorrido se arma con ellas. Da 31 paradas
+  y 17,5 km en la C2, y 34 y 20,7 km en la E2; Moovit cuenta 31 y 35.
+- Los corredores Central Norte y Sur Occidental no tienen tabla publicada: su horario
+  sigue siendo aproximado.
+- El Gobierno puede añadir un feriado con días de aviso, y la operadora cambiar el
+  horario en uno concreto. La regla de `network.is_holiday` no los conoce.
 
 ## 1. Resumen de la primera versión (noviembre)
 
@@ -132,14 +175,16 @@ Lo que dice la prensa:
 - **C1 El Recreo – El Labrador**: 21 paradas, entre ellas El Recreo, Villaflora, Chimbacalle, Recoleta, Cumandá, Santo Domingo, Plaza Marín, Hermano Miguel, La Alameda, El Ejido, Mariscal, La Colón, Estadio, La Y y El Labrador.
 - **C4 Quitumbe – La Colón**: 26 paradas.
 - **C6 El Recreo – Quitumbe**: 14 paradas.
+- **C2 Morán Valverde – El Labrador**: 31 paradas, solo de lunes a viernes.
 - **Alimentadores** desde Morán Valverde (Q07 Guamaní, Q17 Girón-sur) y desde Quitumbe/El Recreo (Q12 Chillogallo).
-- Color OSM `#8FD952`. Horario aproximado: de lunes a viernes 05:00–23:00, fines de semana 06:00–21/22:00. En feriados de 2026 operó de 06:00 a 20/21:00.
+- Color OSM `#8FD952`. El horario de cada circuito, [arriba](#horarios-del-trolebús-y-la-ecovía).
 
 ### 2.3 Ecovía (EPMTPQ)
 - **E1 Terminal Sur (Guamaní) – Las Universidades** (23 paradas): Guamaní → Corredor Sur Oriental → El Recreo → Marín → Simón Bolívar → Eugenio Espejo → **De Las Universidades** (-0,2082, -78,4904), a unos 290 m de la EPN.
 - **E1R** Terminal El Recreo – Terminal Sur.
 - **E3 Río Coca – Playón de la Marín** (Av. 6 de Diciembre; paradas Galo Plaza y Manuela Cañizares a unos 650 m de la EPN).
 - **E4 Playón de la Marín – Quitumbe** (Corredor Sur Oriental).
+- **E2 Quitumbe – Río Coca**: la E4 y la E3 seguidas, 34 paradas.
 - Color OSM `#FF0000`.
 
 ### 2.4 Corredores concesionados
@@ -383,13 +428,13 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 ## 9. Limitaciones y datos por verificar
 
 1. **Tarifa del Metro**: 0,45 según Expreso y El Comercio (2026), 0,35 según Teleamazonas tras el SIR. Hay que confirmarla con la EPMMQ.
-2. **Horarios y frecuencias** del Trolebús, la Ecovía, los corredores y los buses son **aproximados**: no hay tabla oficial por línea. Sólo el horario del Metro tiene fuente de prensa de 2026.
+2. **Horarios y frecuencias** de los corredores y los buses son **aproximados**: no hay tabla oficial por línea. Los del Metro, el Trolebús, la Ecovía y sus alimentadores [sí tienen fuente](#horarios-del-trolebús-y-la-ecovía).
 3. **Paradas deducidas** en 155 líneas, de las que hay en la acera por donde pasa el bus. Pueden ser de otras líneas o faltar alguna.
 4. **Tramos sin paradas** de hasta 5,3 km en líneas cuyo barrio nadie ha mapeado. `tools/check.py` las lista.
 5. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
 6. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
 7. **Tarifas interparroquiales**: hasta el 31-dic-2026, ≈ 0,50 sin fuente oficial. Desde 2027 salen de un anexo publicado por la prensa ([§3.1](#31-tarifas-por-tramo-2027)); el límite de cada tramo es nuestro.
-8. **Faltan** el Trolebús C2, la Ecovía E2, los circuitos nocturnos y varios alimentadores del sur.
+8. **Faltan** los circuitos nocturnos, la ruta Río Coca – El Labrador y varios alimentadores del sur.
 9. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
 10. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
 
@@ -420,6 +465,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 - Primicias, demanda por tarifa para personas con discapacidad – https://www.primicias.ec/quito/alza-pasaje-demanda-corte-constitucional-personas-discapacidad-tarifa-preferencial-133133/
 - Metro de Quito, Boletín estadístico abril 2026 – https://metrodequito.gob.ec/wp-content/uploads/2026/05/BOLETIN-ABRIL-2026_-1.pdf
 - El Diario, demoras en la frecuencia del Metro (09-abr-2026) – https://www.eldiario.ec/quito/mantenimiento-en-el-metro-de-quito-genera-demoras-en-la-frecuencia-de-trenes-09042026/
+- Pasajeros de Quito, horarios del Trolebús, la Ecovía y los alimentadores (22-ago-2025) – https://pasajeros.quito.gob.ec/?p=11936
 - El Comercio, horarios del Trolebús y la Ecovía en feriados de 2026 – https://www.elcomercio.com/actualidad/quito/horarios-del-trolebus-y-ecovia-feriado-quito-2026/
 
 **Tecnología y normas**

@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(13);
+select plan(20);
 
 \set original `cat /data/transit_uio.json`
 create temp table original as select :'original'::jsonb as doc;
@@ -43,6 +43,33 @@ select is(
   array(select unnest(array[headway_peak_min, headway_off_min, headway_off_min])
         from network.line where id = (select min(id) from network.line where mode = 'trolebus')),
   'weekday peak, weekday noon, Saturday');
+
+-- Holidays, against the official calendars of 2026 and 2027
+select results_eq(
+  $$ select d::date from generate_series(date '2026-01-01', '2027-12-31', '1 day') d
+     where network.is_holiday(d::date) $$,
+  $$ values (date '2026-01-01'), ('2026-02-16'), ('2026-02-17'), ('2026-04-03'), ('2026-05-01'),
+            ('2026-05-25'), ('2026-08-10'), ('2026-10-09'), ('2026-11-02'), ('2026-11-03'),
+            ('2026-12-07'), ('2026-12-25'),
+            ('2027-01-01'), ('2027-02-08'), ('2027-02-09'), ('2027-03-26'), ('2027-04-30'),
+            ('2027-05-24'), ('2027-08-09'), ('2027-10-08'), ('2027-11-01'), ('2027-11-02'),
+            ('2027-12-06'), ('2027-12-25') $$,
+  'the days Quito rests');
+
+create temp table runs as
+select t.what, t.line, t.at::timestamptz, t.expected
+from (values
+  ('a Friday',            'trole_c1', '2026-12-18 20:30-05', true),
+  ('Christmas, a Friday', 'trole_c1', '2026-12-25 20:30-05', false),
+  ('Christmas, earlier',  'trole_c1', '2026-12-25 19:00-05', true),
+  ('the C2 on a Friday',  'trole_c2', '2026-12-18 12:00-05', true),
+  ('the C2 on Christmas', 'trole_c2', '2026-12-25 12:00-05', false)) t(what, line, at, expected);
+select is(network.operates(l.schedule, r.at), r.expected, 'on ' || r.what)
+from runs r join network.line l on l.id = r.line;
+
+select is(network.headway_min(l, '2027-01-01 07:30-05'), l.headway_off_min,
+          'no rush hour on New Year''s Day')
+from network.line l where l.id = 'trole_c1';
 
 select * from finish();
 rollback;

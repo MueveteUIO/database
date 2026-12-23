@@ -28,12 +28,16 @@ scripts/db psql
 - **Tarifas por tramo**: los buses a los valles y las parroquias cobran según dónde se
   sube y dónde se baja. Los precios y el inicio de cada tramo están en
   `tools/section_fares.py`; el programa los escribe en `sections`, dentro de cada línea.
+- **Horarios del Trolebús y la Ecovía**: `tools/trunk_lines.py` tiene los que publica la
+  operadora para cada circuito, y arma el C2 y la E2, que nadie ha mapeado. Un día sin
+  servicio es `null`; el domingo vale también para los feriados.
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
   `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea.
 
   ```bash
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de
   python -I tools/update_lines.py calles.json --write
+  python -I tools/trunk_lines.py --write
   python -I tools/name_stops.py calles.json --write
   python -I tools/section_fares.py --write
   python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa

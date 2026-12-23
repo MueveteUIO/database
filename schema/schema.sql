@@ -273,10 +273,10 @@ CREATE FUNCTION network.bundle() RETURNS jsonb
                  END)) ORDER BY fare.ord) AS jsonb_agg
             FROM network.fare), 'stops', ( SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', stop.id, 'name', stop.name, 'parish', stop.parish, 'modes', to_jsonb(stop.modes), 'lat', public.st_y((stop."position")::public.geometry), 'lng', public.st_x((stop."position")::public.geometry))) ORDER BY stop.ord) AS jsonb_agg
             FROM network.stop
-           WHERE stop.active), 'lines', ( SELECT jsonb_agg((l.details || jsonb_strip_nulls(jsonb_build_object('id', l.id, 'mode', l.mode, 'oneWay', l.one_way, 'verified', l.verified, 'headwayMin', jsonb_build_object('peak', l.headway_peak_min, 'offPeak', l.headway_off_min), 'avgSpeedKmh', l.avg_speed_kmh, 'schedule', l.schedule, 'stopIds', ( SELECT jsonb_agg(line_stop.stop_id ORDER BY line_stop.seq) AS jsonb_agg
+           WHERE stop.active), 'lines', ( SELECT jsonb_agg(((l.details || jsonb_strip_nulls(jsonb_build_object('id', l.id, 'mode', l.mode, 'oneWay', l.one_way, 'verified', l.verified, 'headwayMin', jsonb_build_object('peak', l.headway_peak_min, 'offPeak', l.headway_off_min), 'avgSpeedKmh', l.avg_speed_kmh, 'stopIds', ( SELECT jsonb_agg(line_stop.stop_id ORDER BY line_stop.seq) AS jsonb_agg
                     FROM network.line_stop
                    WHERE (line_stop.line_id = l.id)), 'shape', ( SELECT jsonb_agg(jsonb_build_array(public.st_y(d.geom), public.st_x(d.geom)) ORDER BY d.path) AS jsonb_agg
-                    FROM public.st_dumppoints(l.shape) d(path, geom))))) ORDER BY l.ord) AS jsonb_agg
+                    FROM public.st_dumppoints(l.shape) d(path, geom))))) || jsonb_build_object('schedule', l.schedule)) ORDER BY l.ord) AS jsonb_agg
             FROM network.line l
            WHERE l.active)) AS jsonb_build_object;
 END;
@@ -296,6 +296,39 @@ END;
 
 
 --
+-- Name: is_holiday(date); Type: FUNCTION; Schema: network; Owner: -
+--
+
+CREATE FUNCTION network.is_holiday(day date) RETURNS boolean
+    LANGUAGE plpgsql IMMUTABLE
+    AS $$
+declare
+  y      int := extract(year from day);
+  -- Easter (Meeus, Jones and Butcher).
+  a      int := y % 19;
+  b      int := y / 100;
+  c      int := y % 100;
+  h      int := (19 * a + b - b / 4 - (b - (b + 8) / 25 + 1) / 3 + 15) % 30;
+  l      int := (32 + 2 * (b % 4) + 2 * (c / 4) - h - c % 4) % 7;
+  n      int := h + l - 7 * ((a + 11 * h + 22 * l) / 451) + 114;
+  easter date := make_date(y, n / 31, n % 31 + 1);
+  souls  date := make_date(y, 11, 2);
+begin
+  return day in (make_date(y, 1, 1), make_date(y, 12, 25),
+                 easter - 48, easter - 47, easter - 2)
+    -- Tuesday rests on Monday; Wednesday and Thursday, on Friday; Saturday, on
+    -- Friday; and Sunday, on Monday.
+    or exists (
+      select from unnest(array[make_date(y, 5, 1), make_date(y, 5, 24), make_date(y, 8, 10),
+                               make_date(y, 10, 9), make_date(y, 12, 6)]) d
+      where day = d + (array[0, -1, 2, 1, 0, -1, 1])[extract(isodow from d)::int])
+    -- 2 and 3 November move together.
+    or day = souls + (array[0, -1, 1, 0, -1, -1, 1])[extract(isodow from souls)::int]
+    or day = souls + (array[1, 0, 2, 1, 0, 2, 2])[extract(isodow from souls)::int];
+end $$;
+
+
+--
 -- Name: minute_of_day(timestamp with time zone); Type: FUNCTION; Schema: network; Owner: -
 --
 
@@ -310,7 +343,7 @@ CREATE FUNCTION network.minute_of_day(at timestamp with time zone) RETURNS integ
 
 CREATE FUNCTION network.headway_min(l network.line, at timestamp with time zone) RETURNS numeric
     LANGUAGE sql IMMUTABLE
-    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) < (6)::numeric) AND (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169)))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
+    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) < (6)::numeric) AND (NOT network.is_holiday(((at AT TIME ZONE 'America/Guayaquil'::text))::date)) AND (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169)))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
 
 
 --
@@ -390,13 +423,17 @@ CREATE FUNCTION network.operates(schedule jsonb, at timestamp with time zone) RE
 declare
   local_day timestamp := at at time zone 'America/Guayaquil';
   minute    int := network.minute_of_day(at);
+  day       date;
   w         jsonb;
   opens     int;
   closes    int;
 begin
   for back in 0..1 loop
-    w := schedule -> case extract(isodow from local_day - make_interval(days => back))
-                       when 6 then 'saturday' when 7 then 'sunday' else 'weekday' end;
+    day := local_day::date - back;
+    w := case
+      when extract(isodow from day) = 7 or network.is_holiday(day) then schedule -> 'sunday'
+      when extract(isodow from day) = 6 then schedule -> 'saturday'
+      else schedule -> 'weekday' end;
     continue when w is null or jsonb_typeof(w) <> 'object';
     opens  := split_part(w ->> 'start', ':', 1)::int * 60 + split_part(w ->> 'start', ':', 2)::int;
     closes := split_part(w ->> 'end', ':', 1)::int * 60 + split_part(w ->> 'end', ':', 2)::int;
@@ -804,6 +841,13 @@ GRANT ALL ON FUNCTION network.bundle() TO muevete_api;
 
 REVOKE ALL ON FUNCTION network.fare_on(p_mode text, p_day date) FROM PUBLIC;
 GRANT ALL ON FUNCTION network.fare_on(p_mode text, p_day date) TO muevete_api;
+
+
+--
+-- Name: FUNCTION is_holiday(day date); Type: ACL; Schema: network; Owner: -
+--
+
+REVOKE ALL ON FUNCTION network.is_holiday(day date) FROM PUBLIC;
 
 
 --

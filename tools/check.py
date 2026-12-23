@@ -129,6 +129,16 @@ def sections(l):
     return [f"{l['id']}: tarifa por tramo: {b}" for b in bad]
 
 
+def hours(l):
+    """A day without service is null; a day with it opens and closes, and some day has it."""
+    week = l.get("schedule") or {}
+    if set(week) != {"weekday", "saturday", "sunday"} or not any(week.values()):
+        return [f"{l['id']}: horario a medias"]
+    return [f"{l['id']}: horario de {day} {w}" for day, w in week.items() if w is not None and not (
+        set(w) == {"start", "end"} and all(re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", t) for t in w.values())
+        and w["start"] != w["end"])]
+
+
 def known(d):
     """What is wrong with the known places (format in build_known.py)."""
     bad, seen = [], set()
@@ -174,6 +184,7 @@ def main(path):
             bad.append(f"{i}: vuelta a medias")
         if l["oneWay"] and "returnShape" in l:
             bad.append(f"{i}: es de un solo sentido y tiene vuelta")
+        bad += hours(l)
         if "sections" in l:
             bad += sections(l)
         for ids, shape in (("stopIds", "shape"), ("returnStopIds", "returnShape")):
