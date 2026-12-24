@@ -2,3 +2,4 @@
 schema/** linguist-generated
 data/*.json linguist-generated
 data/*.bin binary
+data/*.pmtiles binary
