@@ -423,21 +423,28 @@ CREATE FUNCTION network.operates(schedule jsonb, at timestamp with time zone) RE
 declare
   local_day timestamp := at at time zone 'America/Guayaquil';
   minute    int := network.minute_of_day(at);
+  city      boolean := coalesce((schedule ->> 'cityHolidays')::boolean, false);
   day       date;
+  new_year  boolean;
   w         jsonb;
   opens     int;
   closes    int;
 begin
   for back in 0..1 loop
     day := local_day::date - back;
-    w := case
-      when extract(isodow from day) = 7 or network.is_holiday(day) then schedule -> 'sunday'
-      when extract(isodow from day) = 6 then schedule -> 'saturday'
-      else schedule -> 'weekday' end;
+    new_year := extract(doy from day) = 1;
+    w := schedule -> case
+      when extract(isodow from day) = 7 then 'sunday'
+      when network.is_holiday(day) then
+        case when city and not new_year and extract(isodow from day) in (2, 5, 6)
+          then 'saturday' else 'sunday' end
+      when extract(isodow from day) = 6 then 'saturday'
+      else 'weekday' end;
     continue when w is null or jsonb_typeof(w) <> 'object';
     opens  := split_part(w ->> 'start', ':', 1)::int * 60 + split_part(w ->> 'start', ':', 2)::int;
     closes := split_part(w ->> 'end', ':', 1)::int * 60 + split_part(w ->> 'end', ':', 2)::int;
     if closes <= opens then closes := closes + 1440; end if;
+    if city and new_year then opens := greatest(opens, 480); end if;
     if minute + back * 1440 between opens and closes then return true; end if;
   end loop;
   return false;

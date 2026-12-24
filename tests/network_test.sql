@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(20);
+select plan(32);
 
 \set original `cat /data/transit_uio.json`
 create temp table original as select :'original'::jsonb as doc;
@@ -59,11 +59,24 @@ select results_eq(
 create temp table runs as
 select t.what, t.line, t.at::timestamptz, t.expected
 from (values
-  ('a Friday',            'trole_c1', '2026-12-18 20:30-05', true),
-  ('Christmas, a Friday', 'trole_c1', '2026-12-25 20:30-05', false),
-  ('Christmas, earlier',  'trole_c1', '2026-12-25 19:00-05', true),
-  ('the C2 on a Friday',  'trole_c2', '2026-12-18 12:00-05', true),
-  ('the C2 on Christmas', 'trole_c2', '2026-12-25 12:00-05', false)) t(what, line, at, expected);
+  -- What the operators announced for each day.
+  ('a Friday',                         'trole_c1', '2026-12-18 21:30-05', true),
+  ('Christmas, a Friday, until 21:00', 'trole_c1', '2026-12-25 20:30-05', true),
+  ('Christmas after 21:00',            'trole_c1', '2026-12-25 21:30-05', false),
+  ('Christmas, without the C2',        'trole_c2', '2026-12-25 12:00-05', false),
+  ('Christmas, with the E1',           'eco_e1',   '2026-12-25 12:00-05', true),
+  ('Christmas, with the E2',           'eco_e2',   '2026-12-25 12:00-05', true),
+  ('Christmas, without the E4',        'eco_e4',   '2026-12-25 12:00-05', false),
+  ('Christmas, the Metro from 07:00',  'metro_l1', '2026-12-25 06:30-05', false),
+  ('Christmas, the Metro until 22:00', 'metro_l1', '2026-12-25 22:30-05', false),
+  ('Tuesday, 3 November',              'trole_c1', '2026-11-03 20:30-05', true),
+  ('Monday, 7 December, until 20:00',  'trole_c1', '2026-12-07 20:30-05', false),
+  ('Monday, 7 December, without E1',   'eco_e1',   '2026-12-07 12:00-05', false),
+  ('Monday, 7 December, with the E4',  'eco_e4',   '2026-12-07 12:00-05', true),
+  ('New Year''s Day before 08:00',     'trole_c1', '2027-01-01 07:30-05', false),
+  ('New Year''s Day at 08:00',         'trole_c1', '2027-01-01 08:00-05', true),
+  ('New Year''s Day after 20:00',      'trole_c1', '2027-01-01 20:30-05', false),
+  ('New Year''s Day, the Metro',       'metro_l1', '2027-01-01 07:30-05', true)) t(what, line, at, expected);
 select is(network.operates(l.schedule, r.at), r.expected, 'on ' || r.what)
 from runs r join network.line l on l.id = r.line;
 

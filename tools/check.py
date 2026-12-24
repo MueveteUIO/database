@@ -131,7 +131,9 @@ def sections(l):
 
 def hours(l):
     """A day without service is null; a day with it opens and closes, and some day has it."""
-    week = l.get("schedule") or {}
+    week = dict(l.get("schedule") or {})
+    if week.pop("cityHolidays", True) is not True:
+        return [f"{l['id']}: cityHolidays solo se escribe si es verdadero"]
     if set(week) != {"weekday", "saturday", "sunday"} or not any(week.values()):
         return [f"{l['id']}: horario a medias"]
     return [f"{l['id']}: horario de {day} {w}" for day, w in week.items() if w is not None and not (

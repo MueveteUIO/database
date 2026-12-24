@@ -6,7 +6,8 @@ OpenStreetMap draws the streets, but not when the buses run. The operator
 publishes that by circuit, and it changes the answer: at 22:30 there is no
 Trolebús, and on a Sunday neither the C2 nor the E1 leaves. The hours and the
 minutes between buses are the ones in SOURCES. `null` is a day without service,
-and Sunday is also every holiday (network.is_holiday, isHoliday in the app).
+and Sunday is also every holiday (network.is_holiday, isHoliday in the app),
+except where the operator has holidays of its own ("cityHolidays", V005).
 
 The Trolebús C2 and the Ecovía E2 are not in OpenStreetMap, but they run on the
 same busways and stop at the same stations as lines that are. So their route is
@@ -20,7 +21,7 @@ import pathlib
 import sys
 
 DATA = pathlib.Path(__file__).parent.parent / "data" / "transit_uio.json"
-READ = "2026-12-23"
+READ = "2026-12-24"
 CIRCUITS = "https://www.eluniverso.com/noticias/ecuador/quito-trolebus-y-ecovia-con-mas-frecuencia-desde-el-1-de-septiembre-nota/"
 SOURCES = [
     {"name": "El Universo – Horario y frecuencia de cada circuito del Trolebús y la Ecovía (30-ago-2025)", "url": CIRCUITS},
@@ -31,6 +32,11 @@ SOURCES = [
     {"name": "Quito Informa – Trolebús, Ecovía y alimentadores en las fiestas de Quito (02-dic-2026)",
      "url": "https://quitoinforma.quito.gob.ec/2026/12/02/"
             "durante-las-fiestas-de-quito-trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad/"},
+    {"name": "Quito Informa – Trolebús, Ecovía y alimentadores en Navidad (23-dic-2026)",
+     "url": "https://quitoinforma.quito.gob.ec/2026/12/23/"
+            "trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad-en-navidad/"},
+    {"name": "Pasajeros de Quito – Horarios del Trolebús, la Ecovía y los alimentadores en Año Nuevo (29-dic-2025)",
+     "url": "https://pasajeros.quito.gob.ec/?p=12854"},
 ]
 
 OPERATOR = "Empresa Pública Metropolitana de Transporte de Pasajeros de Quito (EPMTPQ)"
@@ -139,13 +145,14 @@ def assemble(new, a, lines, stops):
         "headwayMin": {}, "schedule": {}, "verified": False, "stopIds": there, "shape": shape,
         "returnStopIds": back, "returnShape": return_shape,
         "lengthKm": round(sum(math.dist(p, q) for p, q in zip(flat, flat[1:])) / 1000, 1),
-        "source": CIRCUITS, "lastVerified": READ,
+        "source": CIRCUITS, "lastVerified": "2026-12-23",
         "notes": f"Nadie ha mapeado este circuito: se muestran las calles y las paradas {a['like']}, por donde va.",
     }
 
 
-def week(days):
-    return {k: d and dict(zip(("start", "end"), d)) for k, d in zip(("weekday", "saturday", "sunday"), days)}
+def week(days, city=False):
+    hours = {k: d and dict(zip(("start", "end"), d)) for k, d in zip(("weekday", "saturday", "sunday"), days)}
+    return hours | ({"cityHolidays": True} if city else {})
 
 
 def retold(notes, hours):
@@ -170,10 +177,10 @@ def main(write):
     for l in d["lines"]:
         if l["id"] in HOURS:
             *days, (peak, off), told = HOURS[l["id"]]
-            l["schedule"], l["headwayMin"] = week(days), {"peak": peak, "offPeak": off}
+            l["schedule"], l["headwayMin"] = week(days, city=True), {"peak": peak, "offPeak": off}
             l["notes"] = retold(l["notes"], told)
         elif l["mode"] == "alimentador":
-            l["schedule"] = week(FEEDERS)
+            l["schedule"] = week(FEEDERS, city=l["operator"] == OPERATOR)
             if l["operator"] == OPERATOR:
                 l["notes"] = retold(l["notes"], "Horario publicado por la operadora; frecuencia aproximada.")
         elif l["mode"] == "corredor":

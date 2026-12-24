@@ -107,18 +107,19 @@ Lo que dice la prensa:
 - Visitar las líneas: solo 18 de 198 tienen `verified: true`, y ninguna por visita.
 - Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
   2025 salía cada 14 minutos.
-- Quién lleva a Guamaní los domingos y feriados, cuando la E1 no sale. Ninguna fuente lo
-  dice; dejamos la E1R con el horario general.
+- Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
+  dejamos la E1R con el horario general.
 - Si la E1 ya volvió a su ruta: en agosto se suspendió «cerca de un mes» por las obras
   de la 12 de Octubre
   ([Expreso](https://www.expreso.ec/quito/ecovia-cambia-horarios-quito-conozca-nuevas-horas-servicio-292899.html)).
+  El aviso de Navidad solo la quita el domingo 27, así que parece que sí.
 
 ### Horarios del Trolebús y la Ecovía
 
 Los publica la operadora por circuito, y `tools/trunk_lines.py` los escribe en la red.
-Los domingos valen también para los feriados.
+Los feriados tienen su propia regla, más abajo.
 
-| Circuito | Lunes a viernes | Sábado | Domingo y feriado | Cada (pico / resto) |
+| Circuito | Lunes a viernes | Sábado | Domingo | Cada (pico / resto) |
 |---|---|---|---|---|
 | Trole C1 | 05:00–22:00 | 06:00–21:00 | 06:00–20:00 | 2 / 4 min |
 | Trole C2 | 05:30–20:53 | no sale | no sale | 11 / 15 min |
@@ -136,10 +137,10 @@ Los domingos valen también para los feriados.
   Con esas frecuencias salen unas 600 unidades al día en el Trolebús y 730 en la
   Ecovía; la operadora hablaba de 604 y 728
   ([Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/quito/trole-ecovia-intervalo-espera-reduce-regreso-clases-quito-101425/)).
-- Que la E1 y la E2 no salgan un domingo cualquiera es una deducción: faltan en los
-  avisos de los domingos y feriados de mayo, noviembre y diciembre de 2026
-  ([Quito Informa](https://quitoinforma.quito.gob.ec/2026/12/02/durante-las-fiestas-de-quito-trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad/)).
-  En esos avisos aparece la E4, que falta en los de sábado.
+- La E1 y la E2 no salen los domingos, y la E4 no sale los sábados: lo dicen los avisos
+  de noviembre y diciembre de 2026, también para el sábado 26 y el domingo 27 de
+  diciembre, que no son feriado
+  ([Quito Informa](https://quitoinforma.quito.gob.ec/2026/12/23/trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad-en-navidad/)).
 - La C6 abre y cierra el día de la C4. Un horario tiene una sola franja por día, y
   guardamos la de la noche; la de la mañana está en `notes`.
 - La C2 y la E2 no están en OpenStreetMap. Van por las mismas calles y paradas que la
@@ -149,6 +150,42 @@ Los domingos valen también para los feriados.
   sigue siendo aproximado.
 - El Gobierno puede añadir un feriado con días de aviso, y la operadora cambiar el
   horario en uno concreto. La regla de `network.is_holiday` no los conoce.
+
+### Feriados del Trolebús, la Ecovía y sus alimentadores
+
+No van siempre como un domingo. Esto anunció la operadora para 2026; no encontramos los
+avisos de mayo, agosto y octubre:
+
+| Feriado | Día | Trolebús y Ecovía | Servicio |
+|---|---|---|---|
+| Año Nuevo, 1 de enero | jueves | 08:00–20:00 | domingo, desde las 08:00 |
+| Carnaval, 16 de febrero | lunes | 06:00–20:00 | domingo |
+| Carnaval, 17 de febrero | martes | 06:00–21:00 | sábado |
+| Viernes Santo, 3 de abril | viernes | 06:00–21:00 | sábado |
+| Difuntos, 2 de noviembre | lunes | 06:00–20:00 | domingo |
+| Independencia de Cuenca, 3 de noviembre | martes | 06:00–21:00 | sábado |
+| Fiestas de Quito, 7 de diciembre | lunes | 06:00–20:00 | domingo |
+| Navidad, 25 de diciembre | viernes | 06:00–21:00 | sábado |
+
+Fuentes: [Año Nuevo](https://pasajeros.quito.gob.ec/?p=12854),
+[Carnaval](https://pasajeros.quito.gob.ec/?p=13370),
+[Semana Santa](https://www.quitoinforma.gob.ec/2026/04/02/asi-funcionara-el-transporte-municipal-durante-el-feriado-de-semana-santa/),
+[noviembre](https://quitoinforma.quito.gob.ec/2026/10/28/feriado-en-quito-conozca-los-horarios-del-trolebus-ecovia-y-alimentadores/),
+[Fiestas de Quito](https://quitoinforma.quito.gob.ec/2026/12/02/durante-las-fiestas-de-quito-trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad/)
+y [Navidad](https://quitoinforma.quito.gob.ec/2026/12/23/trolebus-ecovia-y-alimentadores-garantizan-tu-movilidad-en-navidad/).
+
+De ahí sale la regla de `network.operates` para las líneas con `cityHolidays`:
+
+- Un feriado en martes, viernes o sábado lleva el servicio de un sábado. En los demás
+  días, el de un domingo.
+- El 1 de enero lleva siempre el de un domingo y empieza a las 08:00. Para 2027, que cae
+  en viernes, es una deducción: el aviso del año pasado salió el 29 de diciembre. Si el
+  nuevo dice otra cosa, hay que cambiarla.
+- El caso del sábado también es una deducción. No se ha dado ninguno en el año.
+
+El Metro sí va como un domingo: de 07:00 a 22:00 el 1 de enero y el 25 de diciembre
+([Quito Informa](https://quitoinforma.quito.gob.ec/2026/12/23/conozca-los-horarios-de-operacion-del-metro-de-quito-durante-las-festividades-de-navidad/)).
+De los corredores, los buses urbanos y los rurales no hay avisos; siguen como un domingo.
 
 ## 1. Resumen de la primera versión (noviembre)
 
