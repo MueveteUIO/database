@@ -350,6 +350,11 @@ def tidy(found):
             continue  # the station at the top: no bus gets there
         if group == "gobierno" and CLOSED.search(fold(name)):
             continue
+        # The whole district as if it were one more neighbourhood, a corner shop,
+        # a lot without buildings.
+        if fold(name) == "quito" and what != "Ciudad" or what == "Mercado" and re.match("(micro|mini) ?m|bar ", fold(name)) \
+                or words[0] == "terrenos":
+            continue
         also = [x.strip() for k in OTHER for x in t.get(k, "").split(";")]
         if what == "Sector" and t["place"] != "suburb" and fold(name) in spelled:
             what, name, fame = "Parroquia", spelled[fold(name)], 88
@@ -368,9 +373,10 @@ def tidy(found):
             name = title(name)
         else:  # "Hospital COMITE DEL PUEBLO"
             name = re.sub(r"\b(?:[^\W\d_a-z]{2,} )+[^\W\d_a-z]{5,}\b", lambda m: title(m[0]) if m[0].isupper() else m[0], name)
+        name = re.sub(r"(?<=\w )(?<!La )(?:De|Del|Y|En)(?= \w)", lambda m: m[0].lower(), name)
         if what == "Parque" and words[0] == "plaza":
             what, group = "Plaza", "cultura"
-        elif what == "Mercado" and not re.search("mercado|feria|plaza|centro|^bar ", fold(name)):
+        elif what == "Mercado" and not re.search("mercado|feria|plaza|centro", fold(name)):
             name = f"Mercado {name}"
         also += [short for long, short in INITIALS.items() if long in fold(t["name"])]
         out.append({"name": spell(name), "kind": (what, group), "at": at, "fame": min(fame, 100), "also": also, "size": size})

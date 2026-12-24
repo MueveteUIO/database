@@ -17,6 +17,7 @@ Usage: python -I tools/build_map.py <ecuador.osm.pbf> <yyyy-mm-dd>
 """
 import collections
 import json
+import math
 import pathlib
 import re
 import sys
@@ -26,6 +27,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import osm_map  # noqa: E402
 import tiles as mvt  # noqa: E402
+from built_up import built_up  # noqa: E402
 from osm_pbf import BOX  # noqa: E402
 from streets import spell, street  # noqa: E402
 
@@ -35,7 +37,8 @@ LOW, HIGH = 8, 14
 
 ADDED = """landuse class 'industrial' for any kind of works; poi class 'clinic', 'market',
 'plaza', 'terminal', 'church', 'embassy' and 'viewpoint'; place class 'estate' (urbanización);
-building 'landmark' for the ones people find their way by"""
+building 'landmark' for the ones people find their way by; landuse class 'city', the built-up
+area, instead of the 'residential' land that is only drawn here and there"""
 
 # Degrees around the network each zoom keeps: what a screen shows past the edge.
 AROUND = {12: 0.10, 13: 0.06, 14: 0.03}
@@ -53,8 +56,13 @@ ROADS = {  # highway: (class, first zoom)
 # Pavements and crossings are drawn as part of the street.
 NOISE = {"sidewalk", "crossing", "traffic_island", "access_aisle", "link"}
 
+# The streets that say where the city is, and the size of the cells they are
+# counted in: 153 metres.
+STREETS = {"primary", "secondary", "tertiary", "minor"}
+CELL = 1 << mvt.WORLD - 18
+
 LANDUSE = {
-    "residential": ("residential", 10), "industrial": ("industrial", 12), "commercial": ("commercial", 12),
+    "industrial": ("industrial", 12), "commercial": ("commercial", 12),
     "retail": ("commercial", 12), "cemetery": ("cemetery", 12), "military": ("military", 12), "quarry": ("quarry", 12),
 }
 GREEN = {
@@ -165,22 +173,36 @@ def drawn(kind, tags):
 def names(source):
     """Neighbourhoods, landmarks and peaks: (layer, first zoom, tags, place)."""
     known = json.loads((DATA / "known_uio.json").read_text(encoding="utf-8"))
-    for name, kind, lat, lon, score, *_ in known["places"]:
+    towns = collections.defaultdict(list)
+    for name, kind, lat, lon, score, *_ in sorted(known["places"], key=lambda p: -p[4]):
         layer, class_ = KNOWN[known["kinds"][kind][0]]
         text = written(name)
         if not text:
             continue
         rank = 100 - score
         if layer == "place":
+            # A town, its parish and its centre are three places with one name.
+            if any(math.dist((lat, lon), at) < 8000 for at in towns[text]):
+                continue
+            towns[text].append((lat, lon))
             zoom = {"city": 8, "town": 9, "suburb": 10, "quarter": 12, "estate": 14}[class_]
         else:
             zoom = 12 if rank <= 12 else 13 if rank <= 25 else 14
         yield layer, zoom, (("class", class_), ("name", text), ("rank", rank)), mvt.project(lon / 1e5, lat / 1e5)
+    peaks = []
     for kind, tags, at in source:
         if kind == "point" and tags.get("natural") in ("peak", "volcano") and (text := written(tags.get("name", ""))):
-            ele = round(number(tags.get("ele")))
-            out = [("name", text), ("rank", max(1, (6000 - ele) // 100))] + ([("ele", ele)] if ele else [])
-            yield "mountain_peak", 9 if ele >= 4000 else 11, tuple(out), mvt.project(*at)
+            # Not the second hump of a mountain, nor a quarry in capitals.
+            if not text[-1].isdigit() and not text.isupper():
+                peaks.append((round(number(tags.get("ele"))), text, at))
+    seen = []
+    for ele, text, at in sorted(peaks, key=lambda p: (-p[0], p[1], p[2])):
+        # Drawn twice, a hill keeps its highest point.
+        if any(text == t and math.dist(at, a) < 0.03 for t, a in seen):
+            continue
+        seen.append((text, at))
+        out = [("name", text), ("rank", max(1, (6000 - ele) // 100))] + ([("ele", ele)] if ele else [])
+        yield "mountain_peak", 9 if ele >= 4000 else 11, tuple(out), mvt.project(*at)
 
 
 def features(source):
@@ -197,6 +219,11 @@ def features(source):
     for (layer, zoom, out), parts in sorted(lines.items()):
         for line in mvt.join(parts):
             yield layer, zoom, mvt.LINE, out, [line]
+    streets = [line for (layer, _, out), parts in lines.items()
+               if layer == "transportation" and dict(out)["class"] in STREETS and ("brunnel", "tunnel") not in out
+               for line in parts]
+    for town in built_up(streets, CELL):
+        yield "landuse", 8, mvt.AREA, (("class", "city"),), town
     for layer, zoom, out, at in names(source):
         yield layer, zoom, mvt.POINT, out, [at]
 

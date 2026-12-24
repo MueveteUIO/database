@@ -121,6 +121,9 @@ SPELLING = {
     "tufino": "Tufiño", "ultimos": "Últimos", "union": "Unión", "urbanizacion": "Urbanización", "vasquez": "Vásquez",
     "via": "Vía", "vidrieria": "Vidriería", "vina": "Viña", "yanez": "Yánez", "yaruqui": "Yaruquí",
     "zambiza": "Zámbiza", "zoologico": "Zoológico",
+    # Slips of the map, not only missing accents.
+    "balconcesto": "Baloncesto", "intituto": "Instituto", "naciónal": "Nacional", "socail": "Social",
+    "técnologico": "Tecnológico", "técnológico": "Tecnológico",
 }
 SMALL = {"cerca", "de", "del", "la", "las", "los", "el", "y", "e", "al", "a", "en"}
 

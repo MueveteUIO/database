@@ -86,6 +86,12 @@ hasta el 19, y cada dato aparece en el zoom en que se lee. Los nombres son los d
 buscador (`known_uio.json`), con el mismo orden de importancia: si un lugar se puede
 buscar, está en el mapa.
 
+De lejos, lo primero que se busca es hasta dónde llega la ciudad. OpenStreetMap solo
+tiene dibujado como residencial parte de Quito y salía a parches, así que el borde se
+calcula: `tools/built_up.py` suma los metros de calle alrededor de cada punto, en
+cuadros de 153 m, y sigue la línea donde escasean. Es una guía visual, no un límite
+oficial.
+
 El formato es [PMTiles](https://docs.protomaps.com/pmtiles/), un solo archivo que
 MapLibre abre desde el teléfono. Lo escribe `tools/tiles.py` sin dependencias.
 
