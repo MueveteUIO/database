@@ -30,7 +30,8 @@ scripts/db psql
   `tools/section_fares.py`; el programa los escribe en `sections`, dentro de cada línea.
 - **Horarios del Trolebús y la Ecovía**: `tools/trunk_lines.py` tiene los que publica la
   operadora para cada circuito, y arma el C2 y la E2, que nadie ha mapeado. Un día sin
-  servicio es `null`; el domingo vale también para los feriados.
+  servicio es `null`. Los feriados van como un domingo, salvo en las líneas con
+  `cityHolidays`: las del Municipio tienen su propia regla (`migrations/V005`).
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
   `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea.
 
