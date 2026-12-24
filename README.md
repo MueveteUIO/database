@@ -43,6 +43,7 @@ scripts/db psql
   python -I tools/section_fares.py --write
   python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
+  python -I tools/build_map.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/check.py
   ```
 
@@ -56,6 +57,11 @@ scripts/db psql
   centros comerciales y demás sitios que se conocen por su nombre, con sus otros
   nombres («Quicentro Norte», «HCAM»). Los apodos están en `SPOKEN`, dentro de
   `tools/build_known.py`; si el mapa cambia un nombre de esa lista, el programa avisa.
+- **Mapa**: `data/map_uio.pmtiles` es la ciudad que se ve debajo de los recorridos:
+  calles, edificios, parques, quebradas, barrios y lugares conocidos, en 7,5 MB. Viaja
+  dentro de la app, así que se ve completo sin señal y sin gastar datos. Sigue el
+  esquema de [OpenMapTiles](https://openmaptiles.org/schema/) (CC-BY). `check.py`
+  exige que haya calles debajo de cada parada.
 - El orden entre repositorios es siempre base de datos → API → clientes.
 
 ## ¿El bus está pasando?

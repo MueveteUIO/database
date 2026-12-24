@@ -1,20 +1,23 @@
 """Checks data/transit_uio.json, the streets around its stops
-(data/walk_uio.bin) and the places people know (data/known_uio.json): fails if
-the app could not use them.
+(data/walk_uio.bin), the places people know (data/known_uio.json) and the map
+(data/map_uio.pmtiles): fails if the app could not use them.
 
     python -I tools/check.py [transit.json]
 
 Prints what is odd but allowed: long stretches without stops.
 """
 import collections
+import gzip
 import json
 import math
 import pathlib
 import re
+import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from osm_pbf import BOX as CUT  # noqa: E402
+from tiles import WORLD, hilbert, project  # noqa: E402
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
 MODES = {"metro", "trolebus", "ecovia", "corredor", "bus_urbano", "alimentador", "interparroquial"}
@@ -162,6 +165,54 @@ def known(d):
     return bad
 
 
+def basemap(raw, stops):
+    """What is wrong with the map (PMTiles, see tiles.py): every stop has to
+    have streets around it up close."""
+    if raw[:8] != b"PMTiles\x03":
+        return ["map_uio.pmtiles: no es un mapa"]
+    root, size, _, _, _, _, data, length = struct.unpack_from("<8Q", raw, 8)
+    if data + length != len(raw):
+        return ["map_uio.pmtiles: está cortado"]
+    near = raw[101]  # the closest zoom
+    buf, at = gzip.decompress(raw[root : root + size]), 0
+
+    def number():
+        nonlocal at
+        v = shift = 0
+        while True:
+            b = buf[at]
+            at += 1
+            v |= (b & 127) << shift
+            if b < 128:
+                return v
+            shift += 7
+
+    n = number()
+    ids, last = [], 0
+    for _ in range(n):
+        last += number()
+        ids.append(last)
+    runs = [number() for _ in range(n)]
+    sizes = [number() for _ in range(n)]
+    where, end = {}, 0
+    for id_, run, long in zip(ids, runs, sizes):
+        here = number()
+        here = end if here == 0 else here - 1
+        end = here + long
+        where.update((id_ + i, (here, long)) for i in range(run))
+
+    bad, streets_in = [], {}
+    for s in stops:
+        x, y = project(s["lng"], s["lat"])
+        tile = hilbert(near, x >> WORLD - near, y >> WORLD - near)
+        if tile not in streets_in:
+            here, long = where.get(tile, (0, 0))
+            streets_in[tile] = long and b"\x0etransportation" in gzip.decompress(raw[data + here : data + here + long])
+        if not streets_in[tile]:
+            bad.append(f"{s['id']}: el mapa no tiene calles ahí")
+    return bad
+
+
 def main(path):
     d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     bad, gaps = [], {}
@@ -241,6 +292,7 @@ def main(path):
 
     bad += streets(DATA.with_name("walk_uio.bin").read_bytes(), d["stops"])
     bad += known(json.loads(DATA.with_name("known_uio.json").read_text(encoding="utf-8")))
+    bad += basemap(DATA.with_name("map_uio.pmtiles").read_bytes(), d["stops"])
 
     count = collections.Counter(l["mode"] for l in d["lines"])
     back = sum("returnShape" in l for l in d["lines"])

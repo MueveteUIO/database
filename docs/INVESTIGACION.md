@@ -75,6 +75,32 @@ Límites:
 - La pendiente sale de los dos extremos de cada tramo (150 m como mucho). Una rampa
   corta se pierde.
 
+### El mapa de fondo
+
+`data/map_uio.pmtiles` son 822 teselas vectoriales, del zoom 8 al 14, sacadas del mismo
+extracto de OpenStreetMap que los recorridos y las paradas. Así una parada nunca cae
+al lado de su calle porque el mapa sea de otra fecha.
+
+Pesa 7,5 MB por tres decisiones: solo cubre Quito y sus valles, el zoom 14 se estira
+hasta el 19, y cada dato aparece en el zoom en que se lee. Los nombres son los del
+buscador (`known_uio.json`), con el mismo orden de importancia: si un lugar se puede
+buscar, está en el mapa.
+
+De lejos, lo primero que se busca es hasta dónde llega la ciudad. OpenStreetMap solo
+tiene dibujado como residencial parte de Quito y salía a parches, así que el borde se
+calcula: `tools/built_up.py` suma los metros de calle alrededor de cada punto, en
+cuadros de 153 m, y sigue la línea donde escasean. Es una guía visual, no un límite
+oficial.
+
+El formato es [PMTiles](https://docs.protomaps.com/pmtiles/), un solo archivo que
+MapLibre abre desde el teléfono. Lo escribe `tools/tiles.py` sin dependencias.
+
+Límites:
+
+- El relieve no está en el archivo: la app lo pide a los Terrain Tiles cuando hay señal.
+- El mapa es tan completo como OpenStreetMap: un edificio que nadie ha dibujado no sale.
+- Cuando cambien las calles hay que rehacerlo y publicar una versión de la app.
+
 ### Qué líneas entran
 
 Entra una línea si alguien editó su relación en los últimos dos años, si la prensa
@@ -343,6 +369,9 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 ---
 
 ## 5. Tecnologías de mapas dinámicos (estilo Strava)
+
+> Esta comparación es de noviembre. La app usa MapLibre con un PMTiles propio que viaja
+> dentro de ella: [El mapa de fondo](#el-mapa-de-fondo).
 
 **Cómo lo hace Strava**, según sus blogs de ingeniería y anuncios públicos:
 - Usa mapas vectoriales de **Mapbox** (Mapbox GL / SDK móviles) con estilos propios.
