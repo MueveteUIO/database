@@ -44,6 +44,7 @@ scripts/db psql
   python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/build_map.py ecuador-latest.osm.pbf 2026-12-21
+  python -I tools/build_relief.py relieve10 relieve
   python -I tools/check.py
   ```
 
@@ -62,6 +63,10 @@ scripts/db psql
   dentro de la app, así que se ve completo sin señal y sin gastar datos. Sigue el
   esquema de [OpenMapTiles](https://openmaptiles.org/schema/) (CC-BY). `check.py`
   exige que haya calles debajo de cada parada.
+- **Relieve**: `data/relief_uio.pmtiles` son las alturas con las que la app sombrea los
+  cerros y las quebradas, en 2,1 MB. `relieve10` es otra carpeta de Terrain Tiles
+  (`terrarium`, zoom 10, `10_<x>_<y>.png`, de 287 a 290 y de 510 a 514). El suelo no
+  cambia: solo se rehace si la red crece fuera de la zona.
 - El orden entre repositorios es siempre base de datos → API → clientes.
 
 ## ¿El bus está pasando?

@@ -1,6 +1,7 @@
 """Checks data/transit_uio.json, the streets around its stops
-(data/walk_uio.bin), the places people know (data/known_uio.json) and the map
-(data/map_uio.pmtiles): fails if the app could not use them.
+(data/walk_uio.bin), the places people know (data/known_uio.json), the map
+(data/map_uio.pmtiles) and its relief (data/relief_uio.pmtiles): fails if the
+app could not use them.
 
     python -I tools/check.py [transit.json]
 
@@ -16,6 +17,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from osm_map import WIDE  # noqa: E402
 from osm_pbf import BOX as CUT  # noqa: E402
 from tiles import WORLD, hilbert, project  # noqa: E402
 
@@ -165,15 +167,13 @@ def known(d):
     return bad
 
 
-def basemap(raw, stops):
-    """What is wrong with the map (PMTiles, see tiles.py): every stop has to
-    have streets around it up close."""
+def archive(raw):
+    """The tiles of a PMTiles file (see tiles.py), as {number: bytes}."""
     if raw[:8] != b"PMTiles\x03":
-        return ["map_uio.pmtiles: no es un mapa"]
+        raise ValueError("no es un mapa")
     root, size, _, _, _, _, data, length = struct.unpack_from("<8Q", raw, 8)
     if data + length != len(raw):
-        return ["map_uio.pmtiles: está cortado"]
-    near = raw[101]  # the closest zoom
+        raise ValueError("está cortado")
     buf, at = gzip.decompress(raw[root : root + size]), 0
 
     def number():
@@ -194,23 +194,55 @@ def basemap(raw, stops):
         ids.append(last)
     runs = [number() for _ in range(n)]
     sizes = [number() for _ in range(n)]
-    where, end = {}, 0
+    found, end = {}, 0
     for id_, run, long in zip(ids, runs, sizes):
         here = number()
         here = end if here == 0 else here - 1
         end = here + long
-        where.update((id_ + i, (here, long)) for i in range(run))
+        found.update((id_ + i, raw[data + here : data + end]) for i in range(run))
+    return found
 
+
+def number_at(z, lat, lng):
+    """The number of the tile of a zoom where a point is."""
+    x, y = project(lng, lat)
+    return hilbert(z, x >> WORLD - z, y >> WORLD - z)
+
+
+def basemap(raw, stops):
+    """What is wrong with the map: every stop has to have streets around it up
+    close."""
+    try:
+        found = archive(raw)
+    except ValueError as e:
+        return [f"map_uio.pmtiles: {e}"]
+    if raw[98:100] != b"\x02\x01":  # gzip, vector
+        return ["map_uio.pmtiles: no son calles"]
+    near = raw[101]  # the closest zoom
     bad, streets_in = [], {}
     for s in stops:
-        x, y = project(s["lng"], s["lat"])
-        tile = hilbert(near, x >> WORLD - near, y >> WORLD - near)
+        tile = number_at(near, s["lat"], s["lng"])
         if tile not in streets_in:
-            here, long = where.get(tile, (0, 0))
-            streets_in[tile] = long and b"\x0etransportation" in gzip.decompress(raw[data + here : data + here + long])
+            streets_in[tile] = tile in found and b"\x0etransportation" in gzip.decompress(found[tile])
         if not streets_in[tile]:
             bad.append(f"{s['id']}: el mapa no tiene calles ahí")
     return bad
+
+
+def relief(raw, stops):
+    """What is wrong with the relief: every stop has to have it up close, and
+    from afar it goes on as far as the map does."""
+    try:
+        found = archive(raw)
+    except ValueError as e:
+        return [f"relief_uio.pmtiles: {e}"]
+    if raw[98:100] != b"\x01\x02" or not all(t[:8] == b"\x89PNG\r\n\x1a\n" for t in found.values()):
+        return ["relief_uio.pmtiles: no son imágenes PNG"]
+    far, near = raw[100], raw[101]
+    s, w, n, e = WIDE
+    bad = [f"relief_uio.pmtiles: falta el borde {at}" for at in ((s, w), (s, e), (n, w), (n, e))
+           if number_at(far, *at) not in found]
+    return bad + [f"{p['id']}: no hay relieve ahí" for p in stops if number_at(near, p["lat"], p["lng"]) not in found]
 
 
 def main(path):
@@ -293,6 +325,7 @@ def main(path):
     bad += streets(DATA.with_name("walk_uio.bin").read_bytes(), d["stops"])
     bad += known(json.loads(DATA.with_name("known_uio.json").read_text(encoding="utf-8")))
     bad += basemap(DATA.with_name("map_uio.pmtiles").read_bytes(), d["stops"])
+    bad += relief(DATA.with_name("relief_uio.pmtiles").read_bytes(), d["stops"])
 
     count = collections.Counter(l["mode"] for l in d["lines"])
     back = sum("returnShape" in l for l in d["lines"])
