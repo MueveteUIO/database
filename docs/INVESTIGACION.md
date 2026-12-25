@@ -95,9 +95,20 @@ oficial.
 El formato es [PMTiles](https://docs.protomaps.com/pmtiles/), un solo archivo que
 MapLibre abre desde el teléfono. Lo escribe `tools/tiles.py` sin dependencias.
 
+El relieve va aparte, en `data/relief_uio.pmtiles` (2,1 MB), hecho por
+`tools/build_relief.py` con los [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
+Pesaba 9 MB con dos niveles completos de zoom y decímetros. Bajó a la cuarta parte sin
+que cambie la sombra:
+
+- Las alturas van en metros enteros: de 2 en 2 de lejos (150 m por píxel) y de 1 en 1
+  donde hay líneas (76 m). El error de pendiente queda por debajo del 1 %.
+- El nivel fino solo cubre la red. Donde falta, MapLibre 13.7.1 vuelve a dibujar el
+  amplio. Las alturas finas se funden con las amplias en 1,8 km, para que no haya borde.
+
 Límites:
 
-- El relieve no está en el archivo: la app lo pide a los Terrain Tiles cuando hay señal.
+- El relieve sombrea, no mide: para las cuestas de una caminata están las alturas de
+  `walk_uio.bin`.
 - El mapa es tan completo como OpenStreetMap: un edificio que nadie ha dibujado no sale.
 - Cuando cambien las calles hay que rehacerlo y publicar una versión de la app.
 

@@ -270,13 +270,14 @@ def hilbert(z, x, y):
     return ((1 << 2 * z) - 1) // 3 + d
 
 
-def write(path, tiles, box, metadata):
+def write(path, tiles, box, metadata, pictures=False):
     """Writes {(z, x, y): bytes} as one PMTiles file. The same tiles give the
-    same bytes, so a rebuild without changes is not a change."""
+    same bytes, so a rebuild without changes is not a change. Pictures are PNG,
+    which is packed already."""
     entries, data, seen = [], bytearray(), {}
     for id_, raw in sorted((hilbert(*k), v) for k, v in tiles.items()):
         if raw not in seen:
-            packed = gzip.compress(raw, 9, mtime=0)
+            packed = raw if pictures else gzip.compress(raw, 9, mtime=0)
             seen[raw] = (len(data), len(packed))
             data += packed
         at = seen[raw]
@@ -308,7 +309,7 @@ def write(path, tiles, box, metadata):
     head = b"PMTiles\x03" + struct.pack(
         "<11Q4B2B4iB2i",
         127, len(root), 127 + len(root), len(meta), start, 0, start, len(data),
-        len(tiles), len(entries), len(seen), 1, 2, 2, 1, min(zooms), max(zooms),
+        len(tiles), len(entries), len(seen), 1, 2, *((1, 2) if pictures else (2, 1)), min(zooms), max(zooms),
         *(round(v * 1e7) for v in (w, s, e, n)), 12, round((w + e) / 2 * 1e7), round((s + n) / 2 * 1e7),
     )
     with open(path, "wb") as f:
