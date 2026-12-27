@@ -75,11 +75,14 @@ donde no hay nombre («acera», «S/N») se descarta.
 En 15.583 esquinas hay algo con qué guiarse, entre 826 señas distintas: iglesias,
 parques, mercados, hospitales, colegios, gasolineras y algunas cadenas. Solo cuenta lo
 que reconoce quien no es del barrio; un consultorio o una tienda, no. Va una por
-esquina, a menos de 35 m del borde de un lugar o de 28 m de su punto. En 589 caminatas
-corrientes de un lugar a una parada, el 30 % de los giros queda junto a una seña, y el
-54 % de las caminatas tiene al menos una. Importa porque cerca del 40 % de los giros da
-a una calle sin nombre en el mapa. Los estudios que compararon indicaciones con señas y
-sin ellas vieron menos errores y más confianza con señas, aunque son pequeños
+esquina, a menos de 35 m del borde de un lugar o de 28 m de su punto.
+
+En 589 caminatas corrientes de un lugar a una parada, el 29 % de los 1.923 giros queda
+junto a una seña. La app la dice en el 20 %, porque calla la que se ve antes de llegar
+al giro, y con eso el 46 % de las caminatas lleva al menos una. El 11 % de los giros da
+a una calle sin nombre en el mapa, y ahí es lo único que se puede decir: la hay en el
+18 %. Los estudios que compararon indicaciones con señas y sin ellas vieron menos
+errores y más confianza con señas, aunque son pequeños
 ([Ross, May y Thompson, 2004](https://link.springer.com/doi/10.1007/978-3-540-28637-0_26)).
 
 Límites:
