@@ -50,7 +50,9 @@ scripts/db psql
 
   Solo hace falta Python 3. Repetirlo con el mismo mapa da el mismo archivo.
 - **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
-  con su altura, para que la app calcule caminatas reales sin conexión. `relieve`
+  con su nombre y su altura, para que la app calcule caminatas reales y las explique
+  calle por calle sin conexión. Una vereda dibujada aparte toma el nombre de la calle
+  que acompaña, y los puentes peatonales van marcados. `relieve`
   es una carpeta con los
   [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito
   (`terrarium`, zoom 13, `13_<x>_<y>.png`). Si cambian las paradas, se rehace.

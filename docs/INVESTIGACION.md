@@ -56,7 +56,7 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 ### Las calles para caminar
 
 `data/walk_uio.bin` tiene 177.797 esquinas y 220.797 tramos del mismo extracto de
-OpenStreetMap, en 1,8 MB. La altura viene de los
+OpenStreetMap, en 2,2 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
 punto), suavizada: el satélite ve techos además del suelo. En un puente se
 interpola entre sus extremos.
@@ -65,6 +65,12 @@ Sirve para no prometer caminatas imposibles. Entre un lugar cualquiera y una par
 a menos de 1 km, la caminata mediana mide 1,31 veces la línea recta, y una de cada
 diez, 1,64 veces o más. En las quebradas de los valles, el 3 % de esas paradas no se
 alcanza en 1,6 km a pie.
+
+El 52 % de los tramos lleva el nombre de su calle (9.166 nombres distintos). Se
+prefiere el nombre al código: «Ramírez Dávalos» y no «N22». El mapa dibuja aparte
+muchas veredas y ciclovías, y sin nombre: si van a menos de 20 m de una calle y en
+su misma dirección, toman el de ella. Son 10.778 tramos. Lo que alguien escribió
+donde no hay nombre («acera», «S/N») se descarta.
 
 Límites:
 

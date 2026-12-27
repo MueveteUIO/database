@@ -55,7 +55,7 @@ def to_edge(p):
 
 def streets(raw, stops):
     """What is wrong with the streets file (format in build_walk.py)."""
-    if raw[:5] != b"WALK\x01":
+    if raw[:5] != b"WALK\x02":
         return ["walk_uio.bin: no es un archivo de calles"]
     at = 5
 
@@ -76,8 +76,14 @@ def streets(raw, stops):
 
     size = number()
     at += size  # the date
-    nodes, edges = number(), number()
+    nodes, edges, names = number(), number(), number()
     bad, lat, lng, high, cells = [], 0, 0, 0, collections.defaultdict(list)
+    for _ in range(names):
+        size = number()
+        name = raw[at:at + size].decode()
+        at += size
+        if not name.strip() or name != name.strip():
+            bad.append(f"walk_uio.bin: una calle se llama «{name}»")
     for _ in range(nodes):
         lat, lng, high = lat + signed(), lng + signed(), high + signed()
         cells[lat // 200, lng // 200].append((lat, lng))
@@ -87,7 +93,7 @@ def streets(raw, stops):
     for _ in range(edges):
         a += number()
         b = a + signed()
-        if not (a < nodes and 0 <= b < nodes) or number() > 3:
+        if not (a < nodes and 0 <= b < nodes) or number() > 7 or number() > names:
             return bad + ["walk_uio.bin: un tramo no tiene sentido"]
         for _ in range(2 * number()):
             signed()
@@ -98,7 +104,7 @@ def streets(raw, stops):
         if not any(math.hypot(p - y, q - x) < 200 for i in (-1, 0, 1) for j in (-1, 0, 1)
                    for p, q in cells.get((y // 200 + i, x // 200 + j), ())):
             bad.append(f"{s['id']}: sin calles cerca; repite build_walk.py")
-    print(f"{nodes} esquinas y {edges} tramos de calle")
+    print(f"{nodes} esquinas, {edges} tramos y {names} nombres de calle")
     return bad
 
 

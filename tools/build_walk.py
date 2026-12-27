@@ -1,5 +1,6 @@
 """Builds data/walk_uio.bin: the streets and paths a rider can walk around the
-stops, with their height, for the app to find real walks without a network.
+stops, with their name and height, for the app to find real walks without a
+network and to tell them street by street.
 
 Only geography goes in: junctions with their height, and the pieces of street
 between them. How fast somebody walks them is the app's business
@@ -10,13 +11,16 @@ Input: the streets file of osm_pbf.py and a folder of Terrain Tiles
 https://registry.opendata.aws/terrain-tiles/.
 
 Format, little by little (all numbers are LEB128 varints; signed ones zigzag):
-  "WALK" 1, date (length, ascii yyyy-mm-dd), nodes, edges
+  "WALK" 2, date (length, ascii yyyy-mm-dd), nodes, edges, names
+  per name:  length in bytes and UTF-8 text, the most used first
   per node:  latitude, longitude (1e-5 degrees) and height (dm), each as the
              difference with the node before
   per edge:  first node (difference with the edge before), second node
-             (signed difference with the first), kind, inner points, and per
-             inner point its latitude and longitude as differences
-  kind: 0 street or path, 1 steps, 2 highway without pavement, 3 private
+             (signed difference with the first), kind, name (0 none, 1 the
+             first), inner points, and per inner point its latitude and
+             longitude as differences
+  kind: 0 street or path, 1 steps, 2 highway without pavement, 3 private;
+        plus 4 on a footbridge
 
 Data (c) OpenStreetMap contributors, ODbL.
 
@@ -26,13 +30,14 @@ import collections
 import json
 import math
 import pathlib
+import re
 import struct
 import sys
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from streets import DATA, KX, KY, dist, read, xy  # noqa: E402
+from streets import DATA, DRIVABLE, KX, KY, Segments, dist, is_code, read, spell, street, xy  # noqa: E402
 
 OUT = DATA.parent / "walk_uio.bin"
 ZOOM, TILE = 13, 256
@@ -45,6 +50,15 @@ WALKABLE = {
 FEET = {"yes", "designated", "permissive", "destination"}
 SHUT = {"private", "no", "permit"}
 STREET, STEPS, HIGHWAY, PRIVATE = range(4)
+FOOTBRIDGE = 4
+
+ON_FOOT = {"footway", "path", "pedestrian", "steps", "cycleway", "corridor", "bridleway"}
+# What somebody wrote in the name of a way that has none.
+NAMELESS = re.compile(
+    r"(acera|vereda|sendero|camino|pasaje|paso|puente|gradas|escalinata|entrada|salida|calle|manzana|urbana|no se)?"
+    r"( (existente|peatonal|urbana|s/?n))?|ecovía|trolebús|s/?n|semipeatonal|(sin|no tiene) nombre.*|.*\b(privad[ao]|parqueadero|no es una calle)\b.*",
+    re.I)
+BESIDE = 20  # metres from a pavement to the middle of its avenue
 
 REACH = 2000  # metres around a stop
 PIECE = 150  # longest piece of street: its two ends give the slope
@@ -64,6 +78,56 @@ def kind_of(tags):
     if road in ("trunk", "trunk_link", "motorway") and foot not in FEET and not pavement:
         return HIGHWAY
     return STREET
+
+
+def name_of(tags):
+    """What to call a street: the name people use rather than its code, or ''.
+
+    >>> name_of({"name": "N22", "alt_name": "calle Ramirez Davalos"})
+    'Ramirez Davalos'
+    >>> name_of({"name": "Oe-12 (B)"}), name_of({"name": "Vereda Avenida América"}), name_of({"name": "acera"})
+    ('Calle Oe-12', 'Av. América', '')
+    """
+    names = [re.sub(r"^(acera|vereda) (?=\w{4})|\s*[(,].*|\"", "", tags.get(k, ""), flags=re.I) for k in ("name", "alt_name")]
+    names = [spell(street(n)) for n in names if n.strip()]
+    names = [n for n in names if not NAMELESS.fullmatch(n)]
+    said = next((n for n in names if not is_code(n) and re.search(r"[^\W\d_][a-záéíóúüñ]{2}", n)), None)
+    return said or (f"Calle {names[0]}" if names else "")
+
+
+def beside(edges, at):
+    """The pieces, those of a pavement or a cycle lane with the name of the
+    street they run along: OpenStreetMap draws them apart and without it."""
+    named = Segments(50)
+    for _, _, name, road, run in edges:
+        if name and road in DRIVABLE:
+            for a, b in zip(run, run[1:]):
+                named.add(at[a], at[b], name)
+    out, given = [], 0
+    for kind, up, name, road, run in edges:
+        if not name and road in ON_FOOT and road != "steps" and not up:
+            votes, asked = collections.Counter(), 0
+            for a, b in zip(run, run[1:]):
+                p, q = at[a], at[b]
+                size = dist(p, q)
+                parts = max(1, round(size / 10))
+                for k in range(parts):
+                    t = (k + .5) / parts
+                    m = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+                    asked += size / parts
+                    for _, _, _, c, d, n in named.near(m, BESIDE):
+                        long = dist(c, d)
+                        # Along it, less than 20 degrees apart.
+                        if long and abs((q[0] - p[0]) * (d[1] - c[1]) - (q[1] - p[1]) * (d[0] - c[0])) < .34 * long * size:
+                            votes[n] += size / parts
+                            break
+            best = votes.most_common(1)
+            if best and asked >= 15 and best[0][1] >= .6 * asked:
+                name = best[0][0]
+                given += 1
+        out.append((kind, up, name, road, run))
+    print(f"{given} pavements take the name of their street")
+    return out
 
 
 def decode(path):
@@ -182,7 +246,7 @@ def near_stops():
 
 
 def pieces(raw):
-    """Pieces of street between junctions: (kind, on a bridge, node ids)."""
+    """Pieces of street between junctions: (kind, on a bridge, name, road, node ids)."""
     at, near = {}, near_stops()
     ways, uses = [], collections.Counter()
     for w in raw["ways"]:
@@ -195,30 +259,34 @@ def pieces(raw):
         if not near(at[ids[0]]) and not near(at[ids[-1]]):
             continue
         t = w["tags"]
-        ways.append((kind, t.get("bridge", "no") != "no" or t.get("tunnel", "no") not in ("no", "building_passage"), ids))
+        bridge = t.get("bridge", "no") != "no"
+        up = bridge or t.get("tunnel", "no") not in ("no", "building_passage")
+        if bridge and t["highway"] in ON_FOOT:
+            kind += FOOTBRIDGE
+        ways.append(((kind, up, name_of(t), t["highway"]), ids))
         uses.update(set(ids))
         uses.update((ids[0], ids[-1]))
         if len(set(ids)) < len(ids):  # a loop: where it touches itself is a junction
             uses.update(i for i, n in collections.Counter(ids).items() if n > 1)
     shut = {int(i) for i, (_, access) in raw["gates"].items() if access in SHUT}
     out = []
-    for kind, up, ids in ways:
+    for what, ids in ways:
         run, length = [ids[0]], 0.0
         for a, b in zip(ids, ids[1:]):
             if a == b:
                 continue
             step = dist(at[a], at[b])
             if len(run) > 1 and length + step > PIECE:
-                out.append((kind, up, run))
+                out.append((*what, run))
                 run, length = [a], 0.0
             run.append(b)
             length += step
             if uses[b] > 1:
-                out.append((kind, up, run))
+                out.append((*what, run))
                 run, length = [b], 0.0
         if len(run) > 1:
-            out.append((kind, up, run))
-    return [(PRIVATE if shut & set(run) else k, up, run) for k, up, run in out], at
+            out.append((*what, run))
+    return [(PRIVATE if shut & set(e[-1]) else e[0], *e[1:]) for e in out], at
 
 
 def largest(edges):
@@ -229,19 +297,19 @@ def largest(edges):
         while boss.setdefault(i, i) != i:
             boss[i] = i = boss[boss[i]]
         return i
-    for _, _, run in edges:
+    for *_, run in edges:
         boss[find(run[0])] = find(run[-1])
-    size = collections.Counter(find(run[0]) for _, _, run in edges)
+    size = collections.Counter(find(e[-1][0]) for e in edges)
     top, count = size.most_common(1)[0]
     print(f"{count} of {len(edges)} pieces hang together; the next part has {size.most_common(2)[-1][1]}")
-    return [e for e in edges if find(e[2][0]) == top]
+    return [e for e in edges if find(e[-1][0]) == top]
 
 
 def heights(edges, at, terrain):
     """Height of each junction. On a bridge the ground is not the way: its
     inner junctions take the height between those of its ends."""
     ground, links = set(), collections.defaultdict(list)
-    for _, up, run in edges:
+    for _, up, *_, run in edges:
         a, b = run[0], run[-1]
         d = max(1.0, sum(dist(at[i], at[j]) for i, j in zip(run, run[1:])))
         links[a].append((b, d))
@@ -278,7 +346,7 @@ def signed(out, v):
 def main(streets, tiles, date):
     raw = read(streets)
     edges, at = pieces(raw)
-    edges = largest(edges)
+    edges = beside(largest(edges), at)
     high, lifted = heights(edges, at, Terrain(tiles))
     e5 = {i: (round(p[1] / KY * 1e5), round(p[0] / KX * 1e5)) for i, p in at.items()}
     south, west = min(e5[i][0] for i in high), min(e5[i][1] for i in high)
@@ -288,21 +356,28 @@ def main(streets, tiles, date):
     # Two pieces between the same junctions are both kept unless they are the
     # same street; a loop is cut at its middle by pieces() only if it is long,
     # so a short one (a turning circle) goes nowhere and is left out.
-    rows = set()
-    for kind, _, run in edges:
+    rows = {}
+    for kind, _, name, _, run in edges:
         a, b = index[run[0]], index[run[-1]]
         if a == b:
             continue
         if a > b:
             a, b, run = b, a, run[::-1]
         kept = simplify([at[i] for i in run], SLACK)[1:-1]
-        rows.add((a, b, kind, tuple(e5[run[k]] for k in kept)))
+        row = a, b, kind, tuple(e5[run[k]] for k in kept)
+        rows[row] = max(rows.get(row, ""), name)
+    names = collections.Counter(filter(None, rows.values()))
+    names = {n: i for i, n in enumerate(sorted(names, key=lambda n: (-names[n], n)), 1)}
 
-    out = bytearray(b"WALK\x01")
+    out = bytearray(b"WALK\x02")
     varint(out, len(date))
     out += date.encode("ascii")
     varint(out, len(order))
     varint(out, len(rows))
+    varint(out, len(names))
+    for name in names:
+        varint(out, len(name.encode()))
+        out += name.encode()
     last = (0, 0, 0)
     for i in order:
         now = (*e5[i], round(high[i] * 10))
@@ -310,10 +385,11 @@ def main(streets, tiles, date):
             signed(out, v - w)
         last = now
     prev = 0
-    for a, b, kind, inner in sorted(rows):
+    for (a, b, kind, inner), name in sorted(rows.items()):
         varint(out, a - prev)
         signed(out, b - a)
         varint(out, kind)
+        varint(out, names.get(name, 0))
         varint(out, len(inner))
         p = e5[order[a]]
         for q in inner:
@@ -324,6 +400,7 @@ def main(streets, tiles, date):
     OUT.write_bytes(out)
     print(f"{len(order)} junctions ({lifted} on bridges), {len(rows)} pieces "
           f"{dict(sorted(collections.Counter(r[2] for r in rows).items()))}, "
+          f"{len(names)} names on {sum(map(bool, rows.values())) / len(rows):.0%}, "
           f"heights {min(high.values()):.0f}-{max(high.values()):.0f} m -> {OUT.name}, "
           f"{len(out) / 1024:.0f} KB ({len(zlib.compress(bytes(out), 9)) / 1024:.0f} KB zipped)")
 
