@@ -41,7 +41,7 @@ scripts/db psql
   python -I tools/trunk_lines.py --write
   python -I tools/name_stops.py calles.json --write
   python -I tools/section_fares.py --write
-  python -I tools/build_walk.py calles.json relieve 2026-12-21   # fecha del mapa
+  python -I tools/build_walk.py calles.json relieve ecuador.osm.pbf 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/build_map.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/build_relief.py relieve10 relieve
@@ -52,8 +52,9 @@ scripts/db psql
 - **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
   con su nombre y su altura, para que la app calcule caminatas reales y las explique
   calle por calle sin conexión. Una vereda dibujada aparte toma el nombre de la calle
-  que acompaña, y los puentes peatonales van marcados. `relieve`
-  es una carpeta con los
+  que acompaña, y los puentes peatonales van marcados. En las esquinas va también
+  con qué guiarse («la iglesia San Blas», «el mercado»): qué cuenta y cómo se dice
+  está en `tools/landmarks.py`. `relieve` es una carpeta con los
   [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito
   (`terrarium`, zoom 13, `13_<x>_<y>.png`). Si cambian las paradas, se rehace.
 - **Lugares**: `data/known_uio.json` son los barrios, hospitales, universidades,

@@ -56,7 +56,7 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 ### Las calles para caminar
 
 `data/walk_uio.bin` tiene 177.797 esquinas y 220.797 tramos del mismo extracto de
-OpenStreetMap, en 2,2 MB. La altura viene de los
+OpenStreetMap, en 2,3 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
 punto), suavizada: el satélite ve techos además del suelo. En un puente se
 interpola entre sus extremos.
@@ -71,6 +71,16 @@ prefiere el nombre al código: «Ramírez Dávalos» y no «N22». El mapa dibuj
 muchas veredas y ciclovías, y sin nombre: si van a menos de 20 m de una calle y en
 su misma dirección, toman el de ella. Son 10.778 tramos. Lo que alguien escribió
 donde no hay nombre («acera», «S/N») se descarta.
+
+En 15.583 esquinas hay algo con qué guiarse, entre 826 señas distintas: iglesias,
+parques, mercados, hospitales, colegios, gasolineras y algunas cadenas. Solo cuenta lo
+que reconoce quien no es del barrio; un consultorio o una tienda, no. Va una por
+esquina, a menos de 35 m del borde de un lugar o de 28 m de su punto. En 589 caminatas
+corrientes de un lugar a una parada, el 30 % de los giros queda junto a una seña, y el
+54 % de las caminatas tiene al menos una. Importa porque cerca del 40 % de los giros da
+a una calle sin nombre en el mapa. Los estudios que compararon indicaciones con señas y
+sin ellas vieron menos errores y más confianza con señas, aunque son pequeños
+([Ross, May y Thompson, 2004](https://link.springer.com/doi/10.1007/978-3-540-28637-0_26)).
 
 Límites:
 
