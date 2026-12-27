@@ -446,25 +446,32 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 ### 6.1 Buscador «¿A dónde vas?» (19-nov-2026)
 
 - **Datos de lugares**: [Overture Maps Places](https://docs.overturemaps.org/guides/places/), versión 2026-12-16.
-  - Licencia CDLA Permissive 2.0 / Apache 2.0, sin datos OSM, así que no hay *share-alike*. La atribución va en «Fuentes de datos».
+  - Licencia CDLA Permissive 2.0 / Apache 2.0. Desde el 27-dic-2026 las esquinas salen de OpenStreetMap, así que el archivo resultante se comparte con ODbL. La atribución va en «Fuentes de datos».
   - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: unos 12 min.
   - `database/tools/build_places.py` filtra y genera el archivo de la app:
     - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
     - quita 234 negocios amontonados en 4 puntos: ahí pone la fuente las direcciones que no encontró (22-dic-2026);
     - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
     - escribe los nombres como los escribiría una persona (`tools/place_names.py`, 23-dic-2026): sin adornos, emojis, mayúsculas gritadas ni las descripciones en sueco que traían ríos y cerros. Cambia unos 1.550;
-    - genera `assets/data/places_uio.json`: 32.934 lugares, 2,6 MB, en columnas.
+    - lleva a su esquina a los negocios cuya posición queda lejos de la que dice su propia dirección (`tools/corners.py`, 27-dic-2026): 896;
+    - genera `assets/data/places_uio.json`: 32.982 lugares, 2,6 MB, en columnas.
   - Se regenera cada mes, con cada versión de Overture.
-- **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 2.893 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture porque la licencia es otra.
+- **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 3.073 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture para que cada uno conserve su fuente.
   - Overture tiene negocios, no barrios: «Tumbaco» daba primero una tienda, y «Quicentro Norte», nada útil. OpenStreetMap sí tiene parroquias, barrios, hospitales, universidades y edificios públicos.
   - `tools/build_known.py` elige por etiqueta y nombre, junta los repetidos, añade la zona («sur de Quito») y los nombres que usa la gente.
   - La fama (0–100) es un criterio nuestro según el tipo de lugar, su tamaño y si está en Wikidata. No es una medición.
+  - Entre barrios que se llaman igual va primero el que tiene más paradas a 900 m. «La Magdalena» llevaba a un caserío de Calacalí y «San Blas» al sur (27-dic-2026).
+  - Unos 75 sectores que la gente nombra y el mapa no dibuja (`SECTORS`) van donde al menos dos cosas con ese nombre están juntas: una parada, un parque, una escuela. Quedaron fuera los que no tienen esa evidencia: El Censo, Aida León, Cuatro Ases, Altamira.
+- **Direcciones concretas** (27-dic-2026): `data/sites_uio.json`, 7.622 lugares de OpenStreetMap que no están en los otros dos: 1.024 edificios, 321 conjuntos residenciales, oficinas, notarías, UPC, colegios, canchas, monumentos y locales.
+  - Lo que dura (un edificio, una escuela) entra aunque su dato sea viejo. Un local, solo si se editó desde 2022: casi todos vienen de una importación de 2016 y muchos ya cerraron.
+  - No se copió nada de Google Maps, sus condiciones no lo permiten. Sirvió para saber qué tipo de lugar nos faltaba; el nombre y la posición salen de fuentes abiertas.
+- **Qué tan bien encuentra** (27-dic-2026): se midió con nombres escritos de memoria, sin mirar antes los datos. La primera tanda, de 93, dio bien en el primer resultado 78 (84 %), y la segunda, de 186, unos 150 (81 %), contando como fallo también los nombres que ninguna fuente confirma. Los fallos con fuente se corrigieron después de medir. No son una muestra al azar: son lugares que un quiteño conoce.
 - **Aperturas 2026**: `assets/data/places_curated_uio.json`, verificadas a mano en prensa y fuentes municipales.
   - Solo hechos (nombre, dirección, fecha) más el enlace a la fuente.
   - No se hace *scraping* de comentarios de personas (LOPDP).
   - `approx` marca las posiciones tomadas de un punto de referencia cercano.
   - Se descartó la descarga masiva desde Overpass, cuyos límites públicos son 10.000 consultas/día, y Foursquare OS Places, que ahora exige registro.
-- **Motor** (`lib/features/routing/application/place_search.dart`):
+- **Motor** (`lib/features/routing/application/place_index.dart`):
   - **Índice invertido**:
     - vocabulario ordenado, donde una búsqueda binaria da el rango de palabras con un prefijo;
     - listas de *postings* y los tokens propios de cada lugar, en `Int32List`;

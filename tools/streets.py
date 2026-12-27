@@ -102,6 +102,7 @@ SPELLING = {
     "linea": "Línea", "lopez": "López", "lucia": "Lucía", "lumbisi": "Lumbisí", "magadalena": "Magdalena",
     "malaga": "Málaga", "manosca": "Mañosca", "maria": "María", "marin": "Marín", "marriot": "Marriott",
     "martin": "Martín", "mecanica": "Mecánica", "mejia": "Mejía", "mexico": "México", "mision": "Misión",
+    "hosptial": "Hospital", "metroplitana": "Metropolitana",
     "monteserrin": "Monteserrín", "montufar": "Montúfar", "moran": "Morán", "mortinos": "Mortiños",
     "musica": "Música", "napoleon": "Napoleón", "nayon": "Nayón", "nicolas": "Nicolás", "ninio": "Niño",
     "nuñez": "Núñez", "obstetrico": "Obstétrico", "octubre": "Octubre", "odontologica": "Odontológica",
