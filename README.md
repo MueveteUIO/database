@@ -43,12 +43,17 @@ scripts/db psql
   python -I tools/section_fares.py --write
   python -I tools/build_walk.py calles.json relieve ecuador.osm.pbf 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
+  python -P tools/build_places.py build quito_places.parquet calles.json alone
+  python -I tools/build_sites.py ecuador-latest.osm.pbf calles.json 2026-12-21
+  python -P tools/build_places.py build quito_places.parquet calles.json
   python -I tools/build_map.py ecuador-latest.osm.pbf 2026-12-21
   python -I tools/build_relief.py relieve10 relieve
   python -I tools/check.py
   ```
 
-  Solo hace falta Python 3. Repetirlo con el mismo mapa da el mismo archivo.
+  Solo hace falta Python 3 (y `duckdb` para `build_places.py`). El orden importa:
+  cada archivo de lugares deja fuera lo que ya tiene el anterior. Repetirlo con el
+  mismo mapa da el mismo archivo.
 - **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
   con su nombre y su altura, para que la app calcule caminatas reales y las explique
   calle por calle sin conexión. Una vereda dibujada aparte toma el nombre de la calle
@@ -61,6 +66,14 @@ scripts/db psql
   centros comerciales y demás sitios que se conocen por su nombre, con sus otros
   nombres («Quicentro Norte», «HCAM»). Los apodos están en `SPOKEN`, dentro de
   `tools/build_known.py`; si el mapa cambia un nombre de esa lista, el programa avisa.
+  Los sectores que el mapa no dibuja («El Inca», «La Colmena») están en `SECTORS`: cada
+  uno va donde se juntan dos o más cosas que llevan su nombre.
+- **Direcciones concretas**: `data/sites_uio.json` son los edificios, conjuntos,
+  oficinas, colegios, notarías, canchas y locales con nombre propio que nadie más tiene.
+  Lo que dura entra siempre; un local, solo si alguien lo revisó desde 2022.
+- **Negocios**: `tools/build_places.py` arma los de Overture Maps y los deja en
+  `../mobile/assets/data/places_uio.json`. Al que está lejos de la esquina que dice su
+  propia dirección lo lleva a esa esquina (`tools/corners.py`).
 - **Mapa**: `data/map_uio.pmtiles` es la ciudad que se ve debajo de los recorridos:
   calles, edificios, parques, quebradas, barrios y lugares conocidos, en 7,5 MB. Viaja
   dentro de la app, así que se ve completo sin señal y sin gastar datos. Sigue el

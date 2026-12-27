@@ -31,6 +31,9 @@ jobs:
       - run: python3 -m doctest tools/built_up.py
       - run: python3 -m doctest tools/landmarks.py
       - run: python3 -m doctest tools/build_walk.py
+      - run: python3 -m doctest tools/build_places.py
+      - run: python3 -m doctest tools/build_sites.py
+      - run: python3 -m doctest tools/corners.py
       - run: scripts/db up
       - run: scripts/db test
       - run: scripts/db schema --check

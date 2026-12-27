@@ -165,24 +165,26 @@ def hours(l):
         and w["start"] != w["end"])]
 
 
-def known(d):
-    """What is wrong with the known places (format in build_known.py)."""
+def known(d, file, needed):
+    """What is wrong with a list of places (format in build_known.py and
+    build_sites.py, whose places may be on no street)."""
     bad, seen = [], set()
     for row in d["places"]:
         name, kind, lat, lng, fame, zone, *also = row
         if not (0 <= kind < len(d["kinds"]) and 0 <= fame <= 100):
-            bad.append(f"known_uio.json: {name}: tipo {kind}, fama {fame}")
+            bad.append(f"{file}: {name}: tipo {kind}, fama {fame}")
         if not (BOX[0] < lat / 1e5 < BOX[1] and BOX[2] < lng / 1e5 < BOX[3]):
-            bad.append(f"known_uio.json: {name}: fuera de Quito")
-        if not all(isinstance(x, str) and x.strip() for x in (name, zone, *also)):
-            bad.append(f"known_uio.json: {row}: texto vacío")
+            bad.append(f"{file}: {name}: fuera de Quito")
+        said = (name, *also) if zone == "" and file == "sites_uio.json" else (name, zone, *also)
+        if not all(isinstance(x, str) and x.strip() for x in said):
+            bad.append(f"{file}: {row}: texto vacío")
         if (name, lat, lng) in seen:
-            bad.append(f"known_uio.json: {name}: repetido")
+            bad.append(f"{file}: {name}: repetido")
         seen.add((name, lat, lng))
-    missing = {"Quicentro Shopping", "Terminal Terrestre Quitumbe", "Aeropuerto de Quito", "Tumbaco"} - {n for n, *_ in seen}
+    missing = needed - {n for n, *_ in seen}
     if missing:
-        bad.append(f"known_uio.json: faltan {sorted(missing)}")
-    print(f"{len(seen)} lugares conocidos")
+        bad.append(f"{file}: faltan {sorted(missing)}")
+    print(f"{len(seen)} lugares en {file}")
     return bad
 
 
@@ -342,7 +344,11 @@ def main(path):
             bad.append(f"tarifa de {f['mode']}")
 
     bad += streets(DATA.with_name("walk_uio.bin").read_bytes(), d["stops"])
-    bad += known(json.loads(DATA.with_name("known_uio.json").read_text(encoding="utf-8")))
+    for file, needed in (
+        ("known_uio.json", {"Quicentro Shopping", "Terminal Terrestre Quitumbe", "Aeropuerto de Quito", "Tumbaco"}),
+        ("sites_uio.json", {"Administración Zonal Quitumbe", "Cuerpo de Bomberos - Comandancia General", "Colegio de Arquitectos del Ecuador"}),
+    ):
+        bad += known(json.loads(DATA.with_name(file).read_text(encoding="utf-8")), file, needed)
     bad += basemap(DATA.with_name("map_uio.pmtiles").read_bytes(), d["stops"])
     bad += relief(DATA.with_name("relief_uio.pmtiles").read_bytes(), d["stops"])
 

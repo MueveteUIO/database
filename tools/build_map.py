@@ -83,6 +83,7 @@ KNOWN = {
     "Estadio": ("poi", "stadium"), "Hospital": ("poi", "hospital"), "Iglesia": ("poi", "church"),
     "Instituto": ("poi", "school"), "Jardín botánico": ("poi", "park"), "Juzgado": ("poi", "town_hall"),
     "Lugar turístico": ("poi", "attraction"), "Mercado": ("poi", "market"), "Mirador": ("poi", "viewpoint"),
+    "Monumento": ("poi", "attraction"), "Referencia": ("poi", "attraction"),
     "Museo": ("poi", "museum"), "Oficina pública": ("poi", "town_hall"), "Parque": ("poi", "park"),
     "Plaza": ("poi", "plaza"), "Reserva": ("poi", "park"), "Teatro": ("poi", "theatre"),
     "Teleférico": ("poi", "attraction"), "Terminal": ("poi", "terminal"), "Universidad": ("poi", "college"),
