@@ -471,7 +471,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
   - No se hace *scraping* de comentarios de personas (LOPDP).
   - `approx` marca las posiciones tomadas de un punto de referencia cercano.
   - Se descartó la descarga masiva desde Overpass, cuyos límites públicos son 10.000 consultas/día, y Foursquare OS Places, que ahora exige registro.
-- **Motor** (`lib/features/routing/application/place_search.dart`):
+- **Motor** (`lib/features/routing/application/place_index.dart`):
   - **Índice invertido**:
     - vocabulario ordenado, donde una búsqueda binaria da el rango de palabras con un prefijo;
     - listas de *postings* y los tokens propios de cada lugar, en `Int32List`;
