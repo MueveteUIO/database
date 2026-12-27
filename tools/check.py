@@ -55,7 +55,7 @@ def to_edge(p):
 
 def streets(raw, stops):
     """What is wrong with the streets file (format in build_walk.py)."""
-    if raw[:5] != b"WALK\x02":
+    if raw[:5] != b"WALK\x03":
         return ["walk_uio.bin: no es un archivo de calles"]
     at = 5
 
@@ -97,6 +97,19 @@ def streets(raw, stops):
             return bad + ["walk_uio.bin: un tramo no tiene sentido"]
         for _ in range(2 * number()):
             signed()
+    marks = number()
+    for _ in range(marks):
+        size = number()
+        words = raw[at:at + size].decode()
+        at += size
+        if not words.startswith(("el ", "la ", "los ", "las ", "Mi ")) or words != words.strip():
+            bad.append(f"walk_uio.bin: nadie dice «junto a {words}»")
+    a = 0
+    corners = number()
+    for _ in range(corners):
+        a += number()
+        if a >= nodes or number() >= marks:
+            return bad + ["walk_uio.bin: una esquina con señas no tiene sentido"]
     if at != len(raw):
         bad.append(f"walk_uio.bin: sobran {len(raw) - at} bytes")
     for s in stops:  # a new stop needs the file built again
@@ -104,7 +117,7 @@ def streets(raw, stops):
         if not any(math.hypot(p - y, q - x) < 200 for i in (-1, 0, 1) for j in (-1, 0, 1)
                    for p, q in cells.get((y // 200 + i, x // 200 + j), ())):
             bad.append(f"{s['id']}: sin calles cerca; repite build_walk.py")
-    print(f"{nodes} esquinas, {edges} tramos y {names} nombres de calle")
+    print(f"{nodes} esquinas, {edges} tramos, {names} nombres de calle y {marks} señas en {corners} esquinas")
     return bad
 
 

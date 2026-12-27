@@ -1,17 +1,19 @@
 """Builds data/walk_uio.bin: the streets and paths a rider can walk around the
 stops, with their name and height, for the app to find real walks without a
-network and to tell them street by street.
+network and to tell them street by street, and what there is to go by at their
+corners.
 
 Only geography goes in: junctions with their height, and the pieces of street
 between them. How fast somebody walks them is the app's business
 (mobile, lib/features/routing/domain/walking.dart).
 
-Input: the streets file of osm_pbf.py and a folder of Terrain Tiles
-(terrarium PNG, zoom 13, named 13_<x>_<y>.png) from
-https://registry.opendata.aws/terrain-tiles/.
+Input: the streets file of osm_pbf.py, a folder of Terrain Tiles (terrarium
+PNG, zoom 13, named 13_<x>_<y>.png) from
+https://registry.opendata.aws/terrain-tiles/ and the map itself, for
+landmarks.py.
 
 Format, little by little (all numbers are LEB128 varints; signed ones zigzag):
-  "WALK" 2, date (length, ascii yyyy-mm-dd), nodes, edges, names
+  "WALK" 3, date (length, ascii yyyy-mm-dd), nodes, edges, names
   per name:  length in bytes and UTF-8 text, the most used first
   per node:  latitude, longitude (1e-5 degrees) and height (dm), each as the
              difference with the node before
@@ -21,10 +23,13 @@ Format, little by little (all numbers are LEB128 varints; signed ones zigzag):
              longitude as differences
   kind: 0 street or path, 1 steps, 2 highway without pavement, 3 private;
         plus 4 on a footbridge
+  landmarks, per landmark its words as a name: "la iglesia San Blas"
+  corners with one, per corner its node (difference with the one before) and
+             its landmark (0 the first)
 
 Data (c) OpenStreetMap contributors, ODbL.
 
-Usage: python -I tools/build_walk.py <streets.json> <tiles folder> <yyyy-mm-dd>
+Usage: python -I tools/build_walk.py <streets.json> <tiles folder> <map.osm.pbf> <yyyy-mm-dd>
 """
 import collections
 import json
@@ -37,6 +42,7 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from landmarks import beside as landmarks_at  # noqa: E402
 from streets import DATA, DRIVABLE, KX, KY, Segments, dist, is_code, read, spell, street, xy  # noqa: E402
 
 OUT = DATA.parent / "walk_uio.bin"
@@ -343,7 +349,13 @@ def signed(out, v):
     varint(out, v << 1 if v >= 0 else -v * 2 - 1)
 
 
-def main(streets, tiles, date):
+def by_use(words):
+    """The number of each, the most used first."""
+    count = collections.Counter(words)
+    return {w: i for i, w in enumerate(sorted(count, key=lambda w: (-count[w], w)))}
+
+
+def main(streets, tiles, source, date):
     raw = read(streets)
     edges, at = pieces(raw)
     edges = beside(largest(edges), at)
@@ -366,18 +378,23 @@ def main(streets, tiles, date):
         kept = simplify([at[i] for i in run], SLACK)[1:-1]
         row = a, b, kind, tuple(e5[run[k]] for k in kept)
         rows[row] = max(rows.get(row, ""), name)
-    names = collections.Counter(filter(None, rows.values()))
-    names = {n: i for i, n in enumerate(sorted(names, key=lambda n: (-names[n], n)), 1)}
+    names = by_use(filter(None, rows.values()))
+    meet = collections.Counter(n for a, b, *_ in rows for n in (a, b))
+    marks = landmarks_at({n: at[i] for n, i in enumerate(order) if meet[n] > 2}, source)
+    words = by_use(marks.values())
 
-    out = bytearray(b"WALK\x02")
-    varint(out, len(date))
-    out += date.encode("ascii")
+    out = bytearray(b"WALK\x03")
+
+    def text(s):
+        varint(out, len(s.encode()))
+        out.extend(s.encode())
+
+    text(date)
     varint(out, len(order))
     varint(out, len(rows))
     varint(out, len(names))
     for name in names:
-        varint(out, len(name.encode()))
-        out += name.encode()
+        text(name)
     last = (0, 0, 0)
     for i in order:
         now = (*e5[i], round(high[i] * 10))
@@ -389,7 +406,7 @@ def main(streets, tiles, date):
         varint(out, a - prev)
         signed(out, b - a)
         varint(out, kind)
-        varint(out, names.get(name, 0))
+        varint(out, names[name] + 1 if name else 0)
         varint(out, len(inner))
         p = e5[order[a]]
         for q in inner:
@@ -397,10 +414,20 @@ def main(streets, tiles, date):
             signed(out, q[1] - p[1])
             p = q
         prev = a
+    varint(out, len(words))
+    for mark in words:
+        text(mark)
+    varint(out, len(marks))
+    prev = 0
+    for n, mark in sorted(marks.items()):
+        varint(out, n - prev)
+        varint(out, words[mark])
+        prev = n
     OUT.write_bytes(out)
     print(f"{len(order)} junctions ({lifted} on bridges), {len(rows)} pieces "
           f"{dict(sorted(collections.Counter(r[2] for r in rows).items()))}, "
           f"{len(names)} names on {sum(map(bool, rows.values())) / len(rows):.0%}, "
+          f"{len(words)} landmarks at {len(marks)} corners, "
           f"heights {min(high.values()):.0f}-{max(high.values()):.0f} m -> {OUT.name}, "
           f"{len(out) / 1024:.0f} KB ({len(zlib.compress(bytes(out), 9)) / 1024:.0f} KB zipped)")
 
