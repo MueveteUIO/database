@@ -656,6 +656,7 @@ def work(roads, stops, line, go, ret, hub, moved, today):
     guessed = max(d["added"] for d in both)
     if guessed > 0.25 or further:
         line["shapeInferred"] = True
+        line["verified"] = False
     line["lengthKm"] = round(go["path"].length / 1000, 1)
     line["lastVerified"] = today
     line["notes"] = note(ret, moved, guessed, sum(d.get("added_stops", 0) for d in both),

@@ -194,7 +194,7 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
   encontramos una fuente que diga por dónde pasa.
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
-- Visitar las líneas: solo 18 de 205 tienen `verified: true`, y ninguna por visita.
+- Visitar las líneas: solo 17 de 205 tienen `verified: true`, y ninguna por visita.
 - Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
   2025 salía cada 14 minutos.
 - Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
