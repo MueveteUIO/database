@@ -172,8 +172,25 @@ def decode(path):
     return rows
 
 
+def without_roofs(rows, reach=3):
+    """[rows] without the bumps up to 2 * [reach] cells wide, a city block of
+    the terrain model: they are buildings and trees, not hills. Slopes and
+    hollows stay as they are.
+
+    >>> without_roofs([[5, 5, 40, 40, 5, 4, 5, 6, 7, 8, 9, 9]], 1)
+    [[5, 5, 5, 5, 5, 4, 5, 6, 7, 8, 9, 9]]
+    """
+    for pick in (min, max):
+        rows = [[*map(pick, *(wide[i:i + len(row)] for i in range(2 * reach + 1)))]
+                for row in rows for wide in [row[:1] * reach + row + row[-1:] * reach]]
+        rows = [[*map(pick, *(rows[min(max(y + i, 0), len(rows) - 1)] for i in range(-reach, reach + 1)))]
+                for y in range(len(rows))]
+    return rows
+
+
 class Terrain:
-    """Height of the ground, smoothed: a satellite sees roofs and noise."""
+    """Height of the ground, without roofs and smoothed: a satellite sees both
+    and noise."""
 
     def __init__(self, folder, blur=1.5):
         files = sorted(pathlib.Path(folder).glob(f"{ZOOM}_*_*.png"))
@@ -188,6 +205,7 @@ class Terrain:
                 for i, row in enumerate(tile):
                     left = (x - self.x0) * TILE
                     rows[(y - self.y0) * TILE + i][left:left + TILE] = row
+        rows = without_roofs(rows)
         r = math.ceil(blur * 2.5)
         k = [math.exp(-(i * i) / (2 * blur * blur)) for i in range(-r, r + 1)]
         k = [v / sum(k) for v in k]

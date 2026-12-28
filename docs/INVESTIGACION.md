@@ -58,8 +58,11 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 `data/walk_uio.bin` tiene 177.797 esquinas y 220.797 tramos del mismo extracto de
 OpenStreetMap, en 2,3 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
-punto), suavizada: el satélite ve techos además del suelo. En un puente se
-interpola entre sus extremos.
+punto). El satélite ve techos y árboles además del suelo, así que primero se quita
+todo bulto de menos de una cuadra de ancho y después se suaviza. Las laderas y las
+quebradas quedan como estaban. Una cresta angosta, en cambio, pierde la punta: el 1 %
+de las esquinas baja más de 10 m, y las que más bajan están en las afueras. En un
+puente se interpola entre sus extremos.
 
 Sirve para no prometer caminatas imposibles. Entre un lugar cualquiera y una parada
 a menos de 1 km, la caminata mediana mide 1,31 veces la línea recta, y una de cada
@@ -93,6 +96,8 @@ Límites:
   veces son la única salida mapeada.
 - La pendiente sale de los dos extremos de cada tramo (150 m como mucho). Una rampa
   corta se pierde.
+- Quedan errores de unos metros de una esquina a otra. Quien sume subidas tiene que
+  descartar las pequeñas, como hace la app con las de menos de 10 m.
 
 ### El mapa de fondo
 
