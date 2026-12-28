@@ -33,10 +33,12 @@ scripts/db psql
   servicio es `null`. Los feriados van como un domingo, salvo en las líneas con
   `cityHolidays`: las del Municipio tienen su propia regla (`migrations/V005`).
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
-  `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea.
+  `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea, y
+  `tools/announced.py` tiene las líneas que se anunciaron y nadie ha mapeado.
 
   ```bash
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de
+  python -I tools/towns.py ecuador-latest.osm.pbf parroquias.json   # junto a calles.json
   python -I tools/update_lines.py calles.json --write
   python -I tools/trunk_lines.py --write
   python -I tools/name_stops.py calles.json --write
@@ -74,6 +76,8 @@ scripts/db psql
 - **Negocios**: `tools/build_places.py` arma los de Overture Maps y los deja en
   `../mobile/assets/data/places_uio.json`. Al que está lejos de la esquina que dice su
   propia dirección lo lleva a esa esquina (`tools/corners.py`).
+- **El pueblo en la dirección**: fuera de la ciudad, la dirección termina en su
+  parroquia («Av. de los Shyris, Sangolquí»). Los límites los lee `tools/towns.py`.
 - **Mapa**: `data/map_uio.pmtiles` es la ciudad que se ve debajo de los recorridos:
   calles, edificios, parques, quebradas, barrios y lugares conocidos, en 7,5 MB. Viaja
   dentro de la app, así que se ve completo sin señal y sin gastar datos. Sigue el

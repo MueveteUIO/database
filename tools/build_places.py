@@ -22,7 +22,9 @@ After a change in place_names.py, without downloading anything again:
     python tools/build_places.py clean
 
 calles.json is Quito's street network, written by osm_pbf.py. With it, a place
-that is far from the corner its own address gives is moved to that corner.
+that is far from the corner its own address gives is moved to that corner. Next
+to it goes parroquias.json, written by towns.py: outside the city, an address
+says its town.
 
 `fetch` reads only Quito's bounding box from the remote Parquet (about
 100 MB of transfer, ~10 min) and stores it locally; `build` filters,
@@ -41,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import streets  # noqa: E402
 from corners import Corners  # noqa: E402
 from place_names import clean_name, tidy  # noqa: E402
+from towns import Towns  # noqa: E402
 
 # The app's repository, cloned next to this one.
 ROOT = Path(__file__).resolve().parents[2] / 'mobile'
@@ -326,6 +329,9 @@ _JUNK = re.compile(r'\b\d{7,}\b|\b170\d{3}\b|(?:,|(?<!\bav\.)(?<!\bavenida)(?<!\
                    r'|(?:,\s*|\s-\s*|(?<=Quito) )Ecuador\b.*$', re.I)
 
 
+# What is left of "Norte de Quito" says nothing.
+_NOWHERE = {'norte', 'sur', 'centro', 'centro norte', 'distrito metropolitano', 'ciudad', 'provincia'}
+
 _LINK = re.compile(r'https?:\S+|www\.\S+|\S*goo\.gl\S*|\b[23456789CFGHJMPQRVWX]{4}\+[23456789CFGHJMPQRVWX]{2,3}\b')
 
 
@@ -344,17 +350,28 @@ def clean_address(a, name=''):
     ('', 'Shyris N36-120')
     >>> clean_address('Japón y Calle Quito'), clean_address('Colón y Bolívar 132 Quito 170150')
     ('Japón y Calle Quito', 'Colón y Bolívar 132')
+    >>> clean_address('Av. Francisco de Orellana e'), clean_address('Av. Maldonado y Km10')
+    ('Av. Francisco de Orellana', 'Av. Maldonado, km 10')
+    >>> clean_address('Calle Guagrahuma S/N, San José'), clean_address('De Los Mortiños y Av. Eloy Alfaro Esq.')
+    ('Calle Guagrahuma, San José', 'De Los Mortiños y Av. Eloy Alfaro')
+    >>> clean_address('Norte de Quito'), clean_address('Distrito Metropolitano de Quito, Ecuador')
+    ('', '')
+    >>> clean_address('Implantologìa y Río Sucumbìos'), clean_address('Av. Colón y Av. 10 de Agosto Oe1-42 y')
+    ('Implantología y Río Sucumbíos', 'Av. Colón y Av. 10 de Agosto Oe1-42')
     """
     if not a:
         return ''
-    a = _JUNK.sub('', tidy(_LINK.sub('', a)))
+    a = _JUNK.sub('', tidy(_LINK.sub('', a))).translate(streets.ACUTE)
     if not re.search('[a-z]{2}', a):
         a = shouted(a)
-    a = re.sub(r'\b[sS][/.]?[nN]\b\.?(?!\S)', '', a)
+    a = re.sub(r'\b[sS][/.]?[nN]\b\.?(?=[\s,]|$)', '', a)
+    a = re.sub(r',?(?:\s+[yY])?\s+[kK][mM]\.?\s*(\d)', r', km \1', a)
     a = re.sub(r'(?:,?\s+[yYeE]\b)+(,?\s+[yYeE])(?=\s|,|$)', r'\1', a)
     parts = []
     for part in re.split(r'\s*,\s*', a):
-        part = re.sub(r'(?:^|\s+)[yY]\s*$', '', part.strip(' .;-'))
+        part = re.sub(r'(?:(?:^|\s+)(?:[yY]|e|de|del|[eE]sq|[eE]squina))+$', '', part.strip(' .;-'))
+        if part.lower() in _NOWHERE:
+            continue
         # "Ajaví S15-162, S15-162": said already.
         if part and not any(f' {norm(part)} ' in f' {norm(p)} ' for p in parts):
             parts.append(part)
@@ -560,7 +577,7 @@ def apart(a, b):
 
 def build(parquet, network, alone=False):
     import duckdb
-    corners = Corners(network)
+    corners, towns = Corners(network), Towns(network)
     con = duckdb.connect()
     rows = con.execute(f"""
       SELECT names.primary, basic_category, taxonomy.hierarchy[1], confidence,
@@ -660,12 +677,14 @@ def build(parquet, network, alone=False):
             labels.append(key[0])
             groups.append(key[1])
         out.append([name, cat_index[key], round(lat * 1e5), round(lng * 1e5), '', min(40 + 2 * n, 72)])
+    for r in out:
+        r[4] = towns.address(r[4], r[2] / 1e5, r[3] / 1e5, r[0])
 
     data = {
         'version': parquet_release(parquet),
         'attribution': 'Overture Maps Foundation (CDLA Permissive 2.0 / Apache 2.0); '
                        'incluye datos de Meta, Microsoft y Foursquare. '
-                       'Esquinas de © colaboradores de OpenStreetMap (ODbL)',
+                       'Esquinas y parroquias de © colaboradores de OpenStreetMap (ODbL)',
         'columns': ['name', 'category', 'lat_e5', 'lng_e5', 'address', 'prior'],
         'categories': labels,
         'groups': groups,

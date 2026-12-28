@@ -21,6 +21,7 @@ import unicodedata
 import zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # -I drops it
+import announced  # noqa: E402
 import catalog  # noqa: E402
 import streets as st  # noqa: E402
 import trace as tr  # noqa: E402
@@ -347,6 +348,77 @@ def direction(roads, stops, rel):
     return dict(rel=rel, path=path, listed=listed, sure=sure, added=facts["added"])
 
 
+def price(roads, path):
+    """What Roads.link pays for [path]: metres, dearer on the streets a bus avoids."""
+    return sum(min(m * k for j, m, k, _ in roads.adj[a] if j == b) for a, b in zip(path, path[1:]))
+
+
+def beside(roads, p, reach=60):
+    """The places of the streets around [p] where a bus may pass: the nearest
+    node of each, for a dual carriageway has two and only one is ours."""
+    p = st.xy(p)
+    if not hasattr(roads, "spots"):
+        roads.spots = st.Segments()
+        for n in roads.adj:
+            roads.spots.add(roads.pos[n], roads.pos[n], n)
+    near = {}
+    for h in roads.spots.near(p, reach):
+        d, n = h[0], h[-1]
+        for *_, w in roads.adj[n]:
+            near[w] = min(near.get(w, (reach, n)), (d, n))
+    return sorted({n for _, n in near.values()}) or [closest(roads, p)]
+
+
+def joined(roads, stops, places, back=False):
+    """One direction of a line nobody has mapped: the cheapest drive through
+    its [places] (announced.py), backwards if [back]. The same as direction()."""
+    options, listed = [], []
+    for at in reversed(places) if back else places:
+        if isinstance(at, tuple):
+            options.append([[n] for n in beside(roads, at[:2])])
+            continue
+        d = direction(roads, stops, at["back" if back else "there"])
+        ends = [min(d["path"].passes(st.xy(at[k]), 300), key=lambda h: h[1])[0] for k in ("ba" if back else "ab")]
+        if ends[0] >= ends[1]:
+            raise SystemExit(f"{d['rel']}: va al revés entre {at['a']} y {at['b']}")
+        part = cut(roads, d["path"], *ends)
+        options.append([part.nodes])
+        listed += [s for s in d["listed"] if part.passes(s["xy"], REACH)]
+    # The cheapest way to reach each option of each place, one place at a time.
+    best = [(0.0, o) for o in options[0]]
+    for row in options[1:]:
+        ahead = []
+        for o in row:
+            ways = [(c + price(roads, link), c, p, link) for c, p in best if (link := roads.link(p[-1], o[0]))]
+            if ways:
+                total, _, p, link = min(ways, key=lambda w: w[0])
+                ahead.append((total, p + link[1:] + o[1:]))
+        best = ahead
+    nodes = min(best, key=lambda b: b[0])[1]
+    return dict(rel=None, path=Path(roads, nodes), listed=listed, sure=5.0, added=1.0, named=named(places))
+
+
+def named(places):
+    """The places a source calls by name: people board there."""
+    return [dict(id=None, name=p[2], xy=st.xy(p[:2]), modes=[]) for p in places if isinstance(p, tuple) and len(p) > 2]
+
+
+def beyond(roads, d, places, back):
+    """[d] and the streets that follow its last mapped one, through [places]:
+    they come first on the way [back]."""
+    nodes = d["path"].nodes
+    q = nodes[::-1] if back else nodes
+    for p in places:
+        ways = []
+        for n in beside(roads, p[:2]):
+            link = roads.link(n, q[-1]) if back else roads.link(q[-1], n)
+            if link:
+                ways.append((price(roads, link), link[::-1] if back else link))
+        q = q + min(ways)[1][1:]
+    new = Path(roads, q[::-1] if back else q)
+    return dict(d, path=new, added=max(d["added"], 1 - d["path"].length / new.length), named=named(places))
+
+
 def turned(roads, d):
     return dict(d, path=Path(roads, d["path"].nodes[::-1]), sure=-d["sure"])
 
@@ -369,6 +441,16 @@ def place_stops(stops, d, mode, known, hub, hub_last, say):
         few = len(chosen) < 6 or path.length / len(chosen) > 1600
         room = 0 if few else 1200 if mode == "interparroquial" else LONELY
         d["added_stops"] = unlisted(stops, path, chosen, room)
+        for s in d.get("named", ()):
+            hits = path.passes(s["xy"], 60)
+            if not hits:
+                continue
+            m = min(hits, key=lambda h: h[1])[0]
+            near = [(abs(m - o), k) for k, (o, _) in enumerate(chosen) if abs(m - o) <= 250]
+            if not near:
+                bisect.insort(chosen, (m, s), key=lambda c: c[0])
+            elif not chosen[min(near)[1]][1]["name"]:
+                chosen[min(near)[1]][1]["name"] = s["name"]
         terminal(stops, path, chosen, False, mode, None if hub_last else hub)
         terminal(stops, path, chosen, True, mode, hub if hub_last else None)
     out = []
@@ -403,6 +485,11 @@ def new_line(n, today):
             operator=f"Compañía {n['company']}", color="#00897B", popularName=n["company"], badge=n["badge"],
             sign=n["sign"])
         kmh, headway = n["kmh"], n["headway"]
+    elif kind == "announced":
+        line.update(
+            id=n["id"], code=n["code"], name=f"Interparroquial {n['company']} {n['sign']}", mode="interparroquial",
+            operator=n["operator"], color="#00897B", popularName=n["company"], badge=n["badge"], sign=n["sign"])
+        kmh, headway = n["kmh"], n["headway"]
     else:
         line.update(
             id=f"bus_{slug(n['company'])}_{n['code'].lower()}", code=n["code"],
@@ -411,34 +498,48 @@ def new_line(n, today):
             color=COLORS[zlib.crc32(slug(n["company"]).replace("_", " ").upper().encode()) % len(COLORS)], popularName=n["company"],
             badge=n["badge"], sign=n["sign"])
         kmh, headway = 14, (8, 15)
-    line.update(
-        oneWay=False, avgSpeedKmh=kmh, headwayMin={"peak": headway[0], "offPeak": headway[1]},
-        schedule={d: {"start": a, "end": b} for d, (a, b) in zip(("weekday", "saturday", "sunday"), SCHEDULE[kind])},
-        verified=False)
+    line.update(oneWay=False, avgSpeedKmh=kmh, verified=False, **hours(n.get("hours") or SCHEDULE[kind], headway))
     return line
+
+
+def hours(days, headway):
+    return {"headwayMin": {"peak": headway[0], "offPeak": headway[1]},
+            "schedule": {k: d and {"start": d[0], "end": d[1]} for k, d in zip(announced.WEEK, days)}}
 
 
 def main(source, write):
     today = datetime.date.today().isoformat()
     text = st.DATA.read_text(encoding="utf-8")
     data = json.loads(text)
-    before = {l["id"]: l for l in json.loads(text)["lines"]}
+    before = {l["id"]: {k: v for k, v in l.items() if k != "sections"} for l in json.loads(text)["lines"]}
     roads = tr.Roads(source)
     stops = Stops(roads, data)
     old = {l["id"]: l for l in data["lines"]}
-    new = [(new_line(n, today), n) for n in catalog.NEW]
+    new = [(new_line(n, today), n) for n in catalog.NEW + [dict(r, kind="announced") for r in announced.ROUTES]]
     fresh = {l["id"]: (l, n) for l, n in new}
     assert len(fresh) == len(new)
     for line in data["lines"]:
+        line.pop("sections", None)  # section_fares.py writes them again
         if line["id"] in fresh:
-            line.update(fresh[line["id"]][0])
+            # The hours of a feeder come after this, from trunk_lines.py.
+            known = ("headwayMin", "schedule") if line["mode"] == "alimentador" else ()
+            line.update({k: v for k, v in fresh[line["id"]][0].items() if k not in known})
         elif line["id"] in catalog.FEEDER_BADGES:
             line["badge"] = f"Alimentador {catalog.FEEDER_BADGES[line['id']]}"
     data["lines"] += [l for l, _ in new if l["id"] not in old]
+    for line in data["lines"]:
+        if line["id"] in announced.HOURS:
+            *days, headway, _ = announced.HOURS[line["id"]]
+            line.update(hours(days, headway))
 
     for line in data["lines"]:
         i = line["id"]
         n = fresh.get(i, (None, None))[1]
+        if n and n["kind"] == "announced":
+            go, ret = (joined(roads, stops, n["places"], back) for back in (False, True))
+            work(roads, stops, line, go, ret, None, False, today)
+            line.update(source=n["source"], notes=n["notes"])
+            continue
         there, back = n["rel"] if n else catalog.RELATIONS.get(i, (None, None))
         if not there:
             print(f"{i}: sin relación, se queda como estaba")
@@ -447,12 +548,19 @@ def main(source, write):
                 stops.by_id[s]["served"] = True
             continue
         hub = catalog.HUBS[n["hub"]][2] if n and n["kind"] == "feeder" else None
-        work(roads, stops, line, there, back, hub and stops.by_id[hub], bool(n and n.get("hub") == "El Labrador"), today)
+        go, ret = direction(roads, stops, there), direction(roads, stops, back) if back else None
+        work(roads, stops, line, go, ret, hub and stops.by_id[hub], bool(n and n.get("hub") == "El Labrador"), today)
+        line["source"] = f"https://www.openstreetmap.org/relation/{there}"
+        if i in announced.HOURS:
+            line["notes"] = line["notes"].replace(ABOUT, announced.HOURS[i][-1])
 
     finish(data, stops, source)
     for line in data["lines"]:
         was = before.get(line["id"], {})
-        if {**was, "lastVerified": today} == {**line, "lastVerified": today}:
+        later = {"lastVerified": today}
+        if line["mode"] not in ("bus_urbano", "interparroquial"):
+            later |= dict.fromkeys(("notes", "schedule", "headwayMin"))  # trunk_lines.py writes them
+        if {**was, **later} == {**line, **later}:
             line["lastVerified"] = was["lastVerified"]
         else:
             print(f"cambia {line['id']}")
@@ -469,14 +577,12 @@ def cut(roads, path, first, last):
     return Path(roads, path.nodes[i:j])
 
 
-def work(roads, stops, line, there, back, hub, moved, today):
+def work(roads, stops, line, go, ret, hub, moved, today):
     def say(msg):
         print(f"{line['id']}: {msg}")
 
     mode = line["mode"]
     known = [stops.by_id[s] for s in line.get("stopIds", ())]
-    go = direction(roads, stops, there)
-    ret = direction(roads, stops, back) if back else None
 
     def ends(d):
         return d["path"].pts[0], d["path"].pts[-1]
@@ -511,6 +617,10 @@ def work(roads, stops, line, there, back, hub, moved, today):
         go["path"] = Path(roads, from_hub(roads, go["path"].nodes, q, alone))
         if ret:
             ret["path"] = Path(roads, from_hub(roads, ret["path"].nodes, q, True))
+    further = announced.BEYOND.get(line["id"])
+    if further:
+        go, ret = beyond(roads, go, further[0], False), beyond(roads, ret, further[0], True)
+        line.update(further[2])
     if hub:
         far = st.dist(ends(go)[alone], hub["xy"])
         if far > 250:
@@ -527,7 +637,7 @@ def work(roads, stops, line, there, back, hub, moved, today):
         (a, b), (c, d) = ends(go), ends(ret)
         gaps, ratio = (st.dist(c, b), st.dist(d, a)), ret["path"].length / go["path"].length
         if max(gaps) > 1500 or not 0.5 < ratio < 2:
-            say(f"la vuelta {back} no cierra: extremos a {gaps[0]:.0f} y {gaps[1]:.0f} m, {ratio:.2f} veces la ida")
+            say(f"la vuelta {ret['rel']} no cierra: extremos a {gaps[0]:.0f} y {gaps[1]:.0f} m, {ratio:.2f} veces la ida")
             ret = second = None
     if alone:
         go = turned(roads, go)
@@ -544,13 +654,12 @@ def work(roads, stops, line, there, back, hub, moved, today):
     for s in line["stopIds"] + line.get("returnStopIds", []):
         s["served"] = True
     guessed = max(d["added"] for d in both)
-    if guessed > 0.25:
+    if guessed > 0.25 or further:
         line["shapeInferred"] = True
     line["lengthKm"] = round(go["path"].length / 1000, 1)
-    line["source"] = f"https://www.openstreetmap.org/relation/{there}"
     line["lastVerified"] = today
     line["notes"] = note(ret, moved, guessed, sum(d.get("added_stops", 0) for d in both),
-                         sum(map(len, filter(None, (first, second)))))
+                         sum(map(len, filter(None, (first, second)))), further and further[1])
     longest = max((b - a for (a, _), (b, _) in zip(first, first[1:])), default=0)
     a, b = first[0][1]["name"], first[-1][1]["name"]
     head, tail = line["sign"].split(" – ")[0], line["sign"].split(" – ")[-1]
@@ -565,7 +674,10 @@ def alike(a, b):
     return bool(a & b)
 
 
-def note(ret, moved, guessed, added, total):
+ABOUT = "Horario y frecuencia aproximados."
+
+
+def note(ret, moved, guessed, added, total, further=None):
     out = ["Recorrido y paradas de OpenStreetMap."]
     if not ret:
         out.append("Nadie ha mapeado la vuelta: se muestra por las mismas calles.")
@@ -573,9 +685,11 @@ def note(ret, moved, guessed, added, total):
         out.append("Parte de las paradas se dedujo de las que hay en la acera por donde pasa.")
     if moved:
         out.append("Sale de El Labrador desde el cierre de La Y; las primeras calles son una aproximación.")
-    if guessed > 0.25:
+    if further:
+        out.append(further)
+    elif guessed > 0.25:
         out.append("Parte del recorrido se completó por las calles más probables.")
-    return " ".join(out + ["Horario y frecuencia aproximados."])
+    return " ".join(out + [ABOUT])
 
 
 KEYS = (
@@ -627,6 +741,8 @@ def finish(data, stops, source):
         for s in used
     ]
     data["lines"] = [{k: l[k] for k in sorted(l, key=KEYS.index)} for l in data["lines"]]
+    known = {s["url"] for s in data["meta"]["sources"]}
+    data["meta"]["sources"] += [{**s, "accessed": announced.READ} for s in announced.SOURCES if s["url"] not in known]
     print(f"{len(fresh)} paradas nuevas; {len(data['lines'])} líneas")
 
 
@@ -652,7 +768,8 @@ PARISHES = [
     ("San Antonio de Pichincha", -0.010, -78.447), ("Calacalí", 0.000, -78.513), ("Guayllabamba", -0.057, -78.342),
     ("El Quinche", -0.108, -78.297), ("Checa", -0.126, -78.306), ("Yaruquí", -0.160, -78.317),
     ("La Merced", -0.292, -78.398), ("Píntag", -0.372, -78.372), ("Amaguaña", -0.374, -78.504),
-    ("Cutuglagua (Mejía)", -0.363, -78.563),
+    ("Cutuglagua (Mejía)", -0.363, -78.563), ("Lloa", -0.248, -78.583),
+    ("Santa Rosa de Cusubamba (Cayambe)", -0.045, -78.278),
 ]
 
 

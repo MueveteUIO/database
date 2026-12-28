@@ -26,6 +26,7 @@ from build_known import CLOSED, fold  # noqa: E402
 from osm_named import metres, named  # noqa: E402
 from osm_pbf import BOX  # noqa: E402
 from place_names import clean_name  # noqa: E402
+from towns import Towns  # noqa: E402
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "sites_uio.json"
@@ -341,7 +342,7 @@ def main(source, calles, date):
         also = [x.strip() for o in ("alt_name", "short_name", "official_name", "old_name", "loc_name") for x in t.get(o, "").split(";")]
         found.append((fame, size, name, k[:2], at, t, also))
     found.sort(key=lambda p: (-p[0], -p[1], p[2], p[4]))
-    rows, kinds = [], sorted({p[3] for p in found})
+    rows, kinds, towns = [], sorted({p[3] for p in found}), Towns(calles)
     for fame, size, name, k, at, t, also in found:
         same = bare(name)
         for longer, *q in said[same]:
@@ -353,7 +354,7 @@ def main(source, calles, date):
         taken[same].append((*at, 700 if k[1] == "barrio" else 150))
         names = {fold(name)}
         also = [a for a in also if 2 < len(a) < 60 and not (fold(a) in names or names.add(fold(a)))]
-        rows.append([name, kinds.index(k), round(at[0] * 1e5), round(at[1] * 1e5), fame, road.of(t, at, size), *also])
+        rows.append([name, kinds.index(k), round(at[0] * 1e5), round(at[1] * 1e5), fame, towns.address(road.of(t, at, size), *at, name), *also])
     rows.sort(key=lambda r: (-r[4], fold(r[0]), r[2:4]))
     head = {"version": date, "source": "OpenStreetMap contributors, ODbL 1.0", "kinds": kinds}
     body = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)

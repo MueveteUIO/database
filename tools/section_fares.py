@@ -55,9 +55,9 @@ MERCED = {
 # Cents. "min" is the price of a ride the annex does not list. `50/22`: the
 # reduced price, where it is not half.
 TABLES = {
-    "242": {"points": "La Marín, Puentes, Conocoto, La Salle, Fajardo, Los Cuarteles",
-            "La Marín": "Puentes 40, Conocoto 45, La Salle 50, Fajardo 60, Los Cuarteles 60",
-            "Puentes": "Conocoto 40, La Salle 50, Fajardo 50, Los Cuarteles 60"},
+    "242": {"points": "La Marín, Puentes, Conocoto, La Salle, Fajardo, Los Cuarteles, Yanahuaico, Amaguaña",
+            "La Marín": "Puentes 40, Conocoto 45, La Salle 50, Fajardo 60, Los Cuarteles 60, Yanahuaico 70, Amaguaña 80",
+            "Puentes": "Conocoto 40, La Salle 50, Fajardo 50, Los Cuarteles 60, Amaguaña 60"},
     "240": {"points": "La Marín, Puentes, Conocoto, La Paz, El Triángulo, Capelo, San Pedro de Taboada, Fajardo, Santa Isabel",
             "La Marín": "Conocoto 40, La Paz 40, El Triángulo 50, Capelo 60, San Pedro de Taboada 60, Fajardo 60, Santa Isabel 70",
             "Puentes": "Conocoto 40, La Paz 40, El Triángulo 40, Capelo 50, San Pedro de Taboada 50, Fajardo 60, Santa Isabel 60"},
@@ -116,6 +116,8 @@ TABLES = {
     "245": {"points": "La Ofelia, Paradas intermedias, Ana María", "La Ofelia": "Ana María 50"},
     "247": {"points": "San Juan, Paradas intermedias, San Roque", "San Juan": "San Roque 100"},
     "098": {"points": "Luz y Vida, Paradas intermedias, El Jardín", "Luz y Vida": "El Jardín 70"},
+    "Lloa": {"points": "Quitumbe, La Mena 2, El Cinto, Lloa",
+             "Lloa": "Quitumbe 65/32, La Mena 2 50, El Cinto 40", "Quitumbe": "La Mena 2 40"},
     "40": {"points": "Todo el recorrido"},
     "45": {"min": 45, "points": "Todo el recorrido"},
 }
@@ -123,7 +125,7 @@ TABLES = {
 # Line -> table, and the entry of `stopIds` where each of its points begins.
 # {"Cumbayá": "Lumbisí"}: the point has another name on this line.
 LINES = {
-    "inter_libvalle_marin_cuarteles": ("242", [0, 7, 14, 24, 32, 36]),
+    "inter_libvalle_marin_cuarteles": ("242", [0, 7, 14, 24, 32, 36, 40, 41]),
     "inter_libvalle_san_pedro": ("240", [0, 8, 15, 22, 27, 29, 34, 44, 48]),
     "inter_libvalle_ontaneda": ("241", [0, 7, 16, 24]),
     "inter_libvalle_giron_conocoto": ("239", [0, 7, 13, 21, 31, 33]),
@@ -144,6 +146,7 @@ LINES = {
     "inter_reina_quinche_aeropuerto": ("199 Quitumbe", [0, 24, 27, 31, 34, 39, 44, 48], {"Cumbayá": "Lumbisí"}),
     "inter_quitumbe_cumbaya_naiq": ("199 Quitumbe", [0, 24, 27, 43, 53, 58, 62, 65]),
     "inter_pichincha_quinche": ("234", [0, 5, 9, 13, 25, 29, 48, 55, 64]),
+    "inter_lloa_quitumbe": ("Lloa", [0, 5, 7, 8]),
     "inter_oyacoto": ("CA1", [0, 8, 11, 19, 24]),
     "bus_llano_grande_248": ("248", [0, 2, 18]),
     "bus_san_juan_de_calderon_245": ("245", [0, 1, 16]),
@@ -157,7 +160,11 @@ LINES = {
     "inter_caraburo": ("45", [0]),
 }
 # Rural lines the annex says nothing about: their price stays "por confirmar".
-UNLISTED = {"inter_vingala_giron", "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo"}
+UNLISTED = {
+    "inter_vingala_giron", "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
+    "inter_marco_polo_loreto", "inter_marco_polo_jatumpungo", "inter_marco_polo_san_fernando",
+    "inter_marco_polo_cusubamba", "inter_los_chillos_quitumbe", "inter_argelia_hospitalaria",
+}
 
 
 def listed(name):

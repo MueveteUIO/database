@@ -126,6 +126,8 @@ SPELLING = {
     "balconcesto": "Baloncesto", "intituto": "Instituto", "naciónal": "Nacional", "socail": "Social",
     "técnologico": "Tecnológico", "técnológico": "Tecnológico",
 }
+# Spanish only leans its accents one way: "Sucumbìos" is a slip of the keyboard.
+ACUTE = str.maketrans("àèìòùÀÈÌÒÙ", "áéíóúÁÉÍÓÚ")
 SMALL = {"cerca", "de", "del", "la", "las", "los", "el", "y", "e", "al", "a", "en"}
 
 
@@ -141,6 +143,7 @@ def spell(s):
 def title(s):
     """'casa de la cultura' -> 'Casa de la Cultura'; codes stay as they are,
     and so does an article already in capitals ('Entrada a La Tolita')."""
+    s = s.translate(ACUTE)
     s = re.sub(r"\b[^\W\d_]{5,}\b", lambda m: m[0].capitalize() if m[0].isupper() and m[0] != "CATAR" else m[0], s)
     s = re.sub(r"[^\W\d_]+", lambda m: SPELLING.get(m[0].lower(), m[0]), s)
     s = re.sub(r"\b([Dd]e) (Los|Las|La)\b", lambda m: f"{m[1]} {m[2].lower()}", s)
