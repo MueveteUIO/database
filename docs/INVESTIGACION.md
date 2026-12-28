@@ -33,8 +33,8 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 
 ## La red vigente
 
-Rehecha el 23 de diciembre de 2026: **198 líneas y 2.026 paradas**, 3.146 km de
-recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
+Rehecha el 27 de diciembre de 2026: **205 líneas y 2.059 paradas**, 3.379 km de
+recorridos. Son 107 buses urbanos, 47 alimentadores, 39 interparroquiales,
 4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
 
 ### De dónde sale
@@ -45,7 +45,7 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 - **Recorrido**: las calles de la relación de cada línea, unidas en el sentido en
   que circula el bus. Donde falta una calle, se busca el camino más corto que
   respeta los sentidos; en la mayoría de líneas eso es menos del 8 % del trazado.
-- **Ida y vuelta**: 180 líneas tienen los dos sentidos por separado
+- **Ida y vuelta**: 189 líneas tienen los dos sentidos por separado
   (`returnStopIds`, `returnShape`). Las otras 16, incluido el Metro, vuelven por
   las mismas calles, o nadie ha mapeado la vuelta y la ficha lo dice.
 - **Paradas**: primero las que lista la relación. En los tramos sin ninguna se
@@ -55,7 +55,7 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 32 interparroquiales,
 
 ### Las calles para caminar
 
-`data/walk_uio.bin` tiene 177.797 esquinas y 220.797 tramos del mismo extracto de
+`data/walk_uio.bin` tiene 181.247 esquinas y 224.671 tramos del mismo extracto de
 OpenStreetMap, en 2,3 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
 punto). El satélite ve techos y árboles además del suelo, así que primero se quita
@@ -161,11 +161,40 @@ Lo que dice la prensa:
   Santo Tomás y Caupicho
   ([Primicias](https://www.primicias.ec/quito/municipio-contrato-buses-alimentadores-empresa-pasajeros-sur-126279/)).
 
+### Las líneas que nadie ha mapeado
+
+Al probar viajes al azar, siete de cada cien no tenían ruta a plena luz del día, y casi
+siempre por lo mismo: no había ninguna parada a 2,5 km. Lloa, Amaguaña, el camino de Pifo
+a Sangolquí y medio Sangolquí tienen bus, pero OpenStreetMap no lo dibuja.
+
+`tools/announced.py` tiene siete líneas que anunció el Municipio o la propia cooperativa,
+y la prolongación de otra hasta Amaguaña. Los puntos por los que pasan salen del anuncio.
+Entre un punto y el siguiente, el recorrido es el camino más corto que respeta los
+sentidos: **es una suposición**. Llevan `shapeInferred: true`, y la app y la web lo avisan
+en la ficha.
+
+| Línea | Recorrido | Horario |
+| --- | --- | --- |
+| La Marín – Loreto, – Jatumpungo y – San Fernando | [Cooperativa Marco Polo](https://cooperativamarcopolo.github.io/) (dic-2026) | la misma página |
+| Sangolquí – Pifo – El Quinche – Cusubamba | la misma página | la misma página |
+| Quitumbe – Conocoto – Sangolquí (Los Chillos) | [Tesis de la PUCE](https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-ae91-4e6d-b527-104300bdcdb3/content) (2018) | [Quito Informa](https://www.quitoinforma.gob.ec/2017/10/24/mas-de-3-mil-usuarios-viajan-desde-quitumbe-a-los-chillos-y-machachi/) (2017): el dato más viejo |
+| Quitumbe – Solanda – Mena 2 – Lloa | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/20/nueva-ruta-de-trasporte-conecta-a-lloa-con-el-metro-trolebus-y-ecovia/) (oct-2025) | la misma nota |
+| La Argelia – Conocoto – La Hospitalaria | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/) (oct-2025) | la misma nota: solo de lunes a viernes |
+| Los Cuarteles – Amaguaña | [Verdad y Punto](http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html) | [Libertadores del Valle](https://www.cialibertadoresdelvalle.com/rutas.php) |
+
+La página de Marco Polo no dice quién la hizo, así que no podemos asegurar que sea la
+oficial. Cashapamba – Quitumbe se quedó fuera: solo encontramos la propuesta.
+
+Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba a las
+20:00, por el que publica la compañía: hay buses al valle hasta las 21:30 o 22:30.
+
 ### Qué falta
 
+- Nono, Cotogchoa, Tambillo, Atahualpa, Perucho y Puéllaro siguen sin bus: no
+  encontramos una fuente que diga por dónde pasa.
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
-- Visitar las líneas: solo 18 de 198 tienen `verified: true`, y ninguna por visita.
+- Visitar las líneas: solo 17 de 205 tienen `verified: true`, y ninguna por visita.
 - Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
   2025 salía cada 14 minutos.
 - Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
@@ -343,7 +372,7 @@ baja. Los precios son los del
 Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
 pero no lo hemos cotejado con el Registro Oficial.
 
-- **32 líneas** tienen `sections`: 28 de las 32 interparroquiales y cuatro urbanas
+- **33 líneas** tienen `sections`: 29 de las 39 interparroquiales y cuatro urbanas
   (098, 245, 247 y 248). Las escribe `tools/section_fares.py`.
 - **Dónde empieza cada tramo** es interpretación nuestra. El anexo nombra lugares
   («Conocoto»), no paradas, y cada parada toma el último lugar por el que pasó el bus.
@@ -354,7 +383,8 @@ pero no lo hemos cotejado con el Registro Oficial.
   Tumbaco–Aeropuerto (1,85 y 1,50): tomamos el más alto. Tumbaco–Puembo (1,15 y 0,60):
   0,60, el que encaja con los tramos vecinos.
 - **Sin dato**, siguen «por confirmar»: Vingala a Selva Alegre (intercantonal, la fija la
-  ANT), Cocotog y las dos de Kinara.
+  ANT), Cocotog, las dos de Kinara, las cuatro de Marco Polo, Los Chillos y La
+  Hospitalaria.
 - **247**: el anexo la describe como un servicio de madrugada. Falta confirmar si todo el
   día cuesta lo mismo.
 
@@ -469,6 +499,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
   - Unos 75 sectores que la gente nombra y el mapa no dibuja (`SECTORS`) van donde al menos dos cosas con ese nombre están juntas: una parada, un parque, una escuela. Quedaron fuera los que no tienen esa evidencia: El Censo, Aida León, Cuatro Ases, Altamira.
 - **Direcciones concretas** (27-dic-2026): `data/sites_uio.json`, 7.622 lugares de OpenStreetMap que no están en los otros dos: 1.024 edificios, 321 conjuntos residenciales, oficinas, notarías, UPC, colegios, canchas, monumentos y locales.
   - Lo que dura (un edificio, una escuela) entra aunque su dato sea viejo. Un local, solo si se editó desde 2022: casi todos vienen de una importación de 2016 y muchos ya cerraron.
+  - Fuera de la ciudad, la dirección dice el pueblo («Av. de los Shyris, Sangolquí»). `tools/towns.py` lo saca de los límites de 32 parroquias dibujados en OpenStreetMap: hay avenidas que se llaman igual en Quito y en el valle.
   - No se copió nada de Google Maps, sus condiciones no lo permiten. Sirvió para saber qué tipo de lugar nos faltaba; el nombre y la posición salen de fuentes abiertas.
 - **Qué tan bien encuentra** (27-dic-2026): se midió con nombres escritos de memoria, sin mirar antes los datos. La primera tanda, de 93, dio bien en el primer resultado 78 (84 %), y la segunda, de 186, unos 150 (81 %), contando como fallo también los nombres que ninguna fuente confirma. Los fallos con fuente se corrigieron después de medir. No son una muestra al azar: son lugares que un quiteño conoce.
 - **Aperturas 2026**: `assets/data/places_curated_uio.json`, verificadas a mano en prensa y fuentes municipales.
@@ -537,15 +568,16 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 ## 9. Limitaciones y datos por verificar
 
 1. **Tarifa del Metro**: 0,45 según Expreso y El Comercio (2026), 0,35 según Teleamazonas tras el SIR. Hay que confirmarla con la EPMMQ.
-2. **Horarios y frecuencias** de los corredores y los buses son **aproximados**: no hay tabla oficial por línea. Los del Metro, el Trolebús, la Ecovía y sus alimentadores [sí tienen fuente](#horarios-del-trolebús-y-la-ecovía).
+2. **Horarios y frecuencias** de los corredores y los buses son **aproximados**: no hay tabla oficial por línea, salvo en las que [publican su horario](#las-líneas-que-nadie-ha-mapeado). Los del Metro, el Trolebús, la Ecovía y sus alimentadores [sí tienen fuente](#horarios-del-trolebús-y-la-ecovía).
 3. **Paradas deducidas** en 155 líneas, de las que hay en la acera por donde pasa el bus. Pueden ser de otras líneas o faltar alguna.
 4. **Tramos sin paradas** de hasta 5,3 km en líneas cuyo barrio nadie ha mapeado. `tools/check.py` las lista.
-5. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
-6. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
-7. **Tarifas interparroquiales**: hasta el 31-dic-2026, ≈ 0,50 sin fuente oficial. Desde 2027 salen de un anexo publicado por la prensa ([§3.1](#31-tarifas-por-tramo-2027)); el límite de cada tramo es nuestro.
-8. **Faltan** los circuitos nocturnos, la ruta Río Coca – El Labrador y varios alimentadores del sur.
-9. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
-10. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
+5. **Recorrido supuesto** en 8 líneas que nadie ha mapeado: pasa por las calles más probables entre los puntos anunciados.
+6. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
+7. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
+8. **Tarifas interparroquiales**: hasta el 31-dic-2026, ≈ 0,50 sin fuente oficial. Desde 2027 salen de un anexo publicado por la prensa ([§3.1](#31-tarifas-por-tramo-2027)); el límite de cada tramo es nuestro.
+9. **Faltan** los circuitos nocturnos, la ruta Río Coca – El Labrador y varios alimentadores del sur.
+10. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
+11. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
 
 ---
 

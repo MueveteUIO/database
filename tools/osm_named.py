@@ -111,6 +111,21 @@ def metres(a, b):
 def named(source, wants):
     """(tags, (lat, lon), metres across, day of the last edit) of what [wants]
     says yes to. Shapes may stick out of the box."""
+    points, drawn = shapes_of(source, wants)
+    found = [(t, p, 0, d) for t, p, d in points]
+    for t, lines, d in drawn:
+        if ring := [p for line in lines for p in line]:
+            found.append((t, middle(ring), across(ring), d))
+    return found
+
+
+def outlines(source, wants):
+    """(tags, lines) of the areas [wants] says yes to: each line is one way of
+    the boundary, a list of (lat, lon)."""
+    return [(t, [line for line in lines if len(line) > 1]) for t, lines, _ in shapes_of(source, wants)[1]]
+
+
+def shapes_of(source, wants):
     at = blobs(source)
     read = partial(read_block, wants)
     points, ways, areas, shapes, nodes = [], [], [], {}, {}
@@ -126,9 +141,5 @@ def named(source, wants):
         need = {r for _, refs, _ in ways for r in refs} | {r for refs in shapes.values() for r in refs}
         for *_, n in pool.map(read, [(source, *x, (set(), need)) for x in at], chunksize=8):
             nodes.update(n)
-    found = [(t, p, 0, d) for t, p, d in points]
-    for t, refs, d in ways + [(t, [n for r in refs for n in shapes.get(r, [])], d) for t, refs, d in areas]:
-        ring = [nodes[r] for r in refs if r in nodes]
-        if ring:
-            found.append((t, middle(ring), across(ring), d))
-    return found
+    drawn = [(t, [refs], d) for t, refs, d in ways] + [(t, [shapes.get(r, []) for r in refs], d) for t, refs, d in areas]
+    return points, [(t, [[nodes[r] for r in refs if r in nodes] for refs in lines], d) for t, lines, d in drawn]
