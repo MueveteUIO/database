@@ -113,6 +113,13 @@ mediciones.
 
 De dónde sale cada dato y qué falta verificar: [docs/INVESTIGACION.md](docs/INVESTIGACION.md).
 
+## Lo que corrigen los pasajeros
+
+`live.correction` guarda si el bus para de verdad en un sitio y qué ruta falta, con un voto por
+teléfono y día. No cambia la red sola: `live.stop_votes` junta las paradas con 3 votos o más y
+quien cuida los datos las revisa con las reglas de [docs/FUENTES.md](docs/FUENTES.md). Se borran
+al año.
+
 ## Privacidad
 
 No hay cuentas, teléfonos ni recorridos. `contributor` es un hash con un secreto

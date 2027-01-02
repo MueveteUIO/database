@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(20);
+select plan(27);
 
 create function pg_temp.who(n int) returns bytea language sql
 return sha256(n::text::bytea);
@@ -37,6 +37,8 @@ delete from live.report;
 
 -- As the API
 grant select on l to muevete_api;
+create temp table s as select id from network.stop where active order by ord limit 1;
+grant select on s, l to muevete_api;
 set local role muevete_api;
 select isnt(live.submit_report('demora', -0.2, -78.49, sha256('a')), null, 'saves a report');
 select is(
@@ -56,6 +58,26 @@ select throws_ok($$
 select throws_ok('select contributor from live.report', '42501', null,
   'the API cannot read who reported');
 select throws_ok('delete from network.line', '42501', null, 'nor change the network');
+
+select live.submit_correction('para', pg_temp.who(1), s.id, l.id) from s, l;
+select live.submit_correction('no_para', pg_temp.who(1), s.id, l.id) from s, l;
+select live.submit_correction('falta_ruta', pg_temp.who(1), null, null, '  Solanda   -  La Y ');
+select throws_ok($$ select live.submit_correction('para', sha256('a')) $$,
+  '23514', null, 'a vote needs its stop');
+select throws_ok($$ select live.submit_correction('falta_ruta', sha256('a')) $$,
+  '23514', null, 'a missing route needs its name');
+select throws_ok($$ select live.submit_correction('para', sha256('a'), 'no_such_stop') $$,
+  '23503', null, 'and the stop has to exist');
+select throws_ok($$
+  select live.submit_correction('falta_ruta', sha256('flood'), null, null, 'Ruta ' || n)
+  from generate_series(1, 41) n $$, 'MU002', null, 'flooding corrections is refused');
+select throws_ok('select * from live.correction', '42501', null, 'the API cannot read them');
+reset role;
+select results_eq('select kind, sign from live.correction order by kind',
+  $$ values ('falta_ruta', 'Solanda - La Y'), ('no_para', null) $$,
+  'changing one''s mind is still one vote');
+select is_empty('select * from live.stop_votes', 'and one phone alone says nothing');
+set local role muevete_api;
 
 insert into live.ride
 select l.id, 'lab.pico-am', current_date, 600, 600 + 120 * (n % 3), null, null, sha256(n::text::bytea)

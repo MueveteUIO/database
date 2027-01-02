@@ -104,6 +104,7 @@ CREATE FUNCTION live.purge() RETURNS void
     AS $$
   delete from live.report where expires_at < now() - interval '30 days';
   delete from live.ride where on_day < current_date - 120;
+  delete from live.correction where on_day < current_date - 365;
 $$;
 
 
@@ -125,6 +126,25 @@ CREATE FUNCTION live.reports_near(lat double precision, lng double precision, ra
   order by r.reported_at desc
   limit 300;
 $_$;
+
+
+--
+-- Name: submit_correction(text, bytea, text, text, text); Type: FUNCTION; Schema: live; Owner: -
+--
+
+CREATE FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text DEFAULT NULL::text, p_line text DEFAULT NULL::text, p_sign text DEFAULT NULL::text) RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended(encode(p_contributor, 'hex'), 0));
+  if (select count(*) from live.correction c where c.contributor = p_contributor) >= 40 then
+    raise exception 'too many corrections' using errcode = 'MU002';
+  end if;
+  insert into live.correction (kind, stop_id, line_id, sign, contributor)
+  values (p_kind, p_stop, p_line, regexp_replace(btrim(p_sign), '\s+', ' ', 'g'), p_contributor)
+  on conflict (contributor, stop_id, line_id, sign) do update set kind = excluded.kind;
+end $$;
 
 
 --
@@ -473,6 +493,29 @@ CREATE TABLE live.alert (
 
 
 --
+-- Name: correction; Type: TABLE; Schema: live; Owner: -
+--
+
+CREATE TABLE live.correction (
+    id uuid DEFAULT uuidv7() NOT NULL,
+    kind text NOT NULL,
+    stop_id text,
+    line_id text,
+    sign text,
+    on_day date DEFAULT ((now() AT TIME ZONE 'America/Guayaquil'::text))::date NOT NULL,
+    contributor bytea NOT NULL,
+    CONSTRAINT correction_check CHECK (
+CASE
+    WHEN (kind = 'falta_ruta'::text) THEN ((sign IS NOT NULL) AND (stop_id IS NULL) AND (line_id IS NULL))
+    ELSE ((sign IS NULL) AND (stop_id IS NOT NULL))
+END),
+    CONSTRAINT correction_contributor_check CHECK ((length(contributor) = 32)),
+    CONSTRAINT correction_kind_check CHECK ((kind = ANY (ARRAY['para'::text, 'no_para'::text, 'falta_ruta'::text]))),
+    CONSTRAINT correction_sign_check CHECK (((length(sign) >= 3) AND (length(sign) <= 80)))
+);
+
+
+--
 -- Name: ride; Type: TABLE; Schema: live; Owner: -
 --
 
@@ -546,6 +589,22 @@ CREATE TABLE live.report_kind (
 
 
 --
+-- Name: stop_votes; Type: VIEW; Schema: live; Owner: -
+--
+
+CREATE VIEW live.stop_votes AS
+ SELECT stop_id,
+    line_id,
+    (count(*) FILTER (WHERE (kind = 'para'::text)))::integer AS yes,
+    (count(*) FILTER (WHERE (kind = 'no_para'::text)))::integer AS no,
+    (count(DISTINCT on_day))::integer AS days
+   FROM live.correction
+  WHERE (stop_id IS NOT NULL)
+  GROUP BY stop_id, line_id
+ HAVING (count(*) >= 3);
+
+
+--
 -- Name: mode; Type: TABLE; Schema: network; Owner: -
 --
 
@@ -562,6 +621,22 @@ CREATE TABLE network.mode (
 
 ALTER TABLE ONLY live.alert
     ADD CONSTRAINT alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: correction correction_contributor_stop_id_line_id_sign_key; Type: CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_contributor_stop_id_line_id_sign_key UNIQUE NULLS NOT DISTINCT (contributor, stop_id, line_id, sign);
+
+
+--
+-- Name: correction correction_pkey; Type: CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_pkey PRIMARY KEY (id);
 
 
 --
@@ -644,6 +719,13 @@ CREATE INDEX alert_during_idx ON live.alert USING gist (during);
 
 
 --
+-- Name: correction_day_idx; Type: INDEX; Schema: live; Owner: -
+--
+
+CREATE INDEX correction_day_idx ON live.correction USING btree (on_day);
+
+
+--
 -- Name: report_contributor_idx; Type: INDEX; Schema: live; Owner: -
 --
 
@@ -690,6 +772,22 @@ CREATE INDEX line_stop_stop_idx ON network.line_stop USING btree (stop_id);
 --
 
 CREATE INDEX stop_position_idx ON network.stop USING gist ("position") WHERE active;
+
+
+--
+-- Name: correction correction_line_id_fkey; Type: FK CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_line_id_fkey FOREIGN KEY (line_id) REFERENCES network.line(id);
+
+
+--
+-- Name: correction correction_stop_id_fkey; Type: FK CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_stop_id_fkey FOREIGN KEY (stop_id) REFERENCES network.stop(id);
 
 
 --
@@ -792,6 +890,14 @@ GRANT ALL ON FUNCTION live.purge() TO muevete_api;
 
 REVOKE ALL ON FUNCTION live.reports_near(lat double precision, lng double precision, radius_m integer, at timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION live.reports_near(lat double precision, lng double precision, radius_m integer, at timestamp with time zone) TO muevete_api;
+
+
+--
+-- Name: FUNCTION submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text); Type: ACL; Schema: live; Owner: -
+--
+
+REVOKE ALL ON FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text) FROM PUBLIC;
+GRANT ALL ON FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text) TO muevete_api;
 
 
 --
