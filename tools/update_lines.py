@@ -471,14 +471,14 @@ SCHEDULE = {
 def new_line(n, today):
     kind = n["kind"]
     line = {}
-    if kind == "feeder":
+    if kind == "feeder" or n.get("feeder"):
         op, color, _ = catalog.HUBS[n["hub"]]
         line.update(
             id=f"ali_{slug(n['hub'])}_{slug(n['place'])}", code=n["code"],
-            name=f"Alimentador Estación {n['hub']} – {n['place']}", mode="alimentador", operator=op, color=color,
+            name=f"Alimentador {'' if n['hub'].startswith('Terminal') else 'Estación '}{n['hub']} – {n['place']}", mode="alimentador", operator=op, color=color,
             popularName="Alimentador", badge=n.get("badge") or f"Alimentador {n['place']}",
             sign=f"{n['hub']} – {n['place'].split(' por ')[0]}")
-        kmh, headway = 15, (10, 15)
+        kmh, headway = 15, n.get("headway") or (10, 15)
     elif kind == "valley":
         line.update(
             id=n["id"], code=n["code"], name=f"Interparroquial {n['company']} {n['sign']}", mode="interparroquial",
@@ -511,11 +511,13 @@ def main(source, write):
     today = datetime.date.today().isoformat()
     text = st.DATA.read_text(encoding="utf-8")
     data = json.loads(text)
+    data["lines"] = [l for l in data["lines"] if l["id"] not in catalog.GONE]
     before = {l["id"]: {k: v for k, v in l.items() if k != "sections"} for l in json.loads(text)["lines"]}
     roads = tr.Roads(source)
     stops = Stops(roads, data)
     old = {l["id"]: l for l in data["lines"]}
-    new = [(new_line(n, today), n) for n in catalog.NEW + [dict(r, kind="announced") for r in announced.ROUTES]]
+    new = [(new_line(n, today), n) for n in catalog.NEW + [
+        dict(r, kind="announced") for r in announced.ROUTES + announced.FEEDERS]]
     fresh = {l["id"]: (l, n) for l, n in new}
     assert len(fresh) == len(new)
     for line in data["lines"]:

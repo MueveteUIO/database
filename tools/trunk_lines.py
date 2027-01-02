@@ -64,6 +64,8 @@ HOURS = {
     # out on Saturdays. On weekdays both pass by the same stops.
     "eco_e4": (("05:00", "22:00"), None, ("06:00", "20:00"), (5, 10), GENERAL),
 }
+# The feeders that come less often than the rest, in the operator's list.
+SLOWER = dict.fromkeys(("ali_quitumbe_ciudadela_del_ejercito", "ali_quitumbe_cornejo", "ali_quitumbe_los_condores", "ali_quitumbe_manuelita_saenz"), (10, 20))
 FEEDERS = (("05:00", "22:30"), ("06:00", "21:30"), ("06:00", "20:30"))
 # No table for these two. What the press tells about La Ofelia.
 CORRIDORS = (("05:00", "22:30"), ("06:00", "21:30"), ("06:00", "21:00"))
@@ -182,7 +184,9 @@ def main(write):
         elif l["mode"] == "alimentador":
             l["schedule"] = week(FEEDERS, city=l["operator"] == OPERATOR)
             if l["operator"] == OPERATOR:
-                l["notes"] = retold(l["notes"], "Horario publicado por la operadora; frecuencia aproximada.")
+                l["notes"] = retold(l["notes"], PUBLISHED)
+                if l["id"] in SLOWER:
+                    l["headwayMin"] = dict(zip(("peak", "offPeak"), SLOWER[l["id"]]))
         elif l["mode"] == "corredor":
             l["schedule"] = week(CORRIDORS)
     known = {s["url"] for s in d["meta"]["sources"]}

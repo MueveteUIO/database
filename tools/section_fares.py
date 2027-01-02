@@ -36,14 +36,14 @@ import sys
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
 FROM = "2027-01-01"
 SOURCE = {
-    "name": "Subanexo 1.2 – Resumen de tarifas 2027, subsistema combinado rural (publicado por Primicias)",
-    "url": "https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf",
-    "accessed": "2026-12-23",
+    "name": "Ordenanza 127-2026 en el Registro Oficial – Tarifas del subsistema combinado y rural (10-sep-2026)",
+    "url": "https://lupa.com.ec/wp-content/uploads/2026/11/Ordenanza-No-127-2026.pdf",
+    "accessed": "2027-01-02",
 }
 
 # The annex has Transfloresta at 0,40 up to La Floresta, where it ended. What it
 # charges up to Universidad Central is the company's own notice.
-ANNEX = "anexo 1.2 de la Ordenanza 127-2026, que publicó Primicias"
+ANNEX = "anexo de la Ordenanza 127-2026, en el Registro Oficial 1632"
 TRANSFLORESTA = {
     "name": "aviso de Transfloresta del 1 de enero de 2027",
     "url": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",

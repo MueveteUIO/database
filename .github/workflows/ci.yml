@@ -35,6 +35,7 @@ jobs:
       - run: python3 -m doctest tools/build_sites.py
       - run: python3 -m doctest tools/corners.py
       - run: python3 -m doctest tools/towns.py
+      - run: python3 -I -m doctest tools/trust.py
       - run: scripts/db up
       - run: scripts/db test
       - run: scripts/db schema --check

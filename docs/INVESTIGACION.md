@@ -9,14 +9,15 @@ aproximado o por verificar.
 
 ## 0. Qué cambia el 1 de enero de 2027
 
-Leído en prensa entre el 21 de diciembre de 2026 y el 1 de enero de 2027, no en el texto
-oficial de la Ordenanza Metropolitana 127-2026.
+Leído en prensa entre el 21 de diciembre de 2026 y el 1 de enero de 2027, y cotejado el 2 de
+enero con el texto de la Ordenanza Metropolitana 127-2026 en el
+[Registro Oficial](https://lupa.com.ec/wp-content/uploads/2026/11/Ordenanza-No-127-2026.pdf).
 
 | Tema | Estado |
 | --- | --- |
 | Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**; reducido, 0,20. Aprobado el 8 de septiembre y en vigor desde el 1 de enero. |
 | Rurales y combinados | **Por tramo**, de USD 0,40 a 2,45: suben entre 9 % y 33 %. Lo publicado el 28 de diciembre para el aeropuerto y El Quinche coincide con el anexo que usamos. Ver [§3.1](#31-tarifas-por-tramo-2027). |
-| Buses eléctricos | USD 0,45 en el borrador de julio y en [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/28/pasaje-de-bus-en-quito-subira-a-40-centavos-desde-enero-estas-seran-las-nuevas-tarifas/); los demás medios no lo mencionan. |
+| Buses eléctricos | **0,45 es legal**, pero solo en unidades de baja emisión que la Secretaría de Movilidad haya calificado antes con un informe técnico (art. 3245). Nadie ha publicado cuáles son: la app cobra 0,40 y no lo promete. |
 | Discapacidad | Desaparece la tarifa de 0,10 y se paga la mitad: **0,20**. En la Corte Constitucional desde septiembre. |
 | Cómo lo cuentan los pasajeros | El mismo 1 de enero preguntaban quién aprobó cobrar más de 0,40. Son los tramos del anexo; la app enlaza la tabla y dice a quién llamar. |
 | Universitarios | Pagan completo. El alcalde anunció el 29 de diciembre una ordenanza de descuento para fines de enero: primero Metro, Trolebús y Ecovía, y después los buses. No dijo cuánto ni desde cuándo, y falta que la apruebe el Concejo ([El Comercio](https://www.elcomercio.com/actualidad/quito/pabel-munoz-anuncia-propuesta-reducir-pasaje-universitarios-quito/)). |
@@ -168,16 +169,23 @@ Límites:
 
 ### Qué líneas entran
 
-Entra una línea si alguien editó su relación en los últimos dos años, si la prensa
-confirma que circula, o si un barrio no tiene otra. Todas las nuevas quedan con
-`verified: false`, y la app las muestra como «dato aproximado»: un mapa no es una
-visita.
+Entra una línea si la respaldan fuentes que juntas suman lo suficiente: cuánto vale cada una
+está en [FUENTES.md](FUENTES.md). El 2 de enero de 2027 hay 91 líneas confirmadas, 125
+respaldadas y 20 débiles, que la app señala.
+
+La [lista de la operadora](https://pasajeros.quito.gob.ec/?page_id=4510) (enero de 2025) tiene 48
+alimentadores con sus calles, su horario y su intervalo. Con ella entraron 18 líneas nuevas o
+que salían de otra estación, y salieron cuatro que ya no opera: Guamaní – Morán Valverde,
+Morán Valverde – Camal Metropolitano, Morán Valverde – San Martín y Río Coca – Carcelén.
+Falta una, San Juan de Turubamba, porque la lista no dice por qué calles va.
+
+La [lista de la Secretaría de Movilidad](https://web.archive.org/web/20211022033233/https://secretariademovilidad.quito.gob.ec/index.php/intracantonal-urbano)
+(octubre de 2021) tiene las rutas de 47 operadoras urbanas. Casi todas las de la app están ahí.
 
 Lo que dice la prensa:
 
 - Los alimentadores son 48 rutas, unas 1.148 paradas y 303 buses, a USD 0,35
   ([Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/quito/buses-alimentadores-suman-28-millones-viajes-quito-125894/)).
-  No encontramos la lista oficial.
 - El Labrador reemplazó a La Y como terminal norte del Trolebús. De ahí salen
   Carcelén, Cisne Zabala, Llano Grande, Kennedy-Edén, Comité del Pueblo y Laureles
   ([Quito Informa](https://quitoinforma.quito.gob.ec/2025/09/26/trolebus-y-alimentadores-modifican-temporalmente-su-operacion-en-el-el-labrador-por-obras-en-la-av-galo-plaza/)).
@@ -253,9 +261,14 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
   encontramos una fuente que diga por dónde pasa.
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
-- Visitar las líneas: solo 17 de 219 tienen `verified: true`, y ninguna por visita.
-- Varios alimentadores del sur y la ruta Río Coca – El Labrador, que en 2025 salía cada
-  14 minutos.
+- Visitar las líneas: ninguna está confirmada por una visita.
+- Rutas de la lista municipal de 2021 que nadie ha mapeado: La Bota – El Ejido, La Cruz –
+  Zabala – Río Coca, Collas – La Y, La Tola – La Y, Bonanza – La Y, Llano Grande – Buenos Aires,
+  Alborada de la Paz – La Y, Divino Niño – La Y, Troje – La Marín, Paulo VI – Cima de la
+  Libertad, Cima – Santa Lucía – Granados, Carapungo – Río Coca – Naciones Unidas,
+  La Ofelia – Carapungo, La Ofelia – Carcelén Alto, Kartódromo – Rumicucho.
+- La R1: el alcalde dijo en octubre de 2025 que una ruta Chillogallo – Estadio Olímpico ahora
+  termina en La Magdalena. Parece ella, y el mapa no lo sabe. La ficha lo advierte.
 - Doce rutas que el Municipio nombró en octubre de 2025 sin decir por qué calles van ni
   quién las opera: Roldós – Metro La Carolina, Roldós – El Labrador, Bella Aurora – Edén –
   San Pablo, Tiwintza – Carcelén, San José Obrero – Mena del Hierro – La Y, Rancho San
@@ -269,8 +282,8 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
   La nota no dice de qué operadora es. Guápulo tiene mientras tanto la 021.
 - Cada cuánto pasa de verdad un bus de barrio. Para casi todos usamos 8 minutos en hora
   pico y 15 el resto. En abril de 2026 varios pasajeros de la 069 contaban esperas de 30
-  a 45 ([Semgyllfor](https://www.tiktok.com/@semgyllfor/video/7633348880414870802)), y la
-  app ya dice de 20 a 35.
+  a 45 ([Semgyllfor](https://www.tiktok.com/@semgyllfor/video/7633348880414870802)). Son
+  comentarios: la app advierte que puede tardar más, sin dar una cifra como buena.
 - Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
   dejamos la E1R con el horario general.
 - Si la E1 ya volvió a su ruta: en agosto se suspendió «cerca de un mes» por las obras
@@ -292,7 +305,7 @@ Los feriados tienen su propia regla, más abajo.
 | Ecovía E1 | 05:00–21:45 | 06:00–21:00 | no sale | 3 / 5 min |
 | Ecovía E2 | 05:00–21:45 | 06:00–21:00 | no sale | 3 / 5 min |
 | Ecovía E3 | 05:00–21:00 | 06:00–21:00 | 06:00–20:00 | 3 / 5 min |
-| Alimentadores | 05:00–22:30 | 06:00–21:30 | 06:00–20:30 | aproximada |
+| Alimentadores | 05:00–22:30 | 06:00–21:30 | 06:00–20:30 | 9 a 20 min, según la línea |
 
 - Las horas del Trolebús son de diciembre de 2026
   ([El Comercio](https://www.elcomercio.com/actualidad/quito/trolebus-suma-35-millones-viajes-2026/));
@@ -444,9 +457,12 @@ Las dos líneas de **El Girón** (Av. 12 de Octubre / Patria) tienen paradas a m
 
 En los buses a los valles y a las parroquias se paga según dónde se sube y dónde se
 baja. Los precios son los del
-[Subanexo 1.2](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf), que publicó
-Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
-pero no lo hemos cotejado con el Registro Oficial.
+[anexo de la Ordenanza 127-2026](https://lupa.com.ec/wp-content/uploads/2026/11/Ordenanza-No-127-2026.pdf),
+en el Registro Oficial, Edición Especial 1632. El 2 de enero de 2027 cotejamos con él, uno por
+uno, los precios que habíamos tomado de la propuesta que publicó Primicias: coinciden.
+
+- **La 247, San Juan – San Roque**, es un «servicio especial» de madrugada. La app la ofrecía
+  todo el día.
 
 - **55 líneas** tienen `sections`: 48 de las 53 interparroquiales y siete urbanas
   (098, 099, 207, 208, 245, 247 y 248). Las escribe `tools/section_fares.py`.
@@ -689,7 +705,7 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 6. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
 7. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
 8. **Tarifas interparroquiales**: hasta el 31-dic-2026, ≈ 0,50 sin fuente oficial. Desde 2027 salen de un anexo publicado por la prensa ([§3.1](#31-tarifas-por-tramo-2027)); el límite de cada tramo es nuestro.
-9. **Faltan** los circuitos nocturnos, la ruta Río Coca – El Labrador y varios alimentadores del sur.
+9. **Faltan** los circuitos nocturnos y las rutas de [Qué falta](#qué-falta).
 10. **Ecovía E1 "Las Universidades"**: la confirmamos sólo con OSM (relación 12110365). Hay que verificar en campo que opera en 2026 y su frecuencia.
 11. **Campos extra** en `lines[]`: `notes` y `lengthKm`, que no estaban en el contrato original; el *loader* debe ignorarlos si no los usa. `fares[]` incluye `integratesWith`, según lo pedido por el agente core.
 

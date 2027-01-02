@@ -33,8 +33,7 @@ SOUTH = ("https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-impleme
          "la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/")
 QUITUMBE = "https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-ae91-4e6d-b527-104300bdcdb3/content"
 # The fare annex of the ordinance: it lists, in order, the places each bus goes by.
-ANNEX = ("https://www.primicias.ec/uploads/files/2026/09/09/"
-         "Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf")
+ANNEX = "https://lupa.com.ec/wp-content/uploads/2026/11/Ordenanza-No-127-2026.pdf"
 # The city's own map of each bus to Los Chillos, with its fleet and interval.
 CHILLOS_MAPS = ("https://www7.quito.gob.ec/mdmq_ordenanzas/comisiones%20del%20concejo/Movilidad/2017/2017-09-05/"
                 "1.%20Rutas%20y%20frecuencias/rutas%20y%20frecuencias/Anexo%20II.%20Valle%20de%20los%20Chillos%20(1).pdf")
@@ -45,13 +44,15 @@ CONDORVALL_HOURS = "https://www.tiktok.com/@condorvall.s.a/photo/763623712978136
 CONDORVALL = "https://repositorio.puce.edu.ec/bitstreams/e1729ab5-e390-4366-9ed7-a49cfc8761f6/download"
 SAN_FRANCISCO = ("https://www.metroecuador.com.ec/noticias/2025/07/07/"
                  "cuales-son-las-rutas-de-buses-de-conexion-directa-del-valle-de-los-chillos-con-el-metro-de-quito/")
-SEMGYLLFOR = "https://www.tiktok.com/@semgyllfor/video/7633348880414870802"
 AMAGUANA = "http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html"
 TRANSFLORESTA = {
     "hours": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
     "start": "https://www.eluniverso.com/noticias/ecuador/quito-ruta-cumbaya-universidad-central-nota/",
 }
 SOURCES = [
+    {"name": "Pasajeros de Quito – Circuitos, alimentadores y rutas de integración (18-nov-2026)", "url": "https://pasajeros.quito.gob.ec/?p=18212"},
+    {"name": "Pasajeros de Quito – Sistema de alimentadores: líneas, calles, horario e intervalo (23-ene-2025)",
+     "url": "https://pasajeros.quito.gob.ec/?page_id=4510"},
     {"name": "El Universo – La ruta de Cumbayá se extiende hasta la Universidad Central (7-ene-2024)", "url": TRANSFLORESTA["start"]},
     {"name": "Tumbaco Informado – Horario, paradas y tarifas de la ruta Cumbayá – U. Central (ene-2024 a ene-2027)",
      "url": TRANSFLORESTA["hours"]},
@@ -67,7 +68,6 @@ SOURCES = [
     {"name": "Cóndorvall – Rutas, paradas y horarios (sin fecha; PUCE)", "url": CONDORVALL},
     {"name": "Cóndorvall – Horarios de servicio (may-2026)", "url": CONDORVALL_HOURS},
     {"name": "Metro Ecuador – Buses del Valle de los Chillos al Metro San Francisco (7-jul-2025)", "url": SAN_FRANCISCO},
-    {"name": "Semgyllfor – Comentarios de pasajeros sobre la espera (abr-2026)", "url": SEMGYLLFOR},
 ]
 
 SCHEDULED = "Frecuencia programada en 2017 por el Municipio; el horario es una estimación."
@@ -85,17 +85,22 @@ HOURS = {
     "inter_libvalle_giron_conocoto": (("05:00", "22:30"), ("06:00", "21:00"), ("06:00", "21:00"), (10, 10), COMPANY),
     # Every 2.7 minutes in 2017, with 44 buses.
     "inter_vingala_giron": (("05:00", "22:00"), ("05:30", "21:00"), ("06:00", "20:00"), (3, 6), SCHEDULED),
-    # Nobody publishes how often it comes. Several riders told the company they
-    # wait 30 to 45 minutes: better to warn than to promise a bus every eight.
-    "bus_semgyllfor_069": (("05:30", "22:00"), ("06:00", "21:00"), ("06:30", "20:30"), (20, 35),
-                           "El horario es aproximado. Frecuencia según varios pasajeros, que en abril de 2026 contaban"
-                           " esperas de 30 a 45 minutos."),
+    # Riders complain of waits of 30 to 45 minutes. Comments do not set a figure
+    # here (trust.py), but they do deserve a warning.
+    "bus_semgyllfor_069": (("05:30", "22:00"), ("06:00", "21:00"), ("06:30", "20:30"), (10, 20),
+                           "Horario y frecuencia aproximados. Algunos pasajeros cuentan esperas más largas."),
+    # The ordinance lists it as a special service before dawn and gives no hours.
+    "bus_san_juan_de_calderon_247": (("03:00", "06:00"), ("03:00", "06:00"), ("03:00", "06:00"), (30, 30),
+                                     "Servicio especial de madrugada, según la ordenanza de 2026. No publica las horas:"
+                                     " estas son una estimación."),
     "inter_transfloresta": (("05:40", "22:00"), ("05:44", "20:30"), ("06:00", "20:00"), (10, 20), POSTED),
 }
 
 # Names people look for and the map does not say: El Girón is the Salesiana, next
 # to the Católica and the Politécnica.
 RENAMED = {
+    "ali_q12_chillogallo": dict(code="RE12"), "ali_q22_cumbaya": dict(code="RC22"), "ali_q17_giron": dict(code="MV45"),
+    "ali_carapungo_eloyalfaro": dict(code="RC27"),
     "inter_vingala_giron": dict(name="Interparroquial Vingala U. Católica – ESPE – Selva Alegre (Los Chillos)",
                                 badge="Vingala", sign="U. Católica – ESPE – Selva Alegre", avgSpeedKmh=27),
 }
@@ -103,6 +108,12 @@ RENAMED = {
 # Lines that go on after the last street somebody mapped: the places that
 # follow, what to say about them, and the names that no longer fit.
 BEYOND = {
+    "ali_rio_coca_comite_del_pueblo": (
+        [(-0.11200, -78.46200, "La Bota")],
+        "Del Comité del Pueblo a La Bota va por las calles más probables.",
+        dict(name="Alimentador Estación Río Coca – Comité del Pueblo – La Bota",
+             sign="Río Coca – Comité del Pueblo – La Bota", badge="Alimentador La Bota"),
+    ),
     # Yanahuaico, the centre of Amaguaña.
     "inter_libvalle_marin_cuarteles": (
         [(-0.36606, -78.49251, "Yanahuaico"), (-0.37176, -78.50250), (-0.37560, -78.50600, "Parque de Amaguaña")],
@@ -173,7 +184,7 @@ LA_ARGELIA = (-0.28100, -78.51645, "La Argelia")
 BUSTAMANTE = (-0.28910, -78.52370)
 GUAJALO = (-0.28782, -78.53780, "Guajaló")
 CHILLOGALLO = (-0.27922, -78.55856, "Chillogallo")
-CARCELEN = (-0.09488, -78.47284, "Terminal Carcelén")
+CARCELEN = (-0.09980, -78.46990, "Terminal Carcelén")
 RIO_COCA = (-0.16200, -78.47080, "Terminal Río Coca")
 EL_INCA = (-0.15410, -78.47120, "Av. El Inca")
 NACIONES_UNIDAS = (-0.17510, -78.48900, "Av. Naciones Unidas y 10 de Agosto")
@@ -345,4 +356,92 @@ ROUTES = [
          hours=(("06:00", "18:00"), None, None), headway=(10, 30), kmh=20, source=SOUTH,
          notes=f"{DRAWN.format('el Municipio')} Horario de lunes a viernes publicado por el Municipio;"
                " no dice si sale los fines de semana."),
+]
+
+# The feeders the operator lists on its own page (FEEDER_TOOL, edited in January
+# 2025) and nobody has mapped, or is mapped from a station they left. It names
+# the streets and places each goes by, in order.
+FEEDER_TOOL = "https://pasajeros.quito.gob.ec/?page_id=4510"
+LABRADOR = (-0.15462, -78.48687, "El Labrador")
+RECREO = (-0.25248, -78.52141, "El Recreo")
+GUAMANI = (-0.33878, -78.54911, "Guamaní")
+MAGDALENA = (-0.23793, -78.52536, "La Magdalena")
+CAPULI = (-0.29912, -78.54192, "Capulí")
+INTERCHANGE = (-0.09612, -78.46851)
+LA_COCHA = (-0.31865, -78.52921)
+ON_LIST = "La operadora la tiene en su lista de alimentadores. "
+DRAWN_FEEDER = ON_LIST + "El recorrido une las calles que nombra, y sus paradas son aproximadas."
+
+
+def listed_feeder(hub, place, code, places, headway=(10, 15), badge=None, notes=DRAWN_FEEDER):
+    return dict(feeder=True, hub=hub, place=place, code=code, badge=badge, places=places, headway=headway,
+                hours=(("05:00", "22:00"), ("06:00", "21:00"), ("06:00", "20:00")), source=FEEDER_TOOL, notes=notes)
+
+
+# The operator names it in its notices, without its streets.
+NOTICE = "https://pasajeros.quito.gob.ec/?p=18212"
+FEEDERS = [
+    dict(listed_feeder("Río Coca", "El Labrador", "INT", [RIO_COCA, LABRADOR], (14, 14), badge="Integración Río Coca Labrador",
+                       notes="La operadora la nombra en sus avisos, sin decir por qué calles va: el recorrido es el más probable."),
+         source=NOTICE),
+    listed_feeder("Quitumbe", "Manuelita Sáenz", "QT54",
+                  [QUITUMBE_TERMINAL, (-0.30403, -78.55916, "Emilio Uzcátegui"), (-0.30522, -78.56065), (-0.30810, -78.56058, "La Ecuatoriana"),
+                   (-0.31047, -78.56421, "La Ecuatoriana"), (-0.31032, -78.56560), (-0.31411, -78.56965, "Calle 3"),
+                   (-0.32195, -78.57162, "S52A"), (-0.32418, -78.57760, "Manuelita Sáenz")], (10, 20)),
+    listed_feeder("El Labrador", "Terminal Carcelén", "NO2",
+                  [LABRADOR, (-0.12890, -78.48190), INTERCHANGE, CARCELEN], badge="Alimentador Terminal Carcelén"),
+    listed_feeder("El Labrador", "El Cisne – Zabala", "NO44",
+                  [LABRADOR, INTERCHANGE, (-0.08938, -78.42836), (-0.08251, -78.41827, "Leonidas Puebla"), (-0.07437, -78.42195, "Francisco Albornoz"),
+                   (-0.07433, -78.41654, "Amalia Uriguen"), (-0.08076, -78.41198, "De los Arrieros"), (-0.07622, -78.40961, "De los Quindes")],
+                  badge="Alimentador Cisne Zabala"),
+    listed_feeder("El Labrador", "Llano Grande", "NO46",
+                  [LABRADOR, INTERCHANGE, (-0.10330, -78.44760), (-0.11713, -78.43407), (-0.11368, -78.43070, "Calixto Muzo")]),
+    listed_feeder("El Recreo", "Argelia", "RE26",
+                  [RECREO, (-0.25972, -78.52460, "Teodoro Gómez de la Torre"), (-0.26676, -78.52826, "Luis Urdaneta"), (-0.27064, -78.52848, "Saraguro"), (-0.27695, -78.52852, "Sigsipamba"),
+                   (-0.27552, -78.52546, "Calceta"), (-0.27600, -78.52306, "Copal"), (-0.27959, -78.52371, "Caluma"), (-0.28546, -78.52523, "El Ángel")]),
+    listed_feeder("La Magdalena", "Chilibulo – Paraíso", "R8",
+                  [MAGDALENA, (-0.23770, -78.52712), (-0.23958, -78.52656), (-0.24075, -78.53062, "Puruhá"),
+                   (-0.24219, -78.53685, "José Egusquiza"), (-0.24150, -78.54103, "Cipriano Fuentes"), (-0.23890, -78.54070, "Luciano Coral"), (-0.23412, -78.54167, "El Paraíso"),
+                   (-0.23187, -78.53876, "Yacupugro")], badge="Alimentador Chilibulo"),
+    listed_feeder("La Magdalena", "Forestal", "MG16",
+                  [MAGDALENA, (-0.24008, -78.52256), (-0.24630, -78.51770), (-0.24808, -78.51787, "Gualberto Pérez"), (-0.25195, -78.51661, "Francisco Hall"),
+                   (-0.25496, -78.51336, "John Harman"), (-0.25242, -78.51147, "Gualaceo"), (-0.25359, -78.50777, "Muisne"), (-0.25124, -78.50898),
+                   (-0.25052, -78.50765, "Chicán"), (-0.25488, -78.50439, "Pompeya"), (-0.25381, -78.50272, "San Patricio")]),
+    listed_feeder("Río Coca", "Llano Chico", "RC29",
+                  [RIO_COCA, (-0.15440, -78.47700, "Av. 6 de Diciembre y Av. El Inca"), (-0.15410, -78.47120, "Av. El Inca"), (-0.14850, -78.46670, "De los Nogales"),
+                   (-0.13680, -78.46000), (-0.13000, -78.44910, "Tobías Reinoso"), (-0.13040, -78.44450, "17 de Septiembre"),
+                   (-0.12790, -78.44200, "Llano Chico")]),
+    listed_feeder("Guamaní", "Paquisha", "GI66",
+                  [GUAMANI, (-0.33992, -78.54965, "Matilde Álvarez"), (-0.34335, -78.56425, "Juan XXIII"),
+                   (-0.34270, -78.56938, "Camposanto Metropolitano")]),
+    listed_feeder("Guamaní", "El Porvenir", "GI07",
+                  [GUAMANI, (-0.34918, -78.54934, "Petroecuador"), (-0.35085, -78.55054, "El Porvenir"), (-0.34595, -78.56021, "El Porvenir")],
+                  (10, 20)),
+    listed_feeder("Guamaní", "Venecia", "GI65",
+                  [GUAMANI, (-0.33837, -78.54583, "Unidad Educativa Navarra"), (-0.33953, -78.53755, "Terranova"),
+                   (-0.33798, -78.53271, "Venecia")], (10, 20)),
+    listed_feeder("Guamaní", "Cutuglagua", "GI67",
+                  [GUAMANI, (-0.34918, -78.54934, "Petroecuador"), (-0.36518, -78.54937, "Cutuglagua"),
+                   (-0.36834, -78.54963, "Colegio Nacional Cutuglagua")], (10, 20)),
+    listed_feeder("Guamaní", "La Joya", "GI58",
+                  [GUAMANI, (-0.34918, -78.54934, "Petroecuador"), (-0.36518, -78.54937, "Cutuglagua"),
+                   (-0.36834, -78.54963, "Colegio Nacional Cutuglagua"), (-0.37725, -78.55238, "La Joya")], (10, 20)),
+    listed_feeder("Guamaní", "Ciudadela Lozada", "GI68",
+                  [GUAMANI, (-0.33407, -78.55310, "Escuela Julio Moreno"), (-0.33300, -78.55682, "Portal de Alcalá"),
+                   (-0.33100, -78.56126, "Pablo Lozada"), (-0.32634, -78.56033), (-0.32393, -78.56003, "San Francisco Esmeralda")],
+                  (10, 20)),
+    listed_feeder("Capulí", "La Cocha", "CP57",
+                  [on(6423258, 6422876, (-0.29912, -78.54192), LA_COCHA)], (10, 12),
+                  notes=ON_LIST + "Las calles son las del mapa."),
+    listed_feeder("Terminal Carcelén", "Colinas del Valle", "CA48",
+                  [CARCELEN, INTERCHANGE, (-0.10293, -78.45362, "Padre Luis Vaccari"), (-0.08615, -78.44074),
+                   (-0.07538, -78.43627, "San José de Morán")], (9, 12)),
+    listed_feeder("Terminal Carcelén", "San Juan de Calderón", "CA50",
+                  [CARCELEN, INTERCHANGE, (-0.08938, -78.42836, "Plaza Coral"), (-0.06688, -78.41889, "Bellavista"),
+                   (-0.06404, -78.42983, "San Juan de Calderón")], (9, 12), badge="Alimentador Alborada Bellavista"),
+    listed_feeder("Terminal Carcelén", "Oyacoto", "CA52",
+                  [CARCELEN, INTERCHANGE, (-0.10064, -78.40826, "Peaje"), (-0.10764, -78.39602, "Oyacoto")], (9, 12)),
+    listed_feeder("Terminal Carcelén", "Cabuyal", "CA53",
+                  [CARCELEN, INTERCHANGE, (-0.09070, -78.42615, "Av. Cacha"), (-0.08900, -78.42781, "Plaza Coral"),
+                   (-0.09203, -78.41071, "Cabuyal")], (9, 12)),
 ]
