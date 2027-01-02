@@ -40,6 +40,8 @@ CHILLOS_MAPS = ("https://www7.quito.gob.ec/mdmq_ordenanzas/comisiones%20del%20co
                 "1.%20Rutas%20y%20frecuencias/rutas%20y%20frecuencias/Anexo%20II.%20Valle%20de%20los%20Chillos%20(1).pdf")
 # The map of stops of Rumiñahui, the ANT and Quito.
 RUMINAHUI = "https://www.scribd.com/document/377136111/1-Parada-Final"
+# The notice has no days: the weekend is an estimate.
+CONDORVALL_HOURS = "https://www.tiktok.com/@condorvall.s.a/photo/7636237129781366037"
 CONDORVALL = "https://repositorio.puce.edu.ec/bitstreams/e1729ab5-e390-4366-9ed7-a49cfc8761f6/download"
 SAN_FRANCISCO = ("https://www.metroecuador.com.ec/noticias/2025/07/07/"
                  "cuales-son-las-rutas-de-buses-de-conexion-directa-del-valle-de-los-chillos-con-el-metro-de-quito/")
@@ -63,6 +65,7 @@ SOURCES = [
     {"name": "Municipio de Rumiñahui, ANT y Municipio de Quito – Rutas Rumiñahui – Quito – Rumiñahui (sin fecha)",
      "url": RUMINAHUI},
     {"name": "Cóndorvall – Rutas, paradas y horarios (sin fecha; PUCE)", "url": CONDORVALL},
+    {"name": "Cóndorvall – Horarios de servicio (may-2026)", "url": CONDORVALL_HOURS},
     {"name": "Metro Ecuador – Buses del Valle de los Chillos al Metro San Francisco (7-jul-2025)", "url": SAN_FRANCISCO},
     {"name": "Semgyllfor – Comentarios de pasajeros sobre la espera (abr-2026)", "url": SEMGYLLFOR},
 ]
@@ -236,26 +239,25 @@ def san_francisco(id, code, company, badge, sign, operator, places, every, kmh):
               " conductor que llega hasta allá. Nadie ha mapeado esa parte y sus paradas son aproximadas.")
 
 
-CENTRAL_FARE = (" La tarifa la fija la ANT: en 2019 eran $0.50 de la Universidad Central a Sangolquí; pregunta la de hoy"
-                " antes de subir.")
-CENTRAL_HOURS = ("05:30", "22:00"), ("05:30", "21:00"), ("06:00", "20:00")
+CENTRAL_HOURS = ("05:00", "21:00"), ("05:30", "21:00"), ("06:00", "20:00")
+CENTRAL_SAID = ("El horario es el del aviso de la compañía de mayo de 2026: sale del valle desde las 5:00 y vuelve hasta"
+                " las 21:00. El del fin de semana y la frecuencia son una estimación.")
 ESTIMATED = ("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")
 
 ROUTES = [
     chillos("inter_condorvall_albornoz", "CV-ALB", "Cóndorvall", "Cóndorvall Albornoz", "U. Central – ESPE – Albornoz",
             [*CENTRAL_ESPE, (-0.33751, -78.43794, "Juan de Salinas"), (-0.34022, -78.43416),
              (-0.34972, -78.43711, "Iglesia Albornoz")],
-            CENTRAL_HOURS, (10, 15), "De lunes a viernes, el horario que publicó la compañía, sin fecha; el horario del fin"
-            f" de semana y la frecuencia son una estimación.{CENTRAL_FARE}", source=RUMINAHUI, kmh=25),
+            CENTRAL_HOURS, (10, 15), CENTRAL_SAID, source=RUMINAHUI, kmh=25),
     chillos("inter_condorvall_fajardo", "CV-FAJ", "Cóndorvall", "Cóndorvall Fajardo", "U. Central – ESPE – Fajardo",
             [*CENTRAL_ESPE, *TO_FAJARDO],
-            CENTRAL_HOURS, (10, 15), "De lunes a viernes, el horario que publicó la compañía, sin fecha; el horario del fin"
-            f" de semana y la frecuencia son una estimación.{CENTRAL_FARE}", source=RUMINAHUI, kmh=25),
+            CENTRAL_HOURS, (10, 15), CENTRAL_SAID, source=RUMINAHUI, kmh=25),
     chillos("inter_condorvall_tubos", "CV-TUB", "Cóndorvall", "Cóndorvall Los Tubos",
             "La Marín – San Rafael – Inchalillo – Los Tubos",
             [MARIN_TRIANGULO, *ENRIQUEZ, *GANGOTENA, (-0.36690, -78.43786), (-0.40399, -78.43173, "Los Tubos")],
-            (("05:30", "20:00"), ("05:30", "20:00"), ("06:00", "19:00")), (12, 15),
-            "El horario es el que publicó la compañía, sin fecha; la frecuencia, la programada en 2017."),
+            (("05:00", "20:00"), ("05:30", "20:00"), ("06:00", "19:00")), (12, 15),
+            "El horario es el del aviso de la compañía de mayo de 2026; el del fin de semana es una estimación, y la"
+            " frecuencia, la programada en 2017."),
     chillos("inter_los_chillos_cotogchoa", "LCH-COT", "Los Chillos", "Los Chillos Cotogchoa",
             "La Marín – La Loma – Conocoto – Sangolquí – Cotogchoa",
             [*LOMA, (-0.28724, -78.48596), (-0.29158, -78.48465), *ILALO, *ENRIQUEZ, (-0.33751, -78.43794, "Juan de Salinas"),

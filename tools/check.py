@@ -147,7 +147,7 @@ def sections(l):
                     bad.append(f"{k}: {s['points'][i]} – {s['points'][j]} cambia según el sentido")
                 if i < j and m[i][j] < max(m[i][j - 1], m[i + 1][j]):
                     bad.append(f"{k}: {s['points'][i]} – {s['points'][j]} cuesta menos que un tramo suyo")
-    if not bad and not all(0.4 <= f <= 2.5 and 0.4 * f <= r <= 0.51 * f
+    if not bad and not all(0.4 <= f <= 2.5 and 0.4 * f <= r <= f / 2 + 0.0051
                            for a, b in zip(s["full"], s["reduced"]) for f, r in zip(a, b)):
         bad.append("un precio fuera de rango")
     return [f"{l['id']}: tarifa por tramo: {b}" for b in bad]

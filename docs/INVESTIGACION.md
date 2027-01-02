@@ -45,6 +45,9 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
   y pide la placa y el número de habilitación. La Secretaría de Movilidad recibe los de
   cobros en tramites.smovilidad@quito.gob.ec y por el código QR de cada bus
   ([Expreso](https://www.expreso.ec/quito/te-cobraron-pasaje-valle-chillos-asi-puedes-denunciar-quito-293167.html), ago-2026).
+  Los de las compañías que cruzan a otro cantón van a la ANT, en dircontroltecnico@ant.gob.ec,
+  con el boleto, la placa y el número de disco
+  ([Expreso](https://www.expreso.ec/tramites-y-servicios/cobros-excesivos-buses-asi-puedes-denunciar-reclamar-tarifa-oficial-291595.html), ago-2026).
 - **Lo que viene**: el Municipio reorganizará cinco rutas de Cumbayá y Tumbaco a Río Coca,
   sin fecha ([La Hora](https://www.lahora.com.ec/quito/buses-cumbaya-tumbaco-esperas-hasta-dos-horas-al-transportarse-por-la-guayasamin-o-la-simon-bolivar-20260713-0048.html), jul-2026).
 
@@ -225,9 +228,10 @@ que alguien mapeó junto a la avenida.
 con el nombre que le da el mapa («El Girón»), y nadie la encontraba: ahora dice
 «U. Católica – ESPE – Selva Alegre». El Municipio le programó en 2017 un bus cada 2,7
 minutos con 44 unidades; la app decía cada 10 a 20. Las dos cruzan a otro cantón, y su
-tarifa la fija la ANT: en 2019 era de 0,50 de la Universidad Central a Sangolquí
-([tabla](https://www.mit.gob.ec/wp-content/uploads/downloads/2019/10/ant_tarifas-inter-e-intraprovincial-OCTUBRE-2019.pdf)).
-No encontramos la de 2027.
+tarifa la fija la ANT: 0,72 de la universidad a Sangolquí ([§3.1](#los-que-cruzan-a-otro-cantón)).
+El horario de Cóndorvall sale de
+[su aviso de mayo de 2026](https://www.tiktok.com/@condorvall.s.a/photo/7636237129781366037):
+desde las 5:00 en el valle, último regreso a las 21:00 y en La Marín de 5:00 a 20:00.
 
 Los planos de 2017 son imágenes. Los pusimos sobre el mapa con 37 puntos de Vingala, que
 sí está mapeada: el error mediano es de 22 m y el mayor, de 64.
@@ -250,8 +254,11 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
 - Visitar las líneas: solo 17 de 219 tienen `verified: true`, y ninguna por visita.
-- Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
-  2025 salía cada 14 minutos.
+- Varios alimentadores del sur y la ruta Río Coca – El Labrador, que en 2025 salía cada
+  14 minutos.
+- Los nocturnos. Google Maps enseña una «E10» de la Ecovía a las 2:00, cada 30 minutos,
+  y ninguna fuente oficial la confirma: los horarios publicados terminan a las 22:00. No
+  la ponemos, para no dejar a nadie esperando de madrugada un bus que quizá no exista.
 - Desde diciembre de 2025 una línea que va a San Pablo llega a Guápulo, cada 15 minutos
   ([Quito Informa](https://www.quitoinforma.gob.ec/2025/12/02/guapulo-ya-tiene-conexion-con-el-metro-y-ecovia-extension-de-ruta-de-transporte-acerca-a-mas-de-4-700-vecinos/)).
   La nota no dice de qué operadora es. Guápulo tiene mientras tanto la 021.
@@ -436,7 +443,7 @@ baja. Los precios son los del
 Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
 pero no lo hemos cotejado con el Registro Oficial.
 
-- **43 líneas** tienen `sections`: 36 de las 53 interparroquiales y siete urbanas
+- **55 líneas** tienen `sections`: 48 de las 53 interparroquiales y siete urbanas
   (098, 099, 207, 208, 245, 247 y 248). Las escribe `tools/section_fares.py`.
 - **Cotejado el 1 de enero de 2027** con los cuadros que circulan entre los pasajeros:
   coinciden los de Los Chillos (237, 260, 261 y 262) y los del valle de Tumbaco.
@@ -457,11 +464,36 @@ pero no lo hemos cotejado con el Registro Oficial.
 - **Tres tramos salen dos veces con precios distintos.** Río Coca–Pifo (0,90 y 0,85) y
   Tumbaco–Aeropuerto (1,85 y 1,50): tomamos el más alto. Tumbaco–Puembo (1,15 y 0,60):
   0,60, el que encaja con los tramos vecinos.
-- **Sin dato**, siguen «por confirmar»: Vingala, Cóndorvall, las dos de Los Chillos por
-  La Loma y la de Tambillo (llegan a otro cantón), San Juan de Conocoto, Cocotog, las dos de Kinara, las cuatro de Marco Polo, Los Chillos y La
-  Hospitalaria.
+- **Sin dato**, siguen «por confirmar»: San Juan de Conocoto, Cocotog, las dos de Kinara y
+  La Hospitalaria.
 - **247**: el anexo la describe como un servicio de madrugada. Falta confirmar si todo el
   día cuesta lo mismo.
+
+#### Los que cruzan a otro cantón
+
+Cóndorvall, Vingala, Marco Polo, Los Chillos y Amaguaña van de Quito a Rumiñahui o a
+Mejía. No siguen la ordenanza de Quito sino a la ANT, que subió un 25 % sus tarifas desde
+el 1 de agosto de 2026. Los precios de sus doce líneas salen del anexo 1 de la Resolución
+020-DIR-2026-ANT, en el [Registro Oficial 359](https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzk2M2NlYTctYjY5OC00MjBiLTg1ZmYtZTc5MmNmNDc5ZGI5LnBkZiJ9) (desde la pág. 33). Hasta
+la versión 2027.1.3 la app les ponía 0,50 a todas.
+
+| Desde | San Rafael | Sangolquí | Más allá |
+| --- | --- | --- | --- |
+| La Marín, por la autopista | 0,58 | 0,65 | Inchalillo y Selva Alegre 0,72, San Fernando 0,79, Loreto y Los Tubos 0,86 |
+| La Marín, por La Loma | 0,65 | 0,72 | Cotogchoa y Fajardo 0,79 |
+| Universidad Central | 0,65 | 0,72 | Chaupitena 0,86 |
+| Universidad Católica | 0,65 | 0,72 | San Fernando 0,86 |
+| Quitumbe | 0,86 | 1,01 | |
+
+- **Un viaje corto sobre la autopista** no está en el anexo. La app pone 0,43, el menor del
+  valle: en agosto cobraban 0,44 del puente 2 o de Conocoto a La Marín
+  ([Primicias](https://www.primicias.ec/quito/alza-pasaje-buses-quito-loschillos-ant-municipio-usuarios-129449/)).
+  Los pasajeros lo discuten, porque ese viaje no sale de Quito; la ANT no respondió.
+- **Quien sube en un puente** hacia el valle paga en la app como desde La Marín o la
+  universidad. Puede que le cobren menos.
+- **Libertadores del Valle, Termas Turis y Expresantisana** sí dependen del Municipio y
+  siguen en el anexo 1.2. Por eso cuestan menos en los mismos tramos.
+- **Chaupitena** está junto a la entrada a Fajardo: tomamos su precio para Fajardo.
 
 ---
 

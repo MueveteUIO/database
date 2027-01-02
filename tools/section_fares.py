@@ -1,12 +1,13 @@
-"""Prices the lines that charge by section, from 1 January 2027.
+"""Prices the lines that charge by section.
 
     python -I tools/section_fares.py [--write]
 
 A bus to the valleys or the rural parishes costs more the further it goes. The
-prices are the ones in annex 1.2 of the ordinance (SOURCE), which gives them
-between places ("Marín - Conocoto 0,45"), not between stops. So every stop takes
-the place it is at, or the one the bus reached last, and a ride costs what the
-annex says between the place where it starts and the place where it ends.
+prices are the ones in annex 1.2 of the ordinance (SOURCE), or the national
+agency's (ANT) for the buses that leave the district. Both give them between
+places ("Marín - Conocoto 0,45"), not between stops. So every stop takes the
+place it is at, or the one the bus reached last, and a ride costs what the annex
+says between the place where it starts and the place where it ends.
 
 Each priced line gets `sections`:
 
@@ -47,6 +48,18 @@ TRANSFLORESTA = {
     "name": "aviso de Transfloresta del 1 de enero de 2027",
     "url": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
 }
+
+# The buses between Quito and Rumiñahui or Mejía leave the district, so the
+# national agency sets their price, not the ordinance: 25 % more since August.
+# It only lists rides from the ends. Who boards along the highway pays here as
+# from the end: the annex gives no other price.
+ANT = {
+    "name": "anexo 1 de la Resolución 020-DIR-2026-ANT, en el Registro Oficial 359",
+    "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzk2M2NlYTctYjY5OC00MjBiLTg1ZmYtZTc5MmNmNDc5ZGI5LnBkZiJ9",
+    "accessed": "2027-01-02",
+    "from": "2026-08-01",
+}
+VALLEY = {"source": ANT, "min": "43/22"}  # the lowest it lists in the valley
 
 # The airport ladder is the same from Río Coca and from Quitumbe.
 AIRPORT = {
@@ -155,6 +168,31 @@ TABLES = {
              "Carapungo": "Av. El Inca 50, Río Coca 55, Naciones Unidas 60", "Puente de Gualo": "Naciones Unidas 50"},
     "Transfloresta": {"source": TRANSFLORESTA, "points": "Universidad Central, La Floresta y Guápulo, Cumbayá",
                       "Universidad Central": "Cumbayá 45"},
+    "ANT Vingala": {**VALLEY, "points": "Universidad Católica, San Rafael, Sangolquí, San Fernando",
+                    "Universidad Católica": "San Rafael 65, Sangolquí 72, San Fernando 86"},
+    # It calls the end of this line Chaupitena, beside the entrance to Fajardo.
+    "ANT Universidad Central": {**VALLEY, "points": "Universidad Central, San Rafael, Sangolquí, Fajardo",
+                                "Universidad Central": "San Rafael 65, Sangolquí 72, Fajardo 86"},
+    "ANT Los Tubos": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Inchalillo, Los Tubos",
+                      "La Marín": "San Rafael 58, Sangolquí 65, Inchalillo 72, Los Tubos 86"},
+    "ANT Loreto": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Selva Alegre, Loreto",
+                   "La Marín": "San Rafael 58, Sangolquí 65, Selva Alegre 72, Loreto 86"},
+    "ANT San Fernando": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Selva Alegre, San Fernando",
+                         "La Marín": "San Rafael 58, Sangolquí 65, Selva Alegre 72, San Fernando 79/40"},
+    "ANT La Loma": {**VALLEY, "points": "La Marín, Conocoto, San Rafael, Sangolquí, Fajardo o Cotogchoa",
+                    "La Marín": "San Rafael 65, Sangolquí 72, Fajardo o Cotogchoa 79/40",
+                    "Conocoto": "San Rafael 43/22, Sangolquí 50"},
+    "ANT Quitumbe": {**VALLEY, "splits": True, "points": "Quitumbe, Conocoto, San Rafael, Sangolquí",
+                     "Quitumbe": "San Rafael 86, Sangolquí 101", "Conocoto": "San Rafael 43/22, Sangolquí 50"},
+    # La Marín to Amaguaña stays in the district: it is the one of table 242.
+    "ANT Tambillo": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Amaguaña, Uyumbicho, Tambillo",
+                     "La Marín": "San Rafael 58, Sangolquí 65, Amaguaña 80, Uyumbicho 86, Tambillo 93/47",
+                     "San Rafael": "Amaguaña 50, Uyumbicho 65, Tambillo 72",
+                     "Sangolquí": "Amaguaña 43/22, Uyumbicho 50, Tambillo 58",
+                     "Amaguaña": "Uyumbicho 43/22, Tambillo 43/22"},
+    "ANT Cusubamba": {**VALLEY, "splits": True, "points": "Sangolquí, La Concepción, Píntag, Itulcachi, Pifo, Yaruquí, Checa, El Quinche, Cusubamba",
+                      "Sangolquí": "La Concepción 50, Píntag 58, Itulcachi 93/47, Pifo 101, Yaruquí 129/65, Checa 129/65, El Quinche 180, Cusubamba 216",
+                      "Yaruquí": "Cusubamba 50"},
     "40": {"points": "Todo el recorrido"},
     "45": {"min": 45, "points": "Todo el recorrido"},
 }
@@ -202,6 +240,18 @@ LINES = {
     "inter_bolivar_san_juan_nnuu": ("NNUU", [0, 5, 7, 10, 13, 17]),
     "inter_transfloresta": ("Transfloresta", [0, 7, 17]),
     "inter_sotranor_chiviqui": ("40", [0]),
+    "inter_vingala_giron": ("ANT Vingala", [0, 22, 29, 47]),
+    "inter_condorvall_albornoz": ("ANT Universidad Central", [0, 23, 30]),
+    "inter_condorvall_fajardo": ("ANT Universidad Central", [0, 23, 30, 37]),
+    "inter_condorvall_tubos": ("ANT Los Tubos", [0, 17, 21, 28, 30]),
+    "inter_marco_polo_loreto": ("ANT Loreto", [0, 17, 21, 28, 34]),
+    "inter_marco_polo_jatumpungo": ("ANT San Fernando", [0, 17, 21, 28, 38]),
+    "inter_marco_polo_san_fernando": ("ANT San Fernando", [0, 17, 21, 28, 38]),
+    "inter_marco_polo_cusubamba": ("ANT Cusubamba", [0, 6, 13, 14, 15, 24, 29, 38, 59]),
+    "inter_los_chillos_quitumbe": ("ANT Quitumbe", [0, 17, 21, 22]),
+    "inter_los_chillos_cotogchoa": ("ANT La Loma", [0, 7, 11, 13, 22], {"Fajardo o Cotogchoa": "Cotogchoa"}),
+    "inter_los_chillos_fajardo": ("ANT La Loma", [0, 7, 11, 13, 19], {"Fajardo o Cotogchoa": "Fajardo"}),
+    "inter_amaguana_tambillo": ("ANT Tambillo", [0, 17, 23, 29, 31, 32]),
     "inter_sotranor_rumihuayco": ("40", [0]),
     "inter_sotranor_arenal": ("40", [0]),
     "inter_sotranor_santa_ines": ("40", [0]),
@@ -209,12 +259,8 @@ LINES = {
 }
 # Rural lines the annex says nothing about: their price stays "por confirmar".
 UNLISTED = {
-    "inter_vingala_giron", "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
-    "inter_marco_polo_loreto", "inter_marco_polo_jatumpungo", "inter_marco_polo_san_fernando",
-    "inter_marco_polo_cusubamba", "inter_los_chillos_quitumbe", "inter_argelia_hospitalaria",
-    "inter_condorvall_albornoz", "inter_condorvall_fajardo", "inter_condorvall_tubos",
-    "inter_los_chillos_cotogchoa", "inter_los_chillos_fajardo", "inter_amaguana_tambillo",
-    "inter_libvalle_san_francisco",
+    "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
+    "inter_argelia_hospitalaria", "inter_libvalle_san_francisco",
 }
 
 
@@ -228,15 +274,20 @@ def listed(name):
             continue
         for cell in row.split(", "):
             b, price = cell.rsplit(" ", 1)
-            full, _, half = price.partition("/")
-            out[a, b] = out[b, a] = int(full), int(half or int(full) // 2)
+            out[a, b] = out[b, a] = cents(price)
     return out
+
+
+def cents(price):
+    """'90/42' -> (90, 42); without the second, half: '45' -> (45, 22)"""
+    full, _, half = str(price).partition("/")
+    return int(full), int(half or int(full) // 2)
 
 
 def matrix(name):
     """The points of a table and its two price matrices, in cents."""
     points, known = TABLES[name]["points"].split(", "), listed(name)
-    least = TABLES[name].get("min", 40)
+    least = cents(TABLES[name].get("min", 40))
     strange = {p for pair in known for p in pair} - set(points)
     if strange and "like" not in TABLES[name]:
         raise SystemExit(f"{name}: {sorted(strange)} no está entre sus puntos")
@@ -248,12 +299,12 @@ def matrix(name):
         far = [price(k, j)[0] - price(k, i)[0] for k in range(i) if price(k, j) and price(k, i)]
         far += [price(i, k)[0] - price(j, k)[0] for k in range(j + 1, n) if price(i, k) and price(j, k)]
         longer = [price(a, b)[0] for a in range(i + 1) for b in range(j, n) if price(a, b)]
-        return [(c, c // 2) for c in (min([c, *longer]) for c in far)]
-    cells = [[(least, least // 2)] * n for _ in range(n)]
+        return [cents(min([c, *longer])) for c in far]
+    cells = [[least] * n for _ in range(n)]
     for wide in range(1, n):
         for i in range(n - wide):
             j = i + wide
-            inside = [(least, least // 2)] + [cells[a][b] for a in range(i, j + 1) for b in range(a, j + 1) if b - a < wide]
+            inside = [least] + [cells[a][b] for a in range(i, j + 1) for b in range(a, j + 1) if b - a < wide]
             cells[i][j] = cells[j][i] = known.get((points[i], points[j])) or max(inside + saved(i, j))
     return points, [[c[0] for c in row] for row in cells], [[c[1] for c in row] for row in cells]
 
@@ -290,7 +341,7 @@ def sections(line, stops):
         raise SystemExit(f"{line['id']}: sus puntos no caben en sus paradas")
     zone = zones(starts, len(line["stopIds"]))
     out = {
-        "validFrom": FROM, "source": own["url"] if own else SOURCE["url"], "sourceName": own["name"] if own else ANNEX,
+        "validFrom": own.get("from", FROM) if own else FROM, "source": own["url"] if own else SOURCE["url"], "sourceName": own["name"] if own else ANNEX,
         "points": [(names[0] if names else {}).get(p, p) for p in points[:n]],
         "stops": zone,
     }
@@ -323,8 +374,9 @@ def main(write):
                 first = [f"{s['points'][z]}: {stops[ids[s[way].index(z)]]['name']}" for z in dict.fromkeys(s[way])]
                 print("   ", "→" if way == "stops" else "←", " | ".join(first))
     sources = d["meta"]["sources"]
-    if SOURCE["url"] not in {s["url"] for s in sources}:
-        sources.append(SOURCE)
+    for s in (SOURCE, {k: ANT[k] for k in ("name", "url", "accessed")}):
+        if s["url"] not in {x["url"] for x in sources}:
+            sources.append(s)
     if write:
         DATA.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 
