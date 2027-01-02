@@ -621,6 +621,12 @@ def work(roads, stops, line, go, ret, hub, moved, today):
     if further:
         go, ret = beyond(roads, go, further[0], False), beyond(roads, ret, further[0], True)
         line.update(further[2])
+    before = announced.BEFORE.get(line["id"])
+    if before:
+        inward, outward, *further = before
+        ret, go = beyond(roads, ret, inward, False), beyond(roads, go, outward, True)
+        line.update(further[1])
+        further = [None, further[0]]
     if hub:
         far = st.dist(ends(go)[alone], hub["xy"])
         if far > 250:

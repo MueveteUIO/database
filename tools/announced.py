@@ -32,8 +32,18 @@ LLOA = "https://www.quitoinforma.gob.ec/2025/10/20/nueva-ruta-de-trasporte-conec
 SOUTH = ("https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-"
          "la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/")
 QUITUMBE = "https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-ae91-4e6d-b527-104300bdcdb3/content"
+# The fare annex of the ordinance: it lists, in order, the places each bus goes by.
+ANNEX = ("https://www.primicias.ec/uploads/files/2026/09/09/"
+         "Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf")
 AMAGUANA = "http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html"
+TRANSFLORESTA = {
+    "hours": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
+    "start": "https://www.eluniverso.com/noticias/ecuador/quito-ruta-cumbaya-universidad-central-nota/",
+}
 SOURCES = [
+    {"name": "El Universo – La ruta de Cumbayá se extiende hasta la Universidad Central (7-ene-2024)", "url": TRANSFLORESTA["start"]},
+    {"name": "Tumbaco Informado – Horario, paradas y tarifas de la ruta Cumbayá – U. Central (ene-2024 a ene-2027)",
+     "url": TRANSFLORESTA["hours"]},
     {"name": "Libertadores del Valle – Rutas, horarios y frecuencias", "url": LIBERTADORES},
     {"name": "Verdad y Punto – Recorrido de Libertadores del Valle hasta Amaguaña", "url": AMAGUANA},
     {"name": "Cooperativa Marco Polo – Rutas y horarios (dic-2026)", "url": MARCO_POLO},
@@ -45,12 +55,15 @@ SOURCES = [
 WEEK = "weekday", "saturday", "sunday"
 COMPANY = "Horario y frecuencia publicados por la compañía."
 
+POSTED = "Horario publicado en enero de 2024; la frecuencia es aproximada."
+
 # Hours of lines that OpenStreetMap does draw: weekday, Saturday, Sunday and
 # holidays; minutes between buses at rush hour and the rest of the day.
 HOURS = {
     "inter_libvalle_marin_cuarteles": (("04:45", "22:30"), ("05:30", "22:00"), ("05:30", "22:00"), (8, 10), COMPANY),
     "inter_libvalle_san_pedro": (("05:00", "21:30"), ("05:16", "21:30"), ("05:16", "21:30"), (10, 12), COMPANY),
     "inter_libvalle_giron_conocoto": (("05:00", "22:30"), ("06:00", "21:00"), ("06:00", "21:00"), (10, 10), COMPANY),
+    "inter_transfloresta": (("05:40", "22:00"), ("05:44", "20:30"), ("06:00", "20:00"), (10, 20), POSTED),
 }
 
 # Lines that go on after the last street somebody mapped: the places that
@@ -62,6 +75,28 @@ BEYOND = {
         "Desde Los Cuarteles hasta Amaguaña nadie ha mapeado el recorrido: va por las calles más probables.",
         dict(name="Interparroquial Libertadores del Valle La Marín – La Salle – Los Cuarteles – Amaguaña",
              badge="Libertadores Amaguaña", sign="La Marín – Los Cuarteles – Amaguaña"),
+    ),
+}
+
+# Lines that start before the first street somebody mapped: the places on the
+# way in, the places on the way out (both from the mapped end outwards), and
+# the same as above.
+BEFORE = {
+    # Since January 2024 it does not turn round at La Floresta. In by 12 de
+    # Octubre, Veintimilla, Amazonas, Patria and 10 de Agosto; out by Marchena
+    # and Veintimilla, which only run that way.
+    "inter_transfloresta": (
+        [(-0.20659, -78.48810), (-0.20801, -78.49028), (-0.20548, -78.49199), (-0.20253, -78.49400),
+         (-0.20776, -78.49707), (-0.20650, -78.49951), (-0.20223, -78.50130), (-0.19770, -78.50220),
+         (-0.19810, -78.50840, "Colegio Juan Montalvo")],
+        [(-0.20851, -78.48573), (-0.20796, -78.49021), (-0.20557, -78.49192), (-0.20253, -78.49400),
+         (-0.20072, -78.49702), (-0.19963, -78.49897, "Mercado Santa Clara"), (-0.19868, -78.50047),
+         (-0.19770, -78.50220), (-0.19810, -78.50840, "Colegio Juan Montalvo")],
+        "Entre La Floresta y la Universidad Central nadie ha mapeado el recorrido: va por las calles que se anunciaron."
+        " Desde el 7 de septiembre de 2026 no para en la entrada al parque de Cumbayá, sino en el semáforo cercano a la"
+        " antigua estación del tren, de forma provisional.",
+        dict(name="Interparroquial Transfloresta Universidad Central – La Floresta – Cumbayá",
+             sign="Universidad Central – Cumbayá"),
     ),
 }
 
@@ -87,7 +122,53 @@ def marco_polo(id, badge, sign, code, places, hours, headway, said):
         notes=f"{DRAWN.format('la cooperativa')} {said}")
 
 
+# Avenida Simón Bolívar, from north to south.
+GUALO = (-0.12610, -78.44800, "Puente de Gualo")
+ZAMBIZA = (-0.14755, -78.44880, "Zámbiza")
+NAYON = (-0.16400, -78.44800, "Nayón")
+HORMIGONERA = (-0.18930, -78.45440, "Hormigonera, Av. Interoceánica")
+RUTA_VIVA = (-0.20270, -78.45800, "Ruta Viva")
+CHILLOS = (-0.23540, -78.47110, "Intercambiador Autopista Rumiñahui")
+PUENGASI = (-0.24255, -78.49720, "Loma de Puengasí")
+FORESTAL = (-0.25470, -78.50385, "La Forestal")
+LA_ARGELIA = (-0.28100, -78.51645, "La Argelia")
+BUSTAMANTE = (-0.28910, -78.52370)
+GUAJALO = (-0.28782, -78.53780, "Guajaló")
+CHILLOGALLO = (-0.27922, -78.55856, "Chillogallo")
+CARCELEN = (-0.09488, -78.47284, "Terminal Carcelén")
+RIO_COCA = (-0.16200, -78.47080, "Terminal Río Coca")
+EL_INCA = (-0.15410, -78.47120, "Av. El Inca")
+NACIONES_UNIDAS = (-0.17510, -78.48900, "Av. Naciones Unidas y 10 de Agosto")
+# From there to Cumbayá as the buses from Río Coca go.
+DOWN_TO_CUMBAYA = on(6270676, 6289212, (-0.19080, -78.45560), (-0.20030, -78.43360))
+CARAPUNGO = (-0.10871, -78.45519, "Carapungo")
+QUITUMBE_TERMINAL = (-0.29541, -78.55560, "Terminal Quitumbe")
+
+
+def bolivar(id, code, badge, sign, places):
+    return dict(
+        id=id, code=code, company="Simón Bolívar", operator="Operadora por confirmar", badge=badge, sign=sign,
+        places=places, hours=(("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")), headway=(15, 25), kmh=32,
+        source=ANNEX, notes=f"{DRAWN.format('el Municipio en su tabla de tarifas')}"
+                            " El horario y la frecuencia son una estimación.")
+
+
 ROUTES = [
+    bolivar("inter_bolivar_carapungo_quitumbe", "SB01", "Simón Bolívar Quitumbe", "Carapungo – Simón Bolívar – Quitumbe",
+            [CARAPUNGO, GUALO, ZAMBIZA, NAYON, HORMIGONERA, RUTA_VIVA, CHILLOS, PUENGASI, FORESTAL, LA_ARGELIA, BUSTAMANTE, GUAJALO,
+             (-0.28540, -78.54300, "Quicentro Sur"), QUITUMBE_TERMINAL]),
+    bolivar("inter_bolivar_carapungo_cumbaya", "SB02-N", "Simón Bolívar Cumbayá", "Carapungo – Simón Bolívar – Cumbayá",
+            [CARAPUNGO, GUALO, ZAMBIZA, NAYON, HORMIGONERA, DOWN_TO_CUMBAYA]),
+    bolivar("inter_bolivar_chillogallo_cumbaya", "SB02-S", "Simón Bolívar Chillogallo", "Chillogallo – Simón Bolívar – Cumbayá",
+            [CHILLOGALLO, GUAJALO, BUSTAMANTE, LA_ARGELIA, FORESTAL, PUENGASI, CHILLOS, RUTA_VIVA, DOWN_TO_CUMBAYA]),
+    bolivar("inter_bolivar_terminales", "QUI-CAR", "Simón Bolívar Terminales",
+            "Terminal Quitumbe – Simón Bolívar – Terminal Carcelén",
+            [QUITUMBE_TERMINAL, GUAJALO, BUSTAMANTE, LA_ARGELIA, FORESTAL, PUENGASI, CHILLOS, RUTA_VIVA, HORMIGONERA, NAYON, ZAMBIZA, GUALO,
+             CARCELEN]),
+    bolivar("inter_bolivar_san_juan_nnuu", "SJ-NNUU", "Simón Bolívar Naciones Unidas",
+            "San Juan de Calderón – Simón Bolívar – Naciones Unidas",
+            [on(6433415, 6433451, (-0.06385, -78.43172), (-0.10871, -78.45519)), GUALO, ZAMBIZA,
+             EL_INCA, RIO_COCA, NACIONES_UNIDAS]),
     marco_polo("inter_marco_polo_loreto", "Marco Polo Loreto", "La Marín – Sangolquí – Loreto", "MP-A",
                [COLIBRI_SALINAS, (-0.35500, -78.41700), (-0.38790, -78.40810, "Loreto")],
                (("04:50", "19:10"), ("05:00", "19:10"), ("06:00", "19:00")), (8, 10),

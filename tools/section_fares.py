@@ -10,7 +10,7 @@ annex says between the place where it starts and the place where it ends.
 
 Each priced line gets `sections`:
 
-    validFrom, source
+    validFrom, source, sourceName
     points             the places, in the order of `stopIds`
     stops, returnStops the place of each entry of `stopIds` / `returnStopIds`
     full, reduced      dollars between two places, both ways: full[from][to]
@@ -19,6 +19,9 @@ Two rules fill what the annex leaves open:
 
 - A ride it does not list costs the minimum of its route, and never less than a
   shorter ride inside it that is listed.
+  Some tables (`splits`) do not give the other rides the minimum: there it also
+  costs no less than what splitting a listed ride would save. Chillogallo to
+  Cumbayá is 1,20 and to La Forestal 0,40, so from there to Cumbayá it is 0,80.
 - Where it lists a ride twice with two prices, the one that fits its neighbours
   wins, and if both fit, the higher: better to carry too much than too little.
 
@@ -35,6 +38,14 @@ SOURCE = {
     "name": "Subanexo 1.2 – Resumen de tarifas 2027, subsistema combinado rural (publicado por Primicias)",
     "url": "https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf",
     "accessed": "2026-12-23",
+}
+
+# The annex has Transfloresta at 0,40 up to La Floresta, where it ended. What it
+# charges up to Universidad Central is the company's own notice.
+ANNEX = "anexo 1.2 de la Ordenanza 127-2026, que publicó Primicias"
+TRANSFLORESTA = {
+    "name": "aviso de Transfloresta del 1 de enero de 2027",
+    "url": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
 }
 
 # The airport ladder is the same from Río Coca and from Quitumbe.
@@ -118,6 +129,32 @@ TABLES = {
     "098": {"points": "Luz y Vida, Paradas intermedias, El Jardín", "Luz y Vida": "El Jardín 70"},
     "Lloa": {"points": "Quitumbe, La Mena 2, El Cinto, Lloa",
              "Lloa": "Quitumbe 65/32, La Mena 2 50, El Cinto 40", "Quitumbe": "La Mena 2 40"},
+    "24": {"points": "Babilonia, Morán, Paradas intermedias, El Ejido", "Babilonia": "El Ejido 75", "Morán": "El Ejido 50"},
+    "61": {"splits": True, "points": "Caspigasi, San Antonio, Pomasqui, Pusuquí, El Condado, Miraflores",
+           "Miraflores": "El Condado 40, Pusuquí 40, Pomasqui 50, San Antonio 60, Caspigasi 70"},
+    "Panecillo": {"splits": True, "points": "Panecillo, El Condado, Pusuquí, Pomasqui, San Antonio, Caspigasi",
+                  "Panecillo": "El Condado 40, Pusuquí 40, Pomasqui 50, San Antonio 50, Caspigasi 60"},
+    # On Simón Bolívar the annex only prices the rides from one end of each
+    # line. The ones from Quitumbe come from the lines that share the avenue:
+    # Terminal Quitumbe – Terminal Carcelén and, for the nearer ones, Chillogallo.
+    "SB01": {"splits": True, "points": "Carapungo, Nayón, Av. Interoceánica, Ruta Viva, Autopista Rumiñahui, Loma de Puengasí, La Forestal, Guajaló, Quicentro Sur, Quitumbe",
+             "Carapungo": "Nayón 40, Av. Interoceánica 40, Ruta Viva 60, Autopista Rumiñahui 80, Loma de Puengasí 90, La Forestal 95, Guajaló 125, Quicentro Sur 130, Quitumbe 140",
+             "Quitumbe": "Guajaló 40, La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Av. Interoceánica 80"},
+    "SB02 Carapungo": {"points": "Carapungo, Gualo, Zámbiza, Nayón, Av. Interoceánica, Cumbayá",
+                       "Cumbayá": "Carapungo 60, Zámbiza 45, Nayón 40, Av. Interoceánica 40"},
+    "SB02 Chillogallo": {"splits": True, "points": "Chillogallo, Guajaló, La Forestal, Loma de Puengasí, Autopista Rumiñahui, Ruta Viva, Cumbayá",
+                         "Chillogallo": "La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Cumbayá 120",
+                         "Guajaló": "Cumbayá 110", "Loma de Puengasí": "Autopista Rumiñahui 40",
+                         "Autopista Rumiñahui": "Ruta Viva 40", "Ruta Viva": "Cumbayá 40"},
+    "Terminales": {"splits": True, "points": "Terminal Quitumbe, Guajaló, La Forestal, Loma de Puengasí, Autopista Rumiñahui, Ruta Viva, Av. Interoceánica, Gualo, Terminal Carcelén",
+                   "Terminal Quitumbe": "Guajaló 40, La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Av. Interoceánica 80, Gualo 110, Terminal Carcelén 150",
+                   # As to Carapungo.
+                   "Terminal Carcelén": "Av. Interoceánica 40, Ruta Viva 60, Autopista Rumiñahui 80, Loma de Puengasí 90, La Forestal 95, Guajaló 125"},
+    "NNUU": {"points": "San Juan, Carapungo, Puente de Gualo, Av. El Inca, Río Coca, Naciones Unidas",
+             "San Juan": "Carapungo 40, Puente de Gualo 45, Av. El Inca 55, Río Coca 60, Naciones Unidas 70",
+             "Carapungo": "Av. El Inca 50, Río Coca 55, Naciones Unidas 60", "Puente de Gualo": "Naciones Unidas 50"},
+    "Transfloresta": {"source": TRANSFLORESTA, "points": "Universidad Central, La Floresta y Guápulo, Cumbayá",
+                      "Universidad Central": "Cumbayá 45"},
     "40": {"points": "Todo el recorrido"},
     "45": {"min": 45, "points": "Todo el recorrido"},
 }
@@ -152,7 +189,15 @@ LINES = {
     "bus_san_juan_de_calderon_245": ("245", [0, 1, 16]),
     "bus_san_juan_de_calderon_247": ("247", [0, 2, 33]),
     "bus_transporsel_098": ("098", [0, 1, 22]),
-    "inter_transfloresta": ("40", [0]),
+    "bus_transporsel_099": ("24", [0, 1, 4, 24], {"Babilonia": "San Juan y Babilonia"}),
+    "bus_transhemisfericos_207": ("61", [0, 1, 12, 17, 21, 24], {"Caspigasi": "Pululahua y Caspigasi"}),
+    "bus_transhemisfericos_208": ("Panecillo", [0, 14, 18, 22, 27, 38], {"Caspigasi": "Pululahua y Caspigasi"}),
+    "inter_bolivar_carapungo_quitumbe": ("SB01", [0, 5, 8, 10, 11, 15, 17, 23, 25, 28]),
+    "inter_bolivar_carapungo_cumbaya": ("SB02 Carapungo", [0, 2, 4, 5, 8, 13]),
+    "inter_bolivar_chillogallo_cumbaya": ("SB02 Chillogallo", [0, 6, 14, 16, 21, 22, 31]),
+    "inter_bolivar_terminales": ("Terminales", [0, 3, 11, 13, 18, 19, 22, 28, 30]),
+    "inter_bolivar_san_juan_nnuu": ("NNUU", [0, 5, 7, 10, 13, 17]),
+    "inter_transfloresta": ("Transfloresta", [0, 7, 17]),
     "inter_sotranor_chiviqui": ("40", [0]),
     "inter_sotranor_rumihuayco": ("40", [0]),
     "inter_sotranor_arenal": ("40", [0]),
@@ -173,7 +218,7 @@ def listed(name):
     if "like" in table:
         out.update(listed(table["like"]))
     for a, row in table.items():
-        if a in ("points", "min", "like"):
+        if a in ("points", "min", "like", "source", "splits"):
             continue
         for cell in row.split(", "):
             b, price = cell.rsplit(" ", 1)
@@ -190,12 +235,20 @@ def matrix(name):
     if strange and "like" not in TABLES[name]:
         raise SystemExit(f"{name}: {sorted(strange)} no está entre sus puntos")
     n = len(points)
+    price = lambda a, b: known.get((points[a], points[b]))
+    def saved(i, j):
+        if not TABLES[name].get("splits"):
+            return []
+        far = [price(k, j)[0] - price(k, i)[0] for k in range(i) if price(k, j) and price(k, i)]
+        far += [price(i, k)[0] - price(j, k)[0] for k in range(j + 1, n) if price(i, k) and price(j, k)]
+        longer = [price(a, b)[0] for a in range(i + 1) for b in range(j, n) if price(a, b)]
+        return [(c, c // 2) for c in (min([c, *longer]) for c in far)]
     cells = [[(least, least // 2)] * n for _ in range(n)]
     for wide in range(1, n):
         for i in range(n - wide):
             j = i + wide
             inside = [(least, least // 2)] + [cells[a][b] for a in range(i, j + 1) for b in range(a, j + 1) if b - a < wide]
-            cells[i][j] = cells[j][i] = known.get((points[i], points[j])) or max(inside)
+            cells[i][j] = cells[j][i] = known.get((points[i], points[j])) or max(inside + saved(i, j))
     return points, [[c[0] for c in row] for row in cells], [[c[1] for c in row] for row in cells]
 
 
@@ -224,13 +277,14 @@ def way_back(out, back, zone):
 
 def sections(line, stops):
     table, starts, *names = LINES[line["id"]]
+    own = TABLES[table].get("source")
     points, full, half = matrix(table)
     n = len(starts)  # a shorter line of the same table
     if starts != sorted(set(starts)) or starts[0] != 0 or n > len(points) or starts[-1] >= len(line["stopIds"]):
         raise SystemExit(f"{line['id']}: sus puntos no caben en sus paradas")
     zone = zones(starts, len(line["stopIds"]))
     out = {
-        "validFrom": FROM, "source": SOURCE["url"],
+        "validFrom": FROM, "source": own["url"] if own else SOURCE["url"], "sourceName": own["name"] if own else ANNEX,
         "points": [(names[0] if names else {}).get(p, p) for p in points[:n]],
         "stops": zone,
     }
