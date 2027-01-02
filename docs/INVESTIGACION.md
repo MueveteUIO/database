@@ -18,8 +18,9 @@ oficial de la Ordenanza Metropolitana 127-2026.
 | Rurales y combinados | **Por tramo**, de USD 0,40 a 2,45: suben entre 9 % y 33 %. Lo publicado el 28 de diciembre para el aeropuerto y El Quinche coincide con el anexo que usamos. Ver [§3.1](#31-tarifas-por-tramo-2027). |
 | Buses eléctricos | USD 0,45 en el borrador de julio y en [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/28/pasaje-de-bus-en-quito-subira-a-40-centavos-desde-enero-estas-seran-las-nuevas-tarifas/); los demás medios no lo mencionan. |
 | Discapacidad | Desaparece la tarifa de 0,10 y se paga la mitad: **0,20**. En la Corte Constitucional desde septiembre. |
+| Cómo lo cuentan los pasajeros | El mismo 1 de enero preguntaban quién aprobó cobrar más de 0,40. Son los tramos del anexo; la app enlaza la tabla y dice a quién llamar. |
 | Universitarios | Pagan completo. La Alcaldía anunció para fines de enero un proyecto de descuento. |
-| Metro | Sin cifra para 2027. El pasaje integrado de 0,60 con el Trole o la Ecovía no se cobra todavía; lo prevén para el segundo semestre. |
+| Metro | Sigue en **0,45**, según la prensa del 1 de enero. El pasaje integrado de 0,60 con el Trole o la Ecovía no se cobra todavía; lo prevén para el segundo semestre. |
 | Contratos | Los de más de 3.000 buses vencen ese día; el Municipio anunció una prórroga de un año. |
 | GPS de flota (SAE) e información al usuario (SIU) | 2.896 buses ya se conectan al centro de monitoreo, que los ve solo el Municipio. Anuncian para marzo o abril una aplicación con horarios y rutas. No hay GTFS ni GPS público. |
 
@@ -34,10 +35,23 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 [Primicias, rurales](https://www.primicias.ec/quito/pasaje-alza-tarifa-buses-parroquias-rurales-municipio-132212/),
 [Ecuador Chequea, discapacidad](https://ecuadorchequea.com/pasaje-personas-con-discapacidad-pagaran-doble-2027-verificacion-cierto-movilidad-quito/).
 
+### Otras aplicaciones y dónde reclamar
+
+- **[BuSmarT](https://busmart.ec/pasajeros)** muestra buses en vivo en Quito, en Google
+  Play. Da diez consultas y luego las cobra (15 por USD 0,99, o 4,99 al mes). No dice qué
+  líneas cubre, de dónde sale la posición ni ofrece datos abiertos.
+- **Reclamos**: la AMT recibe los de los buses en el 1800 268 268
+  ([El Comercio](https://www.elcomercio.com/actualidad/quito/quito-opciones-denunciar-malostratos-transportepublica/)),
+  y pide la placa y el número de habilitación. La Secretaría de Movilidad recibe los de
+  cobros en tramites.smovilidad@quito.gob.ec y por el código QR de cada bus
+  ([Expreso](https://www.expreso.ec/quito/te-cobraron-pasaje-valle-chillos-asi-puedes-denunciar-quito-293167.html), ago-2026).
+- **Lo que viene**: el Municipio reorganizará cinco rutas de Cumbayá y Tumbaco a Río Coca,
+  sin fecha ([La Hora](https://www.lahora.com.ec/quito/buses-cumbaya-tumbaco-esperas-hasta-dos-horas-al-transportarse-por-la-guayasamin-o-la-simon-bolivar-20260713-0048.html), jul-2026).
+
 ## La red vigente
 
-Rehecha el 27 de diciembre de 2026: **205 líneas y 2.059 paradas**, 3.379 km de
-recorridos. Son 107 buses urbanos, 47 alimentadores, 39 interparroquiales,
+Rehecha el 1 de enero de 2027: **210 líneas y 2.070 paradas**, 3.535 km de
+recorridos. Son 107 buses urbanos, 47 alimentadores, 44 interparroquiales,
 4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
 
 ### De dónde sale
@@ -170,8 +184,8 @@ Al probar viajes al azar, siete de cada cien no tenían ruta a plena luz del dí
 siempre por lo mismo: no había ninguna parada a 2,5 km. Lloa, Amaguaña, el camino de Pifo
 a Sangolquí y medio Sangolquí tienen bus, pero OpenStreetMap no lo dibuja.
 
-`tools/announced.py` tiene siete líneas que anunció el Municipio o la propia cooperativa,
-y la prolongación de otra hasta Amaguaña. Los puntos por los que pasan salen del anuncio.
+`tools/announced.py` tiene doce líneas que anunció el Municipio o la propia cooperativa,
+y la prolongación de otras dos: hasta Amaguaña y hasta la Universidad Central. Los puntos por los que pasan salen del anuncio.
 Entre un punto y el siguiente, el recorrido es el camino más corto que respeta los
 sentidos: **es una suposición**. Llevan `shapeInferred: true`, y la app y la web lo avisan
 en la ficha.
@@ -183,10 +197,21 @@ en la ficha.
 | Quitumbe – Conocoto – Sangolquí (Los Chillos) | [Tesis de la PUCE](https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-ae91-4e6d-b527-104300bdcdb3/content) (2018) | [Quito Informa](https://www.quitoinforma.gob.ec/2017/10/24/mas-de-3-mil-usuarios-viajan-desde-quitumbe-a-los-chillos-y-machachi/) (2017): el dato más viejo |
 | Quitumbe – Solanda – Mena 2 – Lloa | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/20/nueva-ruta-de-trasporte-conecta-a-lloa-con-el-metro-trolebus-y-ecovia/) (oct-2025) | la misma nota |
 | La Argelia – Conocoto – La Hospitalaria | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/) (oct-2025) | la misma nota: solo de lunes a viernes |
+| Av. Simón Bolívar: Carapungo – Quitumbe, Carapungo – Cumbayá, Chillogallo – Cumbayá, Terminal Quitumbe – Terminal Carcelén y San Juan de Calderón – Naciones Unidas | Los puntos de la [tabla de tarifas](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf) de la ordenanza | Ninguna fuente: es una estimación |
+| La Floresta – Universidad Central (Transfloresta) | [El Universo](https://www.eluniverso.com/noticias/ecuador/quito-ruta-cumbaya-universidad-central-nota/) (ene-2024) y Cumbayá al Día (dic-2023), calle por calle | Tumbaco Informado (ene-2024) |
 | Los Cuarteles – Amaguaña | [Verdad y Punto](http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html) | [Libertadores del Valle](https://www.cialibertadoresdelvalle.com/rutas.php) |
 
 La página de Marco Polo no dice quién la hizo, así que no podemos asegurar que sea la
 oficial. Cashapamba – Quitumbe se quedó fuera: solo encontramos la propuesta.
+
+Los buses de la Simón Bolívar llevan más de diez años en la calle y la ordenanza les
+fija precio, pero nadie publica quién lleva cada ruta ni a qué hora. Sus paradas son las
+que alguien mapeó junto a la avenida.
+
+Desde el 7 de septiembre de 2026 Transfloresta no para en la entrada al parque de Cumbayá,
+sino en el semáforo cercano a la antigua estación del tren
+([Tumbaco Informado](https://www.facebook.com/tumbacoinformado)). Era provisional; no
+sabemos si ya volvió.
 
 Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba a las
 20:00, por el que publica la compañía: hay buses al valle hasta las 21:30 o 22:30.
@@ -377,8 +402,19 @@ baja. Los precios son los del
 Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
 pero no lo hemos cotejado con el Registro Oficial.
 
-- **33 líneas** tienen `sections`: 29 de las 39 interparroquiales y cuatro urbanas
-  (098, 245, 247 y 248). Las escribe `tools/section_fares.py`.
+- **41 líneas** tienen `sections`: 34 de las 44 interparroquiales y siete urbanas
+  (098, 099, 207, 208, 245, 247 y 248). Las escribe `tools/section_fares.py`.
+- **Cotejado el 1 de enero de 2027** con los cuadros que circulan entre los pasajeros:
+  coinciden los de Los Chillos (237, 260, 261 y 262) y los del valle de Tumbaco.
+- **La 099, la 207 y la 208** costaban 0,40 en la app hasta ese día. El anexo las llama
+  «Ruta 24», «Ruta 61» y «Caspigasi – Panecillo»: 0,75, 0,70 y 0,60 de punta a punta. Lo
+  hizo notar un comentario en redes, no nuestra revisión.
+- **Transfloresta** cobra 0,45 hasta la Universidad Central según su propio aviso; el
+  anexo solo la tiene hasta La Floresta, a 0,40.
+- **En la Simón Bolívar** el anexo solo da precio desde las puntas de cada línea. Los de
+  Quitumbe a los puntos cercanos salen de las otras líneas que comparten la avenida.
+  Los que nadie publicó se estiman con lo que costaría partir un viaje más largo: nunca menos
+  que esa diferencia (`splits` en `tools/section_fares.py`).
 - **Dónde empieza cada tramo** es interpretación nuestra. El anexo nombra lugares
   («Conocoto»), no paradas, y cada parada toma el último lugar por el que pasó el bus.
   Cerca de un límite puede haber una diferencia de cinco o diez centavos.
