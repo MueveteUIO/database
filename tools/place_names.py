@@ -16,6 +16,8 @@ _ALWAYS = {'cnt', 'epmaps', 'epn', 'flacso', 'iess', 'puce', 'udla', 'uio', 'uis
 _LINKS = {'a', 'al', 'con', 'de', 'del', 'e', 'en', 'para', 'por', 'y'}
 _ARTICLES = {'el', 'la', 'las', 'los'}
 _JOINS = {'e', 'y'}  # what comes after is another name: "y El Telégrafo"
+# Where the whole city is, said once more at the end of a name.
+_TAIL = re.compile(r'\s*[-,]\s*Quito,?\s+Ecuador$|(?<=Quito), Ecuador$', re.I)
 _WORD = re.compile(r"[^\W\d_]+(?:['’´`][^\W\d_]+)*")
 
 # Wikipedia in Swedish named many of Quito's rivers and hills.
@@ -101,8 +103,12 @@ def clean_name(name):
     ('Quebrada Raya', 'KFC')
     >>> clean_name('San Juan..!! (centro Historico)'), clean_name('CLINIQ Lab')
     ('San Juan (Centro Historico)', 'Cliniq Lab')
+    >>> clean_name('Liceo Campoverde - Quito, Ecuador'), clean_name('Odontología en Quito, Ecuador')
+    ('Liceo Campoverde', 'Odontología en Quito')
+    >>> clean_name('Banco Central del Ecuador'), clean_name('Hostal Helbling- Quito Ecuador')
+    ('Banco Central del Ecuador', 'Hostal Helbling')
     """
-    name = tidy(_SWEDISH.sub('', name))
+    name = _TAIL.sub('', tidy(_SWEDISH.sub('', name)))
     letters = [c for c in name if c.isalpha()]
     shouted = sum(c.isupper() for c in letters) > 0.6 * len(letters)
     if shouted and re.search(r'[^\W\d_]{5}', name):

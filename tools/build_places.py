@@ -616,13 +616,13 @@ def build(parquet, network, alone=False):
                 if name:
                     placed.setdefault(only(name), []).append((p[2] / 1e5, p[3] / 1e5))
 
-    seen = set()
+    seen, known = set(), Known()
     out, moved, wrong = [], [], Counter()
     for name, basic, top, conf, sub, lat, lng, addr, brand, _, _ in rows:
         if basic in SKIP:
             continue
-        name = clean_name(name)
-        if len(name) < 2 or len(name) > 70:
+        said, name = name, clean_name(name)
+        if len(name) < 2 or len(name) > 70 or known.area(said, name):
             continue
         key = same_place(name, lat, lng)
         if key in seen:
@@ -680,6 +680,8 @@ def build(parquet, network, alone=False):
     for r in out:
         r[4] = towns.address(r[4], r[2] / 1e5, r[3] / 1e5, r[0])
 
+    out = [r for r in out if not known.elsewhere(r[0], r[2] / 1e5, r[3] / 1e5)]
+
     data = {
         'version': parquet_release(parquet),
         'attribution': 'Overture Maps Foundation (CDLA Permissive 2.0 / Apache 2.0); '
@@ -691,6 +693,51 @@ def build(parquet, network, alone=False):
         'places': out,
     }
     write(data)
+
+
+# Of these there is only one with each name once the city knows it, and how far from its point one may
+# still be inside it. Churches, clinics, universities and offices do have others.
+ONE_OF_A_KIND = {
+    **dict.fromkeys(('Hospital', 'Plaza', 'Estadio', 'Centro comercial', 'Centro de convenciones', 'Teleférico',
+                     'Jardín botánico', 'Mirador', 'Monumento', 'Museo', 'Zoológico'), 700),
+    **dict.fromkeys(('Parque', 'Lugar turístico', 'Reserva'), 2000),
+}
+
+FAMOUS = 64  # two neighbourhoods may each have an Estadio Bellavista
+
+
+class Known:
+    """The places of known_uio.json, which say where the famous ones really are."""
+
+    def __init__(self):
+        data = json.loads((DATA / 'known_uio.json').read_text(encoding='utf-8'))
+        self.unique, self.areas = {}, set()
+        for name, kind, lat, lng, fame, _, *also in data['places']:
+            what, group = data['kinds'][kind]
+            if group == 'barrio':
+                self.areas |= {norm(n) for n in (name, *also)}
+            if what in ONE_OF_A_KIND and fame >= FAMOUS:
+                for n in (name, *also):
+                    self.unique.setdefault(self._key(n), []).append(((lat / 1e5, lng / 1e5), ONE_OF_A_KIND[what]))
+
+    @staticmethod
+    def _key(name):
+        """
+        >>> Known._key('Plaza de San Francisco'), Known._key('Estadio Atahualpa de Quito')
+        ('plaza san francisco', 'estadio atahualpa')
+        """
+        return ' '.join(w for w in re.sub(r' quito$', '', norm(name)).split() if w not in ('de', 'del'))
+
+    def area(self, said, name):
+        """Whether a whole neighbourhood is listed as if it were a business, as
+        in "La Mariscal-Quito, Ecuador", which stays in "La Mariscal"."""
+        return norm(said) != norm(name) and norm(name) in self.areas
+
+    def elsewhere(self, name, lat, lng):
+        """Whether it is a listing of a famous place, put far away from it: a
+        hospital or the Plaza Grande kilometres from where they are."""
+        real = self.unique.get(self._key(name), ())
+        return bool(real) and all(apart(p, (lat, lng)) > far for p, far in real)
 
 
 def same_place(name, lat, lng):

@@ -356,12 +356,16 @@ def tidy(found, stops):
             continue  # the station at the top: no bus gets there
         if group == "gobierno" and CLOSED.search(fold(name)):
             continue
+        if fold(name).startswith("metro estacion "):
+            continue  # the network has its own stops, and only one of them came in
         # The whole district as if it were one more neighbourhood, a corner shop,
         # a lot without buildings.
         if fold(name) == "quito" and what != "Ciudad" or what == "Mercado" and re.match("(micro|mini) ?m|bar ", fold(name)) \
                 or words[0] == "terrenos":
             continue
         also = [x.strip() for k in OTHER for x in t.get(k, "").split(";")]
+        # The café inside the building is not another name of the building.
+        also = [x for x in also if not fold(x).startswith("cafe ")]
         if what == "Sector" and t["place"] != "suburb" and fold(name) in spelled:
             what, name, fame = "Parroquia", spelled[fold(name)], 88
         elif what == "Urbanización" and size < 150 or what == "Parque" and size < 60 and "wikidata" not in t:

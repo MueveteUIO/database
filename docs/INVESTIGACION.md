@@ -9,18 +9,19 @@ aproximado o por verificar.
 
 ## 0. Qué cambia el 1 de enero de 2027
 
-Leído en prensa entre el 21 y el 23 de diciembre de 2026, no en el texto oficial de la
-Ordenanza Metropolitana 127-2026.
+Leído en prensa entre el 21 de diciembre de 2026 y el 1 de enero de 2027, no en el texto
+oficial de la Ordenanza Metropolitana 127-2026.
 
 | Tema | Estado |
 | --- | --- |
-| Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**; reducido, 0,20. Aprobado el 8 de septiembre y confirmado el 22 de diciembre. |
-| Rurales y combinados | **Por tramo**, de USD 0,40 a 2,45: suben entre 9 % y 33 %. Ver [§3.1](#31-tarifas-por-tramo-2027). |
-| Buses eléctricos | USD 0,45 en el borrador de julio; sin confirmar en el texto aprobado. |
+| Pasaje urbano y Metrobús-Q | De USD 0,35 a **0,40**; reducido, 0,20. Aprobado el 8 de septiembre y en vigor desde el 1 de enero. |
+| Rurales y combinados | **Por tramo**, de USD 0,40 a 2,45: suben entre 9 % y 33 %. Lo publicado el 28 de diciembre para el aeropuerto y El Quinche coincide con el anexo que usamos. Ver [§3.1](#31-tarifas-por-tramo-2027). |
+| Buses eléctricos | USD 0,45 en el borrador de julio y en [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/28/pasaje-de-bus-en-quito-subira-a-40-centavos-desde-enero-estas-seran-las-nuevas-tarifas/); los demás medios no lo mencionan. |
 | Discapacidad | Desaparece la tarifa de 0,10 y se paga la mitad: **0,20**. En la Corte Constitucional desde septiembre. |
-| Metro | Sin fuente para 2027. |
+| Universitarios | Pagan completo. La Alcaldía anunció para fines de enero un proyecto de descuento. |
+| Metro | Sin cifra para 2027. El pasaje integrado de 0,60 con el Trole o la Ecovía no se cobra todavía; lo prevén para el segundo semestre. |
 | Contratos | Los de más de 3.000 buses vencen ese día; el Municipio anunció una prórroga de un año. |
-| GPS de flota (SAE) e información al usuario (SIU) | Previstos para el 31 de diciembre de 2026. No hay GTFS ni GPS público. |
+| GPS de flota (SAE) e información al usuario (SIU) | 2.896 buses ya se conectan al centro de monitoreo, que los ve solo el Municipio. Anuncian para marzo o abril una aplicación con horarios y rutas. No hay GTFS ni GPS público. |
 
 Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retrasos-de-transportistas-municipio-confirma-subida-de-pasaje-el-1-de-enero-20261211-0034.html),
 [Primicias, contratos](https://www.primicias.ec/quito/contratos-buses-alza-pasajes-permisos-operacion-controles-139221/),
@@ -28,6 +29,8 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 [Expreso](https://www.expreso.ec/quito/alza-pasaje-quito-trae-nuevos-controles-tecnologia-operadoras-buses-295623.html),
 [Extra](https://www.extra.ec/noticia/quito/pasaje-bus-quito-subira-0-40-enero-2027-asi-funcionara-aumento-162240.html),
 [Primicias, 22 de diciembre](https://www.primicias.ec/quito/alza-pasaje-buses-transportistas-municipio-centavos-140035/),
+[Primicias, 1 de enero](https://www.primicias.ec/quito/pasaje-nueva-tarifa-costo-precio-buses-1enero-2027-140628/),
+[Teleamazonas, 1 de enero](https://www.teleamazonas.com/actualidad/noticias/quito/pasaje-quito-monitoreo-gps-etapas-2027-137467/),
 [Primicias, rurales](https://www.primicias.ec/quito/pasaje-alza-tarifa-buses-parroquias-rurales-municipio-132212/),
 [Ecuador Chequea, discapacidad](https://ecuadorchequea.com/pasaje-personas-con-discapacidad-pagaran-doble-2027-verificacion-cierto-movilidad-quito/).
 
@@ -243,7 +246,7 @@ Los feriados tienen su propia regla, más abajo.
 
 ### Feriados del Trolebús, la Ecovía y sus alimentadores
 
-No van siempre como un domingo. Esto anunció la operadora para 2026; no encontramos los
+No van siempre como un domingo. Esto anunció la operadora desde 2026; no encontramos los
 avisos de mayo, agosto y octubre:
 
 | Feriado | Día | Trolebús y Ecovía | Servicio |
@@ -256,6 +259,7 @@ avisos de mayo, agosto y octubre:
 | Independencia de Cuenca, 3 de noviembre | martes | 06:00–21:00 | sábado |
 | Fiestas de Quito, 7 de diciembre | lunes | 06:00–20:00 | domingo |
 | Navidad, 25 de diciembre | viernes | 06:00–21:00 | sábado |
+| Año Nuevo, 1 de enero de 2027 | viernes | 08:00–20:00 | domingo, desde las 08:00 |
 
 Fuentes: [Año Nuevo](https://pasajeros.quito.gob.ec/?p=12854),
 [Carnaval](https://pasajeros.quito.gob.ec/?p=13370),
@@ -268,9 +272,10 @@ De ahí sale la regla de `network.operates` para las líneas con `cityHolidays`:
 
 - Un feriado en martes, viernes o sábado lleva el servicio de un sábado. En los demás
   días, el de un domingo.
-- El 1 de enero lleva siempre el de un domingo y empieza a las 08:00. Para 2027, que cae
-  en viernes, es una deducción: el aviso del año pasado salió el 29 de diciembre. Si el
-  nuevo dice otra cosa, hay que cambiarla.
+- El 1 de enero lleva siempre el de un domingo y empieza a las 08:00. Así lo anunció el
+  Municipio también para 2027, sin la C2, la E1 ni la E2
+  ([Quito Informa](https://quitoinforma.quito.gob.ec/2026/12/29/asi-funcionaran-los-servicios-del-municipio-de-quito-el-31-de-diciembre/)).
+  El Comercio y Metro Ecuador pusieron las 06:00; vale el aviso oficial.
 - El caso del sábado también es una deducción. No se ha dado ninguno en el año.
 
 El Metro sí va como un domingo: de 07:00 a 22:00 el 1 de enero y el 25 de diciembre
@@ -485,11 +490,13 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
   - Se leyeron solo los datos dentro del recuadro de Quito, directamente del Parquet público en AWS con DuckDB: unos 12 min.
   - `database/tools/build_places.py` filtra y genera el archivo de la app:
     - quita confianza < 0,6, cerrados, duplicados a < 55 m y los aeropuertos mal geolocalizados;
+    - quita los hospitales, plazas, museos, estadios, centros comerciales y parques conocidos
+      que aparecen lejos de donde están según OpenStreetMap (había unos cuarenta);
     - quita 234 negocios amontonados en 4 puntos: ahí pone la fuente las direcciones que no encontró (22-dic-2026);
     - traduce 188 categorías al español, con subcategorías como Pizzería o Chifa;
     - escribe los nombres como los escribiría una persona (`tools/place_names.py`, 23-dic-2026): sin adornos, emojis, mayúsculas gritadas ni las descripciones en sueco que traían ríos y cerros. Cambia unos 1.550;
     - lleva a su esquina a los negocios cuya posición queda lejos de la que dice su propia dirección (`tools/corners.py`, 27-dic-2026): 896;
-    - genera `assets/data/places_uio.json`: 32.982 lugares, 2,6 MB, en columnas.
+    - genera `assets/data/places_uio.json`: 32.941 lugares, 2,7 MB, en columnas.
   - Se regenera cada mes, con cada versión de Overture.
 - **Lugares conocidos** (22-dic-2026): `data/known_uio.json`, 3.073 lugares de OpenStreetMap (ODbL), en un archivo aparte de los de Overture para que cada uno conserve su fuente.
   - Overture tiene negocios, no barrios: «Tumbaco» daba primero una tienda, y «Quicentro Norte», nada útil. OpenStreetMap sí tiene parroquias, barrios, hospitales, universidades y edificios públicos.
