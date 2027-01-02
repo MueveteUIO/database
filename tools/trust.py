@@ -7,14 +7,17 @@ nothing is taken from one voice, and the less a voice has to lose, the harder it
 is tested (docs/FUENTES.md tells it in full):
 
     the city or its own operator                3      enough alone
+    the contract the city signed with it        2      enough, barely
     the company that runs the line              2      enough, barely
     the law that sets its price                 1.5    needs one more: a price is not a bus
     the press, a study, the map                 1      needs two more
     another app, an encyclopaedia               0      tells where to look
     a rider's comment                           1/3    never more than 1 in all
 
-Each publisher counts once, by its best witness, and what we published ourselves
-never does, wherever a search finds it. Everything but a price in force ages:
+The contract says what the company has to run, not what it runs, so it weighs
+less than a notice of the city. It is the city that publishes it: the two count
+as one voice. Each publisher counts once, by its best witness, and what we published ourselves
+never does, wherever a search finds it. Everything but a price or a contract in force ages:
 whole for two years, half until the sixth, nothing after that. The date is the
 one of the fact: a note of 2012 that a site shows with today's date is of 2012.
 A witness against takes away.
@@ -31,6 +34,8 @@ A witness against takes away.
 1.0
 >>> level(points([("pasajeros", "2026-04-01")] * 40 + [("app", "2026-12-01")], "2027-01-02"))
 'debil'
+>>> points([("contrato", "2025-10-21"), ("municipio", "2021-10-22"), ("mapa", "2026-08-01")], "2027-01-02")
+3.0
 >>> level(3), level(2.5), level(1.5)
 ('confirmada', 'respaldada', 'debil')
 >>> level(points([("tarifa", "2026-09")], "2027-01-02"))  # priced, and nobody saw it
@@ -48,15 +53,17 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # -I drops it
 import announced  # noqa: E402
 import catalog  # noqa: E402
+import contracts  # noqa: E402
 import section_fares  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "transit_uio.json"
 
-WEIGHT = {"municipio": 3, "operadora": 2, "tarifa": 1.5, "prensa": 1, "estudio": 1, "mapa": 1, "app": 0, "pasajeros": 1 / 3}
+WEIGHT = {"municipio": 3, "contrato": 2, "operadora": 2, "tarifa": 1.5, "prensa": 1, "estudio": 1, "mapa": 1, "app": 0, "pasajeros": 1 / 3}
 CROWD = 1  # all the riders together
 CONFIRMED, BACKED = 3, 2
-AGELESS = {"tarifa"}
+AGELESS = {"tarifa", "contrato"}
+VOICE = {"contrato": "municipio"}  # who speaks
 
 
 def age(kind, date, today):
@@ -75,7 +82,8 @@ def points(witnesses, today, against=0):
         if kind == "pasajeros":
             crowd += worth
         else:
-            best[kind] = max(best[kind], worth)
+            voice = VOICE.get(kind, kind)
+            best[voice] = max(best[voice], worth)
     return float(sum(best.values()) + min(crowd, CROWD) - against)
 
 
@@ -87,6 +95,8 @@ def level(p):
 
 # Where each was read, for meta.sources.
 SOURCES = [
+    {"name": "Secretaría de Movilidad de Quito – Contratos de operación de las compañías, anexos 2-1 y 2-2 (21-oct-2025)",
+     "url": contracts.FOLDERS},
     {"name": "Secretaría de Movilidad de Quito – Operadoras y rutas del transporte urbano (oct-2021, copia archivada)",
      "url": "https://web.archive.org/web/20211022033233/https://secretariademovilidad.quito.gob.ec/index.php/intracantonal-urbano"},
     {"name": "Quito Informa – El bus de Guápulo llega al Metro y a la Ecovía (2-dic-2025)",
@@ -182,6 +192,7 @@ COMPANY_HOURS = {
     "inter_marco_polo_loreto", "inter_marco_polo_jatumpungo", "inter_marco_polo_cusubamba",
 }
 CITY_HOURS = {
+    *contracts.HOURS.keys() - announced.HOURS.keys(),
     "inter_lloa_quitumbe", "inter_argelia_hospitalaria", "inter_termas_san_francisco", "inter_libvalle_san_francisco",
     "inter_expresantisana_san_francisco",
 }
@@ -208,6 +219,8 @@ def witnesses(line, edited, back):
         out.append(("municipio", LINE_1 if line["mode"] == "metro" else CIRCUITS))
     elif line["mode"] == "alimentador" and public:
         out.append(("municipio", FEEDERS))
+    if i in contracts.HOURS:
+        out.append(("contrato", "2025-10-21"))
     if line["source"] in ANNOUNCED:
         out.append(ANNOUNCED[line["source"]])
     out += ALSO.get(i, [])

@@ -252,6 +252,7 @@ CREATE TABLE network.stop (
     modes text[] NOT NULL,
     "position" public.geography(Point,4326) NOT NULL,
     active boolean DEFAULT true NOT NULL,
+    approx boolean DEFAULT false NOT NULL,
     CONSTRAINT stop_name_check CHECK ((name <> ''::text))
 );
 
@@ -271,7 +272,7 @@ CREATE FUNCTION network.bundle() RETURNS jsonb
                      WHEN fare.confirmed THEN NULL::boolean
                      ELSE false
                  END)) ORDER BY fare.ord) AS jsonb_agg
-            FROM network.fare), 'stops', ( SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', stop.id, 'name', stop.name, 'parish', stop.parish, 'modes', to_jsonb(stop.modes), 'lat', public.st_y((stop."position")::public.geometry), 'lng', public.st_x((stop."position")::public.geometry))) ORDER BY stop.ord) AS jsonb_agg
+            FROM network.fare), 'stops', ( SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', stop.id, 'name', stop.name, 'parish', stop.parish, 'modes', to_jsonb(stop.modes), 'lat', public.st_y((stop."position")::public.geometry), 'lng', public.st_x((stop."position")::public.geometry), 'approx', NULLIF(stop.approx, false))) ORDER BY stop.ord) AS jsonb_agg
             FROM network.stop
            WHERE stop.active), 'lines', ( SELECT jsonb_agg(((l.details || jsonb_strip_nulls(jsonb_build_object('id', l.id, 'mode', l.mode, 'oneWay', l.one_way, 'verified', l.verified, 'headwayMin', jsonb_build_object('peak', l.headway_peak_min, 'offPeak', l.headway_off_min), 'avgSpeedKmh', l.avg_speed_kmh, 'stopIds', ( SELECT jsonb_agg(line_stop.stop_id ORDER BY line_stop.seq) AS jsonb_agg
                     FROM network.line_stop
@@ -343,7 +344,7 @@ CREATE FUNCTION network.minute_of_day(at timestamp with time zone) RETURNS integ
 
 CREATE FUNCTION network.headway_min(l network.line, at timestamp with time zone) RETURNS numeric
     LANGUAGE sql IMMUTABLE
-    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) < (6)::numeric) AND (NOT network.is_holiday(((at AT TIME ZONE 'America/Guayaquil'::text))::date)) AND (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169)))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
+    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) = (7)::numeric) OR network.is_holiday(((at AT TIME ZONE 'America/Guayaquil'::text))::date)) THEN COALESCE((((l).details #>> '{weekendHeadwayMin,sunday}'::text[]))::numeric, (l).headway_off_min) WHEN (EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) = (6)::numeric) THEN COALESCE((((l).details #>> '{weekendHeadwayMin,saturday}'::text[]))::numeric, (l).headway_off_min) WHEN (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
 
 
 --
@@ -366,14 +367,16 @@ begin
     set generated_on = excluded.generated_on, meta = excluded.meta, imported_at = now();
 
   update network.stop set active = false where active;
-  insert into network.stop (id, ord, name, parish, modes, position)
+  insert into network.stop (id, ord, name, parish, modes, position, approx)
   select s ->> 'id', ord, s ->> 'name', s ->> 'parish',
          array(select jsonb_array_elements_text(s -> 'modes')),
-         st_makepoint((s ->> 'lng')::float8, (s ->> 'lat')::float8)::geography
+         st_makepoint((s ->> 'lng')::float8, (s ->> 'lat')::float8)::geography,
+         coalesce((s ->> 'approx')::boolean, false)
   from jsonb_array_elements(bundle -> 'stops') with ordinality t(s, ord)
   on conflict (id) do update
     set ord = excluded.ord, name = excluded.name, parish = excluded.parish,
-        modes = excluded.modes, position = excluded.position, active = true;
+        modes = excluded.modes, position = excluded.position,
+        approx = excluded.approx, active = true;
 
   delete from network.line_stop;
   update network.line set active = false where active;

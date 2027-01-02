@@ -85,10 +85,6 @@ HOURS = {
     "inter_libvalle_giron_conocoto": (("05:00", "22:30"), ("06:00", "21:00"), ("06:00", "21:00"), (10, 10), COMPANY),
     # Every 2.7 minutes in 2017, with 44 buses.
     "inter_vingala_giron": (("05:00", "22:00"), ("05:30", "21:00"), ("06:00", "20:00"), (3, 6), SCHEDULED),
-    # Riders complain of waits of 30 to 45 minutes. Comments do not set a figure
-    # here (trust.py), but they do deserve a warning.
-    "bus_semgyllfor_069": (("05:30", "22:00"), ("06:00", "21:00"), ("06:30", "20:30"), (10, 20),
-                           "Horario y frecuencia aproximados. Algunos pasajeros cuentan esperas más largas."),
     # The ordinance lists it as a special service before dawn and gives no hours.
     "bus_san_juan_de_calderon_247": (("03:00", "06:00"), ("03:00", "06:00"), ("03:00", "06:00"), (30, 30),
                                      "Servicio especial de madrugada, según la ordenanza de 2026. No publica las horas:"
@@ -194,12 +190,15 @@ CARAPUNGO = (-0.10871, -78.45519, "Carapungo")
 QUITUMBE_TERMINAL = (-0.29541, -78.55560, "Terminal Quitumbe")
 
 
-def bolivar(id, code, badge, sign, places):
+ESTIMATED = ("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")
+
+
+def bolivar(id, code, badge, sign, operator, places):
     return dict(
-        id=id, code=code, company="Simón Bolívar", operator="Operadora por confirmar", badge=badge, sign=sign,
-        places=places, hours=(("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")), headway=(15, 25), kmh=32,
+        id=id, code=code, company="Simón Bolívar", operator=operator, badge=badge, sign=sign,
+        places=places, hours=ESTIMATED, headway=(15, 25), kmh=32,  # contracts.py has the real ones
         source=ANNEX, notes=f"{DRAWN.format('el Municipio en su tabla de tarifas')}"
-                            " El horario y la frecuencia son una estimación.")
+                            " Horario y frecuencia del contrato de la compañía con el Municipio.")
 
 
 # Los Chillos: the city drew these in 2017, and its drawing falls within 65 m of
@@ -253,7 +252,6 @@ def san_francisco(id, code, company, badge, sign, operator, places, every, kmh):
 CENTRAL_HOURS = ("05:00", "21:00"), ("05:30", "21:00"), ("06:00", "20:00")
 CENTRAL_SAID = ("El horario es el del aviso de la compañía de mayo de 2026: sale del valle desde las 5:00 y vuelve hasta"
                 " las 21:00. El del fin de semana y la frecuencia son una estimación.")
-ESTIMATED = ("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")
 
 ROUTES = [
     chillos("inter_condorvall_albornoz", "CV-ALB", "Cóndorvall", "Cóndorvall Albornoz", "U. Central – ESPE – Albornoz",
@@ -298,19 +296,19 @@ ROUTES = [
              (-0.35817, -78.46933, "Jacinto Jijón y Caamaño"), (-0.37560, -78.50600, "Parque de Amaguaña"), (-0.38515, -78.52162, "Uyumbicho"),
              (-0.40511, -78.54506, "Tambillo")],
             ESTIMATED, (4, 8), SCHEDULED, operator="Operadora por confirmar", kmh=27),
-    bolivar("inter_bolivar_carapungo_quitumbe", "SB01", "Simón Bolívar Quitumbe", "Carapungo – Simón Bolívar – Quitumbe",
+    bolivar("inter_bolivar_carapungo_quitumbe", "SB01", "Simón Bolívar Quitumbe", "Carapungo – Simón Bolívar – Quitumbe", "Transperiféricos",
             [CARAPUNGO, GUALO, ZAMBIZA, NAYON, HORMIGONERA, RUTA_VIVA, CHILLOS, PUENGASI, FORESTAL, LA_ARGELIA, BUSTAMANTE, GUAJALO,
              (-0.28540, -78.54300, "Quicentro Sur"), QUITUMBE_TERMINAL]),
-    bolivar("inter_bolivar_carapungo_cumbaya", "SB02-N", "Simón Bolívar Cumbayá", "Carapungo – Simón Bolívar – Cumbayá",
+    bolivar("inter_bolivar_carapungo_cumbaya", "SB02-N", "Simón Bolívar Cumbayá", "Carapungo – Simón Bolívar – Cumbayá", "Transperiféricos",
             [CARAPUNGO, GUALO, ZAMBIZA, NAYON, HORMIGONERA, DOWN_TO_CUMBAYA]),
-    bolivar("inter_bolivar_chillogallo_cumbaya", "SB02-S", "Simón Bolívar Chillogallo", "Chillogallo – Simón Bolívar – Cumbayá",
+    bolivar("inter_bolivar_chillogallo_cumbaya", "SB02-S", "Simón Bolívar Chillogallo", "Chillogallo – Simón Bolívar – Cumbayá", "Asometrovip",
             [CHILLOGALLO, GUAJALO, BUSTAMANTE, LA_ARGELIA, FORESTAL, PUENGASI, CHILLOS, RUTA_VIVA, DOWN_TO_CUMBAYA]),
     bolivar("inter_bolivar_terminales", "QUI-CAR", "Simón Bolívar Terminales",
-            "Terminal Quitumbe – Simón Bolívar – Terminal Carcelén",
+            "Terminal Quitumbe – Simón Bolívar – Terminal Carcelén", "Mariscal Sucre y Urbanquito",
             [QUITUMBE_TERMINAL, GUAJALO, BUSTAMANTE, LA_ARGELIA, FORESTAL, PUENGASI, CHILLOS, RUTA_VIVA, HORMIGONERA, NAYON, ZAMBIZA, GUALO,
              CARCELEN]),
     bolivar("inter_bolivar_san_juan_nnuu", "SJ-NNUU", "Simón Bolívar Naciones Unidas",
-            "San Juan de Calderón – Simón Bolívar – Naciones Unidas",
+            "San Juan de Calderón – Simón Bolívar – Naciones Unidas", "Compañías Calderón, Semgyllfor y San Juan de Calderón",
             [on(6433415, 6433451, (-0.06385, -78.43172), (-0.10871, -78.45519)), GUALO, ZAMBIZA,
              EL_INCA, RIO_COCA, NACIONES_UNIDAS]),
     marco_polo("inter_marco_polo_loreto", "Marco Polo Loreto", "La Marín – Sangolquí – Loreto", "MP-A",

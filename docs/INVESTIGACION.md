@@ -70,8 +70,14 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 53 interparroquiales,
   (`returnStopIds`, `returnShape`). Las otras 16, incluido el Metro, vuelven por
   las mismas calles, o nadie ha mapeado la vuelta y la ficha lo dice.
 - **Paradas**: primero las que lista la relación. En los tramos sin ninguna se
-  usan las que hay en la acera por donde pasa ese sentido. En 156 líneas hay
-  alguna deducida así: el bus pasa por ahí, pero puede no detenerse.
+  usan las que hay en la acera por donde pasa ese sentido: el bus pasa por ahí, pero
+  puede no detenerse.
+- **Esquinas**: hay barrios enteros donde nadie ha mapeado una parada, y Llano Grande
+  tenía 5 km de ruta sin ninguna. Ahí el bus recoge en cualquier esquina. Donde una
+  línea pasa más de 700 m sin parada se pone una esquina cada 400 m, marcada con
+  `approx: true`, y la app dice que hay que hacerle señas. Nunca en una autopista, un
+  túnel, un puente o un intercambiador, donde nadie puede esperar. Las líneas que van por
+  la misma calle comparten las esquinas.
 - **Nombres**: una parada sin nombre toma el de su esquina.
 
 ### Las calles para caminar
@@ -199,6 +205,34 @@ Lo que dice la prensa:
   Santo Tomás y Caupicho
   ([Primicias](https://www.primicias.ec/quito/municipio-contrato-buses-alimentadores-empresa-pasajeros-sur-126279/)).
 
+### Los contratos de operación
+
+El Municipio firma un contrato con cada compañía, y sus anexos 2-1 y 2-2 tienen una hoja por
+ruta: las calles en orden, los kilómetros de la vuelta completa, la flota, y el horario y el
+intervalo de lunes a viernes, del sábado y del domingo. La Secretaría de Movilidad volvió a
+[publicarlos](https://movilidad.quito.gob.ec/contratos-operacionales/) el 21 de octubre de 2025,
+y el 1 de enero de 2027 el Municipio los prorrogó un año. Las hojas son de enero de 2021 a
+septiembre de 2025.
+
+Son 181 hojas escaneadas de 65 compañías. Una máquina las leyó, y cada horario se comparó con el
+anexo 2-1, que lo repite. Donde los dos no decían lo mismo, 72 rutas, se leyó la hoja a ojo.
+De ahí salen, en `tools/contracts.py`:
+
+- **El horario de 161 líneas**, por tipo de día. Antes de 163 no sabíamos ninguno. Las que siguen
+  sin fuente llevan el de en medio de las 83 urbanas con contrato, y la ficha dice que es estimado.
+- **27 rutas que nadie ha mapeado.** `tools/by_street.py` recorre la lista de calles de cada
+  hoja, como la leería un chofer, y el resultado se compara con los kilómetros del contrato. En
+  15 la diferencia es de 5 % o menos. Si pasa del 20 %, el programa no sigue, salvo en dos:
+  Ciudad Bicentenario – San Juan Loma, porque su hoja repite el dato de otra, y Amaguaña –
+  Cataguango, de la que falta el tramo de San Carlos.
+
+- **La velocidad de 128 líneas.** Cada hoja dice cuánto dura la vuelta en hora pico y cuántos
+  kilómetros tiene. Antes todos los buses urbanos iban a 14 km/h; ahora van de 9 a 26, y los de
+  la Simón Bolívar de 19 a 36. En 86 hojas lo confirma otra cuenta: la flota por el
+  intervalo da la duración de la vuelta. Nadie pasa de 36 km/h aunque su hoja diga 40.
+
+Un contrato dice lo que la compañía se comprometió a hacer. Si en la calle es distinto, gana la calle.
+
 ### Las líneas que nadie ha mapeado
 
 Al probar viajes al azar, siete de cada cien no tenían ruta a plena luz del día, y casi
@@ -218,7 +252,7 @@ en la ficha.
 | Quitumbe – Conocoto – Sangolquí (Los Chillos) | [Tesis de la PUCE](https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-ae91-4e6d-b527-104300bdcdb3/content) (2018) | [Quito Informa](https://www.quitoinforma.gob.ec/2017/10/24/mas-de-3-mil-usuarios-viajan-desde-quitumbe-a-los-chillos-y-machachi/) (2017): el dato más viejo |
 | Quitumbe – Solanda – Mena 2 – Lloa | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/20/nueva-ruta-de-trasporte-conecta-a-lloa-con-el-metro-trolebus-y-ecovia/) (oct-2025) | la misma nota |
 | La Argelia – Conocoto – La Hospitalaria | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/) (oct-2025) | la misma nota: solo de lunes a viernes |
-| Av. Simón Bolívar: Carapungo – Quitumbe, Carapungo – Cumbayá, Chillogallo – Cumbayá, Terminal Quitumbe – Terminal Carcelén y San Juan de Calderón – Naciones Unidas | Los puntos de la [tabla de tarifas](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf) de la ordenanza | Ninguna fuente: es una estimación |
+| Av. Simón Bolívar: Carapungo – Quitumbe, Carapungo – Cumbayá, Chillogallo – Cumbayá, Terminal Quitumbe – Terminal Carcelén y San Juan de Calderón – Naciones Unidas | Los puntos de la [tabla de tarifas](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf) de la ordenanza | Los [contratos](#los-contratos-de-operación) |
 | La Floresta – Universidad Central (Transfloresta) | [El Universo](https://www.eluniverso.com/noticias/ecuador/quito-ruta-cumbaya-universidad-central-nota/) (ene-2024) y Cumbayá al Día (dic-2023), calle por calle | Tumbaco Informado (ene-2024) |
 | Universidad Central – ESPE – Albornoz y – Fajardo (Cóndorvall) | [Mapa de paradas de Rumiñahui](https://www.scribd.com/document/377136111/1-Parada-Final), con la ANT y Quito (sin fecha) | [Folleto de la compañía](https://repositorio.puce.edu.ec/bitstreams/e1729ab5-e390-4366-9ed7-a49cfc8761f6/download): 5:30 a 22:00 de lunes a viernes. La frecuencia es una estimación |
 | La Marín – Los Tubos (Cóndorvall), – Cotogchoa y – Fajardo (Los Chillos), – Amaguaña – Tambillo | [Planos del Municipio](<https://www7.quito.gob.ec/mdmq_ordenanzas/comisiones%20del%20concejo/Movilidad/2017/2017-09-05/1.%20Rutas%20y%20frecuencias/rutas%20y%20frecuencias/Anexo%20II.%20Valle%20de%20los%20Chillos%20(1).pdf>) (sep-2017) | Frecuencia de los mismos planos; el horario, salvo el de Cóndorvall, es una estimación |
@@ -229,7 +263,7 @@ La página de Marco Polo no dice quién la hizo, así que no podemos asegurar qu
 oficial. Cashapamba – Quitumbe se quedó fuera: solo encontramos la propuesta.
 
 Los buses de la Simón Bolívar llevan más de diez años en la calle y la ordenanza les
-fija precio, pero nadie publica quién lleva cada ruta ni a qué hora. Sus paradas son las
+fija precio. Quién lleva cada ruta y a qué hora lo dicen los contratos. Sus paradas son las
 que alguien mapeó junto a la avenida.
 
 **Cóndorvall y Vingala** son los buses de las universidades al valle. Vingala ya estaba,
@@ -259,14 +293,16 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 
 - Nono, Atahualpa, Perucho y Puéllaro siguen sin bus: no
   encontramos una fuente que diga por dónde pasa.
-- `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
-  pero nadie ha mapeado dónde. No las inventamos.
+- La Rabija (231-A) y Pasochoa (249): tienen contrato, pero no encontramos en el mapa las calles
+  que nombra.
+- El tramo de San Carlos de la línea Amaguaña – Cataguango.
+- El precio de las líneas que tienen contrato y no están en el anexo de la ordenanza: las de
+  Transsirena, dos de Guadalajara, la Eternit – Granados y otras. La app dice «por confirmar».
 - Visitar las líneas: ninguna está confirmada por una visita.
-- Rutas de la lista municipal de 2021 que nadie ha mapeado: La Bota – El Ejido, La Cruz –
-  Zabala – Río Coca, Collas – La Y, La Tola – La Y, Bonanza – La Y, Llano Grande – Buenos Aires,
-  Alborada de la Paz – La Y, Divino Niño – La Y, Troje – La Marín, Paulo VI – Cima de la
+- Rutas de la lista municipal de 2021 que nadie ha mapeado: La Bota – El Ejido, Collas – La Y, La Tola – La Y, Bonanza – La Y, Llano Grande – Buenos Aires,
+  Alborada de la Paz – La Y, Divino Niño – La Y, Paulo VI – Cima de la
   Libertad, Cima – Santa Lucía – Granados, Carapungo – Río Coca – Naciones Unidas,
-  La Ofelia – Carapungo, La Ofelia – Carcelén Alto, Kartódromo – Rumicucho.
+  La Ofelia – Carapungo, La Ofelia – Carcelén Alto.
 - La R1: el alcalde dijo en octubre de 2025 que una ruta Chillogallo – Estadio Olímpico ahora
   termina en La Magdalena. Parece ella, y el mapa no lo sabe. La ficha lo advierte.
 - Doce rutas que el Municipio nombró en octubre de 2025 sin decir por qué calles van ni
@@ -280,10 +316,9 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 - Desde diciembre de 2025 una línea que va a San Pablo llega a Guápulo, cada 15 minutos
   ([Quito Informa](https://www.quitoinforma.gob.ec/2025/12/02/guapulo-ya-tiene-conexion-con-el-metro-y-ecovia-extension-de-ruta-de-transporte-acerca-a-mas-de-4-700-vecinos/)).
   La nota no dice de qué operadora es. Guápulo tiene mientras tanto la 021.
-- Cada cuánto pasa de verdad un bus de barrio. Para casi todos usamos 8 minutos en hora
-  pico y 15 el resto. En abril de 2026 varios pasajeros de la 069 contaban esperas de 30
+- Cada cuánto pasa de verdad un bus de barrio. El contrato dice lo que debería. En abril de 2026 varios pasajeros de la 069 contaban esperas de 30
   a 45 ([Semgyllfor](https://www.tiktok.com/@semgyllfor/video/7633348880414870802)). Son
-  comentarios: la app advierte que puede tardar más, sin dar una cifra como buena.
+  comentarios, y su contrato dice 12 a 15 minutos.
 - Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
   dejamos la E1R con el horario general.
 - Si la E1 ya volvió a su ruta: en agosto se suspendió «cerca de un mes» por las obras
@@ -698,9 +733,9 @@ La alternativa con bus urbano es la 151 (Villaflora → Universidad Central, que
 ## 9. Limitaciones y datos por verificar
 
 1. **Tarifa del Metro**: 0,45 según Expreso y El Comercio (2026), 0,35 según Teleamazonas tras el SIR. Hay que confirmarla con la EPMMQ.
-2. **Horarios y frecuencias** de los corredores y los buses son **aproximados**: no hay tabla oficial por línea, salvo en las que [publican su horario](#las-líneas-que-nadie-ha-mapeado). Los del Metro, el Trolebús, la Ecovía y sus alimentadores [sí tienen fuente](#horarios-del-trolebús-y-la-ecovía).
+2. **Horarios y frecuencias** de los corredores y de 60 líneas son **aproximados**. Las demás llevan el de su [contrato](#los-contratos-de-operación) o el que [publica la compañía](#las-líneas-que-nadie-ha-mapeado). Los del Metro, el Trolebús, la Ecovía y sus alimentadores [sí tienen fuente](#horarios-del-trolebús-y-la-ecovía).
 3. **Paradas deducidas** en 155 líneas, de las que hay en la acera por donde pasa el bus. Pueden ser de otras líneas o faltar alguna.
-4. **Tramos sin paradas** de hasta 5,3 km en líneas cuyo barrio nadie ha mapeado. `tools/check.py` las lista.
+4. **Esquinas en vez de paradas** donde nadie ha mapeado ninguna. Llevan `approx: true`.
 5. **Recorrido supuesto** en 8 líneas que nadie ha mapeado: pasa por las calles más probables entre los puntos anunciados.
 6. **Vuelta sin mapear** en 15 líneas: se muestra por las mismas calles que la ida, y la ficha lo dice.
 7. **Parroquia** de cada parada asignada por centroide aproximado (sólo etiqueta).
