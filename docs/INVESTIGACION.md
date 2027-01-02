@@ -256,6 +256,11 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 - Visitar las líneas: solo 17 de 219 tienen `verified: true`, y ninguna por visita.
 - Varios alimentadores del sur y la ruta Río Coca – El Labrador, que en 2025 salía cada
   14 minutos.
+- Doce rutas que el Municipio nombró en octubre de 2025 sin decir por qué calles van ni
+  quién las opera: Roldós – Metro La Carolina, Roldós – El Labrador, Bella Aurora – Edén –
+  San Pablo, Tiwintza – Carcelén, San José Obrero – Mena del Hierro – La Y, Rancho San
+  Antonio – Cristianía, y en el sur la R3, R13, R14, R15, R20 y R30
+  ([Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/)).
 - Los nocturnos. Google Maps enseña una «E10» de la Ecovía a las 2:00, cada 30 minutos,
   y ninguna fuente oficial la confirma: los horarios publicados terminan a las 22:00. No
   la ponemos, para no dejar a nadie esperando de madrugada un bus que quizá no exista.
