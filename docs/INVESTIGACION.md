@@ -230,6 +230,9 @@ De ahí salen, en `tools/contracts.py`:
   kilómetros tiene. Antes todos los buses urbanos iban a 14 km/h; ahora van de 9 a 26, y los de
   la Simón Bolívar de 19 a 36. En 86 hojas lo confirma otra cuenta: la flota por el
   intervalo da la duración de la vuelta. Nadie pasa de 36 km/h aunque su hoja diga 40.
+  Los tres alimentadores de La Ofelia al norte no tienen hoja: llevan 23, lo menos que da el
+  contrato de la misma compañía por la misma avenida. Con los 15 de antes, La Ofelia – Calacalí
+  salía en dos horas.
 
 Un contrato dice lo que la compañía se comprometió a hacer. Si en la calle es distinto, gana la calle.
 

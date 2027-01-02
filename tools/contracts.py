@@ -396,6 +396,9 @@ SPEED = {i: kmh for kmh, lines in {
     36: """inter_bolivar_terminales inter_carcelen_aeropuerto inter_puembo_aeropuerto inter_quitumbe_cumbaya_naiq
         inter_reina_quinche_aeropuerto""",
 }.items() for i in lines.split()}
+# The feeders north of La Ofelia have no contract online. Same company and same
+# avenue as the 207, the 208 and the one to Carapungo: the slowest of the three.
+SPEED |= dict.fromkeys(("ali_la_ofelia_calacali", "ali_la_ofelia_la_pampa", "ali_la_ofelia_mitad_del_mundo"), 23)
 
 SAID = "Horario y frecuencia del contrato de la compañía con el Municipio."
 DRAWN = ("Recorrido del contrato de la compañía con el Municipio, calle por calle. Nadie ha mapeado sus paradas:"
