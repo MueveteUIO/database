@@ -48,6 +48,9 @@ frecuencia; como mucho, pone una advertencia.
 - Un buscador respondió con nuestro propio repositorio a la pregunta de si unas líneas circulan.
 - El Municipio llamó «implementadas» a las rutas R9, R13, R14 y R15 en octubre de 2025, pero
   también dice que las recortó, y no hasta dónde. El mapa las dibuja enteras. Están fuera.
+- Un cuadro de tarifas con el escudo del Municipio y el logo de la compañía venía de una cuenta de
+  TikTok que se declara «no oficial». Un escudo no es una firma: se busca quién lo publicó primero.
+- Otro cuadro, el del aeropuerto, lo hizo una inteligencia artificial: tenía viajes a 0,00.
 - OpenStreetMap tenía cinco alimentadores bien dibujados que salen de otra estación desde hace
   años. Lo supimos por la lista de la operadora.
 

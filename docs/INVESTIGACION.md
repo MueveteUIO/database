@@ -298,6 +298,9 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 - El tramo de San Carlos de la línea Amaguaña – Cataguango.
 - El precio de las líneas que tienen contrato y no están en el anexo de la ordenanza: las de
   Transsirena, dos de Guadalajara, la Eternit – Granados y otras. La app dice «por confirmar».
+- **La Ofelia – Ciudad Bicentenario** y **La Ofelia – Kartódromo – Rumicucho**: el Municipio las
+  listaba en 2021, a cargo de Transhemisféricos, pero nadie las ha mapeado ni dice por qué calles van.
+- Tanlahua – San Antonio: el anexo de la ordenanza le pone precio (0,40) y nada más.
 - Visitar las líneas: ninguna está confirmada por una visita.
 - Rutas de la lista municipal de 2021 que nadie ha mapeado: La Bota – El Ejido, Collas – La Y, La Tola – La Y, Bonanza – La Y, Llano Grande – Buenos Aires,
   Alborada de la Paz – La Y, Divino Niño – La Y, Paulo VI – Cima de la
@@ -499,7 +502,7 @@ uno, los precios que habíamos tomado de la propuesta que publicó Primicias: co
 - **La 247, San Juan – San Roque**, es un «servicio especial» de madrugada. La app la ofrecía
   todo el día.
 
-- **55 líneas** tienen `sections`: 48 de las 53 interparroquiales y siete urbanas
+- **66 líneas** tienen `sections`: 59 de las 75 interparroquiales y siete urbanas
   (098, 099, 207, 208, 245, 247 y 248). Las escribe `tools/section_fares.py`.
 - **Cotejado el 1 de enero de 2027** con los cuadros que circulan entre los pasajeros:
   coinciden los de Los Chillos (237, 260, 261 y 262) y los del valle de Tumbaco.
@@ -520,10 +523,35 @@ uno, los precios que habíamos tomado de la propuesta que publicó Primicias: co
 - **Tres tramos salen dos veces con precios distintos.** Río Coca–Pifo (0,90 y 0,85) y
   Tumbaco–Aeropuerto (1,85 y 1,50): tomamos el más alto. Tumbaco–Puembo (1,15 y 0,60):
   0,60, el que encaja con los tramos vecinos.
-- **Sin dato**, siguen «por confirmar»: San Juan de Conocoto, Cocotog, las dos de Kinara y
-  La Hospitalaria.
+- **Sin dato**, 16 siguen «por confirmar»: Cocotog, las dos de Kinara, La Hospitalaria, tres de
+  Transsirena, dos de Guadalajara, tres de Libertadores del Valle y otras cuatro. Están en
+  `UNLISTED`, en `tools/section_fares.py`.
 - **247**: el anexo la describe como un servicio de madrugada. Falta confirmar si todo el
   día cuesta lo mismo.
+
+#### Tres cuadros que circulan desde el 1 de enero de 2027
+
+Los cotejamos fila por fila con el anexo el 2 de enero de 2027.
+
+| Cuadro | Quién lo firma | Resultado |
+| --- | --- | --- |
+| [«Ruta 24»](https://www.facebook.com/photo/?fbid=1824738722997435&set=pcb.1824738772997430), pegado en un bus | Cita la ordenanza y el Registro Oficial | Coincide. La app ya cobra 0,75, 0,50 y 0,40 en la 099, y 0,70 en la 098 |
+| [Transhemisféricos](https://www.facebook.com/photo/?fbid=1662827172525405&set=a.362595925881876) | Nadie: sale de una cuenta de TikTok que se declara «no oficial», con el escudo del Municipio | Coincide en la 207, la de Carapungo y las de tramo corto. Pone a El Panecillo el precio de Miraflores: el anexo dice 0,60 y 0,50, no 0,70 y 0,60 |
+| [Quitumbe – Aeropuerto](https://www.facebook.com/photo/?fbid=1835565605244362&set=a.482770813857188) | Una página local; Facebook la marca como hecha con IA | No sirve: tiene viajes a 0,00 y cobra distinto de ida y de vuelta. Hasta Lumbisí el anexo dice 0,60, no 0,80; hasta Tumbaco, 0,90, no 1,20 |
+
+- **Los alimentadores de La Ofelia al norte** son lo único nuevo. El cuadro de Transhemisféricos
+  pide 0,85 de Calacalí a La Marín, 0,65 de Calacalí a El Condado y 0,60 desde La Pampa,
+  Bicentenario y Rumicucho. Ni el anexo de 2026 ni
+  [el de 2020](https://es.scribd.com/document/559359222/Ordenanza-Metropolitana-No-017-2020-Integracion-Subsistemas-Transporte-Anexos)
+  (pág. 134) los nombran, y la ordenanza fija una sola tarifa para el Metrobús-Q. Pero
+  [una guía de San Antonio](https://sanantoniovirtual.com/como-llegar-a-la-mitad-del-mundo.php) y
+  [un hospedaje del Pululahua](https://pululahua-ecolodge.com/geting_here/) ya daban 0,45
+  cuando el pasaje era 0,35. La app mantiene 0,40 y avisa (`PRICE` en `tools/trust.py`).
+  Falta preguntarle a la Secretaría de Movilidad.
+- **Catequilla – San José de Pomasqui** cuesta 0,40 según el anexo. La app lo daba por confirmar.
+- **La Ofelia – Mitad del Mundo** es, en la lista del Municipio, «Ofelia – 13 de Junio –
+  Rumicucho». Su última parada se llamaba Mitad del Mundo y queda a 1,7 km del monumento:
+  quien esperara ese nombre para bajar se pasaba. Ahora se llama Rumicucho.
 
 #### Los que cruzan a otro cantón
 

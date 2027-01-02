@@ -291,8 +291,12 @@ def spoken(line):
     'La Magdalena – Dos Puentes – La Ofelia'
     >>> spoken({"id": "bus_san_juan_de_calderon_247", "sign": "San Juan – San Roque"})
     'San Juan de Calderón – San Roque'
+    >>> spoken({"id": "ali_la_ofelia_mitad_del_mundo", "sign": "La Ofelia – Mitad del Mundo"})
+    'La Ofelia – Mitad del Mundo – Rumicucho'
     """
     places = [SPOKEN.get(p, p) for p in line["sign"].split(" – ")]
+    if line["id"] == "ali_la_ofelia_mitad_del_mundo":
+        places[1:] = ["Mitad del Mundo", "Rumicucho"]  # it goes past the monument
     if line["id"] == "bus_san_juan_de_calderon_247" and places[0] == "San Juan":
         places[0] = "San Juan de Calderón"  # not the one above the old town
     return " – ".join(places)

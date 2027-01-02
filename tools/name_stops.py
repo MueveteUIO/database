@@ -32,6 +32,10 @@ CALLED = {
     "trole_terminal_terrestre_quitumbe": "Quitumbe", "trole_ecovia_el_recreo": "El Recreo",
     "eco_sur_el_recreo": "El Recreo", "eco_sur_guamani": "Guamaní", "eco_de_las_universidades": "Las Universidades",
     "inter_neptal_y_godoy": "Neptaly Godoy", "inter_colegio_san_vicente_paul": "Colegio San Vicente de Paúl",
+    # 1,7 km past the monument: who got off here would have missed it.
+    "ali_mitad_del_mundo": "Rumicucho", "inter_carapungo": "Calle Carapungo",
+    "ali_av_simon_bolivar_san_antonio_de_pichinch_2": "Av. Simón Bolívar, cerca de las Grosellas",
+    "ali_av_simon_bolivar_san_antonio_de_pichinch_3": "Av. Simón Bolívar, cerca de las Grosellas",
 }
 
 AREAS = {"Barrio", "Sector", "Urbanización"}
@@ -156,7 +160,8 @@ class Corners:
                 yield f"{street}, {name}" if area else f"{street}, cerca de {name}"
         for d, *_, w in self.named.near(here, 500):
             if not st.is_code(w["tags"]["name"]) and st.key(w["tags"]["name"]) != st.key(street):
-                yield f"{street}, cerca de {st.street(w['tags']['name'])}"
+                other = re.sub(r"^de (?=las? |los )", "", st.street(w["tags"]["name"]), flags=re.I)
+                yield f"{street}, cerca de {other}"
 
     def village(self, stop, ref):
         """Where the streets have no name: the closest one that has."""
@@ -191,13 +196,13 @@ def main(path, write):
     corners = Corners(path, data)
     named = tidied = 0
     for s in data["stops"]:
-        old = s["name"]
+        new = old = s["name"]
         if s["id"] in CALLED:
             new = CALLED[s["id"]]
         elif NAMELESS.match(old):
             new = corners.name(s)
             named += 1
-        else:
+        elif ", cerca de " not in old:  # ours already, with its capitals
             new = tidy(old)
             tidied += new != old
         if new != old:

@@ -186,6 +186,17 @@ AGAINST = {
     "bus_san_carlos_053": (0, "El Municipio la anuncia hasta La Cristianía; nadie ha mapeado ese tramo."),
 }
 
+# Where riders may be asked for more than the price we know. The ordinance sets
+# one price for the whole Metrobús-Q and lists no other for these feeders, so the
+# app keeps it; but a table nobody signed asks for more since 1 January 2027, and
+# two older guides already gave 0,45. Enough to warn, not to change a price.
+NORTH = "Lleva cambio: circula un cuadro, que el Municipio no ha publicado, con {} en lugar de $0.40."
+PRICE = {
+    "ali_la_ofelia_calacali": NORTH.format("$0.65 de Calacalí a El Condado y $0.85 a La Marín"),
+    "ali_la_ofelia_la_pampa": NORTH.format("$0.60 de La Pampa a La Marín y $0.50 desde Pomasqui"),
+    "ali_la_ofelia_mitad_del_mundo": NORTH.format("$0.55 de Rumicucho a El Condado y $0.60 a La Marín"),
+}
+
 # Who publishes the hours. The rest are an estimate, and say so.
 COMPANY_HOURS = {
     "inter_libvalle_marin_cuarteles", "inter_libvalle_san_pedro", "inter_libvalle_giron_conocoto", "inter_transfloresta",
@@ -243,14 +254,15 @@ def judge(line, today, edited, back):
         if age(kind, date, today) and date > best.get(kind, ""):
             best[kind] = date
     out = {"level": level(points(found, today, less)), "hours": hours, "by": [{"kind": k, "date": d[:7]} for k, d in best.items()]}
-    return out | ({"doubt": said} if said else {})
+    warning = PRICE.get(line["id"])
+    return out | ({"doubt": said} if said else {}) | ({"price": warning} if warning else {})
 
 
 def main(write):
     d = json.loads(DATA.read_text(encoding="utf-8"))
     today, edited, back = d["meta"]["generatedAt"], json.loads((HERE / "osm_dates.json").read_text(encoding="utf-8")), backs()
     ids = {l["id"] for l in d["lines"]}
-    lost = (LISTED_2021 | LISTED_2025 | ALSO.keys() | AGAINST.keys() | COMPANY_HOURS | CITY_HOURS) - ids
+    lost = (LISTED_2021 | LISTED_2025 | ALSO.keys() | AGAINST.keys() | PRICE.keys() | COMPANY_HOURS | CITY_HOURS) - ids
     if lost:
         raise SystemExit(f"ya no están en la red: {sorted(lost)}")
     for l in d["lines"]:

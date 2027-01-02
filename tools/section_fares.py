@@ -319,6 +319,7 @@ LINES = {
     "inter_bolivar_el_comun_nnuu": ("El Común", "@-0.0564,-78.4507 @-0.1082,-78.4590 @-0.1501,-78.4527 @-0.1625,-78.4741 @-0.1770,-78.4788"),
     "inter_carcelen_aeropuerto": ("Collas", "@-0.1007,-78.4693 @-0.1079,-78.4478 @-0.1047,-78.4253 @-0.0886,-78.3968 @-0.1348,-78.3584"),
     "inter_transhemisfericos_carapungo": ("4 de Abril", "@0.0075,-78.4540 @-0.0538,-78.4549 @-0.0655,-78.4534 @-0.1082,-78.4590"),
+    "inter_transhemisfericos_rumicucho": ("40", "@"),  # Catequilla - San José de Pomasqui
     "inter_calderon_el_cisne": ("40", "@"),
     "inter_calderon_san_juan_loma": ("40", "@"),
     "inter_yaruqui_oyambarillo": ("40", "@"),
@@ -332,7 +333,7 @@ UNLISTED = {
     "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
     "inter_argelia_hospitalaria", "inter_libvalle_san_francisco", "inter_calderon_bicentenario",
     "inter_guadalajara_pomasqui", "inter_guadalajara_la_bota", "inter_transsirena_babilonia", "inter_transsirena_marianitas",
-    "inter_transsirena_bonanza", "inter_transhemisfericos_rumicucho", "inter_bolivar_eternit_granados",
+    "inter_transsirena_bonanza", "inter_bolivar_eternit_granados",
     "inter_quinche_cusubamba", "inter_tumbaco_tola_chica",
     # It lists these two, but to another end than the contract's.
     "inter_libvalle_magdalena", "inter_libvalle_san_miguel",
