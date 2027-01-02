@@ -59,7 +59,8 @@ scripts/db psql
 - **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
   con su nombre y su altura, para que la app calcule caminatas reales y las explique
   calle por calle sin conexión. Una vereda dibujada aparte toma el nombre de la calle
-  que acompaña, y los puentes peatonales van marcados. En las esquinas va también
+  que acompaña, y van marcados los puentes peatonales, las avenidas y lo que queda
+  a espaldas de todos (senderos, callejones, pasos bajos). En las esquinas va también
   con qué guiarse («la iglesia San Blas», «el mercado»): qué cuenta y cómo se dice
   está en `tools/landmarks.py`. `relieve` es una carpeta con los
   [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito

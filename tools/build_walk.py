@@ -13,7 +13,7 @@ https://registry.opendata.aws/terrain-tiles/ and the map itself, for
 landmarks.py.
 
 Format, little by little (all numbers are LEB128 varints; signed ones zigzag):
-  "WALK" 3, date (length, ascii yyyy-mm-dd), nodes, edges, names
+  "WALK" 4, date (length, ascii yyyy-mm-dd), nodes, edges, names
   per name:  length in bytes and UTF-8 text, the most used first
   per node:  latitude, longitude (1e-5 degrees) and height (dm), each as the
              difference with the node before
@@ -22,7 +22,8 @@ Format, little by little (all numbers are LEB128 varints; signed ones zigzag):
              first), inner points, and per inner point its latitude and
              longitude as differences
   kind: 0 street or path, 1 steps, 2 highway without pavement, 3 private;
-        plus 4 on a footbridge
+        plus 4 on a footbridge, 8 along an avenue, where there are people and
+        light, or 16 out of sight: a trail, an alley or an underpass
   landmarks, per landmark its words as a name: "la iglesia San Blas"
   corners with one, per corner its node (difference with the one before) and
              its landmark (0 the first)
@@ -56,9 +57,12 @@ WALKABLE = {
 FEET = {"yes", "designated", "permissive", "destination"}
 SHUT = {"private", "no", "permit"}
 STREET, STEPS, HIGHWAY, PRIVATE = range(4)
-FOOTBRIDGE = 4
+# Metres of underpass that people do walk, with no pavement on the map.
+UNDERPASS = 100
+FOOTBRIDGE, AVENUE, HIDDEN = 4, 8, 16
 
 ON_FOOT = {"footway", "path", "pedestrian", "steps", "cycleway", "corridor", "bridleway"}
+AVENUES = {f"{road}{link}" for road in ("trunk", "primary", "secondary", "tertiary") for link in ("", "_link")}
 # What somebody wrote in the name of a way that has none.
 NAMELESS = re.compile(
     r"(acera|vereda|sendero|camino|pasaje|paso|puente|gradas|escalinata|entrada|salida|calle|manzana|urbana|no se)?"
@@ -71,6 +75,21 @@ PIECE = 150  # longest piece of street: its two ends give the slope
 SLACK = 1.5  # metres a drawn walk may cut a corner
 
 
+def for_feet(tags):
+    """Whether somebody noted that the way has room for people."""
+    sides = "sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right"
+    return tags.get("foot") in FEET or any(tags.get(k, "no") not in ("no", "none") for k in sides)
+
+
+def under_ground(tags):
+    """Whether a way goes through a tunnel or an underpass.
+
+    >>> under_ground({"tunnel": "yes"}), under_ground({"tunnel": "building_passage"}), under_ground({})
+    (True, False, False)
+    """
+    return tags.get("tunnel", "no") not in ("no", "building_passage")
+
+
 def kind_of(tags):
     """How a way is walked, or None if it is not."""
     road, foot = tags.get("highway"), tags.get("foot")
@@ -80,10 +99,23 @@ def kind_of(tags):
         return PRIVATE
     if road == "steps":
         return STEPS
-    pavement = any(tags.get(k, "no") not in ("no", "none") for k in ("sidewalk", "sidewalk:both", "sidewalk:left", "sidewalk:right"))
-    if road in ("trunk", "trunk_link", "motorway") and foot not in FEET and not pavement:
+    if road in ("trunk", "trunk_link", "motorway") and not for_feet(tags):
         return HIGHWAY
     return STREET
+
+
+def seen_of(tags):
+    """Whether a way is an avenue or out of everybody's sight, as a flag.
+
+    >>> [seen_of({"highway": h}) for h in ("tertiary", "residential", "track")]
+    [8, 0, 16]
+    >>> seen_of({"highway": "service", "service": "alley"}), seen_of({"highway": "tertiary", "tunnel": "yes"})
+    (16, 16)
+    """
+    road = tags["highway"]
+    if under_ground(tags) or road in ("path", "track", "bridleway") or tags.get("service") == "alley":
+        return HIDDEN
+    return AVENUE if road in AVENUES else 0
 
 
 def name_of(tags):
@@ -103,12 +135,13 @@ def name_of(tags):
 
 def beside(edges, at):
     """The pieces, those of a pavement or a cycle lane with the name of the
-    street they run along: OpenStreetMap draws them apart and without it."""
+    street they run along: OpenStreetMap draws them apart and without it. The
+    one of an avenue is the avenue."""
     named = Segments(50)
     for _, _, name, road, run in edges:
         if name and road in DRIVABLE:
             for a, b in zip(run, run[1:]):
-                named.add(at[a], at[b], name)
+                named.add(at[a], at[b], (name, road in AVENUES))
     out, given = [], 0
     for kind, up, name, road, run in edges:
         if not name and road in ON_FOOT and road != "steps" and not up:
@@ -129,7 +162,9 @@ def beside(edges, at):
                             break
             best = votes.most_common(1)
             if best and asked >= 15 and best[0][1] >= .6 * asked:
-                name = best[0][0]
+                name, avenue = best[0][0]
+                if avenue and kind & 3 == STREET:
+                    kind = kind & ~HIDDEN | AVENUE
                 given += 1
         out.append((kind, up, name, road, run))
     print(f"{given} pavements take the name of their street")
@@ -269,6 +304,11 @@ def near_stops():
     return near
 
 
+def metres_along(ids, at):
+    """Metres along the nodes of a way."""
+    return sum(dist(at[a], at[b]) for a, b in zip(ids, ids[1:]))
+
+
 def pieces(raw):
     """Pieces of street between junctions: (kind, on a bridge, name, road, node ids)."""
     at, near = {}, near_stops()
@@ -283,10 +323,14 @@ def pieces(raw):
         if not near(at[ids[0]]) and not near(at[ids[-1]]):
             continue
         t = w["tags"]
+        if under_ground(t) and t["highway"] not in ON_FOOT and not for_feet(t) and metres_along(ids, at) > UNDERPASS:
+            continue  # a tunnel for cars; a short underpass may be the only way across
         bridge = t.get("bridge", "no") != "no"
-        up = bridge or t.get("tunnel", "no") not in ("no", "building_passage")
+        up = bridge or under_ground(t)
         if bridge and t["highway"] in ON_FOOT:
             kind += FOOTBRIDGE
+        if kind & 3 == STREET:
+            kind += seen_of(t)
         ways.append(((kind, up, name_of(t), t["highway"]), ids))
         uses.update(set(ids))
         uses.update((ids[0], ids[-1]))
@@ -401,7 +445,7 @@ def main(streets, tiles, source, date):
     marks = landmarks_at({n: at[i] for n, i in enumerate(order) if meet[n] > 2}, source)
     words = by_use(marks.values())
 
-    out = bytearray(b"WALK\x03")
+    out = bytearray(b"WALK\x04")
 
     def text(s):
         varint(out, len(s.encode()))
