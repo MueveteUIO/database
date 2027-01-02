@@ -37,7 +37,12 @@ scripts/db psql
   `cityHolidays`: las del Municipio tienen su propia regla (`migrations/V005`).
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
   `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea, y
-  `tools/announced.py` tiene las líneas que se anunciaron y nadie ha mapeado.
+  `tools/announced.py` tiene las líneas que se anunciaron y nadie ha mapeado. Las de
+  `tools/contracts.py` salen de los contratos de las compañías con el Municipio: calle por
+  calle (`tools/by_street.py`), con su horario oficial.
+- **Paradas aproximadas**: donde nadie ha mapeado paradas, `update_lines.py` pone esquinas
+  por las que pasa el bus, con `approx: true`.
+
 
   ```bash
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de

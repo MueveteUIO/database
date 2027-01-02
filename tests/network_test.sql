@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(32);
+select plan(34);
 
 \set original `cat /data/transit_uio.json`
 create temp table original as select :'original'::jsonb as doc;
@@ -83,6 +83,16 @@ from runs r join network.line l on l.id = r.line;
 select is(network.headway_min(l, '2027-01-01 07:30-05'), l.headway_off_min,
           'no rush hour on New Year''s Day')
 from network.line l where l.id = 'trole_c1';
+
+-- The contract of this one gives 10/11 minutes on weekdays, 15 on a Saturday and 23 on a Sunday
+select is(
+  array(select network.headway_min(l, t) from network.line l,
+        unnest(array['2027-01-04 07:30-05', '2027-01-04 11:00-05', '2027-01-09 07:30-05',
+                     '2027-01-10 11:00-05', '2027-02-08 07:30-05']::timestamptz[]) with ordinality u(t, n)
+        where l.id = 'bus_reino_de_quito_096' order by n),
+  array[10, 11, 15, 23, 23]::numeric[], 'the interval of each day, and of a holiday');
+select ok((select bool_or(approx) and not bool_and(approx) from network.stop where active),
+          'a corner nobody mapped says so');
 
 select * from finish();
 rollback;

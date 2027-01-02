@@ -10,6 +10,7 @@ una que no la pase.
 | Fuente | Puntos | Qué hace falta |
 | --- | --- | --- |
 | El Municipio, o la operadora pública con sus propias líneas | 3 | Nada más |
+| El contrato que el Municipio firmó con la compañía | 2 | Alcanza justo |
 | La compañía, con la línea que maneja | 2 | Alcanza justo |
 | La ley que le fija el precio | 1,5 | Otra fuente: un precio no es un bus |
 | La prensa, un estudio, OpenStreetMap | 1 | Otras dos |
@@ -20,9 +21,11 @@ una que no la pase.
   antes de mandar a alguien a esperarla.
 - **Cada quien cuenta una vez.** Diez diarios que copian el mismo boletín son un boletín, y
   cuarenta comentarios iguales pueden ser la misma cadena.
+- **El contrato dice lo que la compañía tiene que hacer**, no lo que hace: por eso vale menos
+  que un aviso del Municipio. Lo publica el Municipio, así que los dos cuentan como una voz.
 - **Lo nuestro no cuenta.** Los buscadores ya devuelven nuestras páginas.
 - **Lo viejo se gasta**: vale entero dos años, la mitad hasta los seis, y después nada. El
-  precio vigente no envejece: lo reemplaza otro.
+  precio y el contrato vigentes no envejecen: los reemplaza otro.
 - **Una fuente en contra resta.** Si es el Municipio, la ficha de la línea cuenta la duda.
 
 Para las **tarifas** es al revés: manda la ley, y la prensa o un comentario solo sirven para
@@ -47,6 +50,9 @@ frecuencia; como mucho, pone una advertencia.
   también dice que las recortó, y no hasta dónde. El mapa las dibuja enteras. Están fuera.
 - OpenStreetMap tenía cinco alimentadores bien dibujados que salen de otra estación desde hace
   años. Lo supimos por la lista de la operadora.
+
+- La hoja de contrato de Ciudad Bicentenario – San Juan Loma repite los kilómetros de la hoja
+  anterior. La de Semgyllfor 069 pone un intervalo de «18:00» horas los domingos: son 18 minutos.
 
 ## Lo que queda por ver en la calle
 
