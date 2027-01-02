@@ -559,8 +559,9 @@ def main(source, write):
 
     finish(data, stops, source)
     for line in data["lines"]:
+        line["sign"] = catalog.spoken(line)
         was = before.get(line["id"], {})
-        later = {"lastVerified": today}
+        later = {"lastVerified": today, "trust": None, "verified": None}  # trust.py writes the last two
         if line["mode"] not in ("bus_urbano", "interparroquial"):
             later |= dict.fromkeys(("notes", "schedule", "headwayMin"))  # trunk_lines.py writes them
         if {**was, **later} == {**line, **later}:
@@ -708,7 +709,7 @@ def note(ret, moved, guessed, added, total, further=None):
 KEYS = (
     "id", "code", "name", "mode", "operator", "color", "popularName", "badge", "sign", "oneWay", "avgSpeedKmh",
     "headwayMin", "schedule", "verified", "stopIds", "shape", "returnStopIds", "returnShape", "shapeInferred",
-    "lengthKm", "source", "lastVerified", "notes",
+    "lengthKm", "source", "lastVerified", "notes", "trust",
 )
 
 
