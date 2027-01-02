@@ -26,6 +26,8 @@ CALLED = {
     "bus_parada_cci": "CCI", "bus_q10_cotocollao": "Cotocollao", "bus_r3_setramas": "Setramas",
     "inter_oyacoto_sector_1_integrado_trole_termina": "Oyacoto Sector 1", "inter_2km_ofelia": "La Ofelia",
     "bus_issac_barrero": "Isaac Barrera", "inter_lizardo_berrera": "Lizardo Becerra", "bus_amuru_nan_trole": "Amaru Ñan",
+    "trole_terminal_terrestre_quitumbe": "Quitumbe", "trole_ecovia_el_recreo": "El Recreo",
+    "eco_sur_el_recreo": "El Recreo", "eco_sur_guamani": "Guamaní", "eco_de_las_universidades": "Las Universidades",
     "inter_neptal_y_godoy": "Neptaly Godoy", "inter_colegio_san_vicente_paul": "Colegio San Vicente de Paúl",
 }
 
