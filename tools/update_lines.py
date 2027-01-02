@@ -634,6 +634,9 @@ def work(roads, stops, line, go, ret, hub, moved, today):
 
     first = place_stops(stops, go, mode, known, hub, alone, say)
     second = place_stops(stops, ret, mode, known, hub, True, say) if ret else None
+    shut = announced.SKIPPED.get(line["id"], ())
+    first = [(m, s) for m, s in first if s.get("id") not in shut]
+    second = second and [(m, s) for m, s in second if s.get("id") not in shut]
     if mode not in STREET:
         # A trunk line is its stations: past the last one there is a depot.
         go["path"] = cut(roads, go["path"], first[0][0], first[-1][0])

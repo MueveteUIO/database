@@ -122,6 +122,10 @@ def marco_polo(id, badge, sign, code, places, hours, headway, said):
         notes=f"{DRAWN.format('la cooperativa')} {said}")
 
 
+# Stops a line no longer makes. Transfloresta's move was called provisional, and
+# nobody has said it is over: better the next stop than one where it goes by.
+SKIPPED = {"inter_transfloresta": {"inter_ingreso_al_parque_de_cumbaya"}}
+
 # Avenida Simón Bolívar, from north to south.
 GUALO = (-0.12610, -78.44800, "Puente de Gualo")
 ZAMBIZA = (-0.14755, -78.44880, "Zámbiza")
