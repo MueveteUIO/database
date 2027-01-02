@@ -25,6 +25,9 @@ scripts/db psql
 - **Red o tarifas**: `data/transit_uio.json` es la única fuente; la app lleva una
   copia para funcionar sin conexión. Un cambio de precio es una entrada nueva con
   `validFrom`, y se cierra la anterior con `validUntil`.
+- **Qué tan seguro es un dato**: [docs/FUENTES.md](docs/FUENTES.md) dice cuánto vale cada tipo de
+  fuente, y `tools/trust.py` hace la cuenta para cada línea y la deja en `trust`. Una línea que
+  solo respaldan comentarios u otras apps no pasa `tools/check.py`.
 - **Tarifas por tramo**: los buses a los valles y las parroquias cobran según dónde se
   sube y dónde se baja. Los precios y el inicio de cada tramo están en
   `tools/section_fares.py`; el programa los escribe en `sections`, dentro de cada línea.
@@ -43,6 +46,8 @@ scripts/db psql
   python -I tools/trunk_lines.py --write
   python -I tools/name_stops.py calles.json --write
   python -I tools/section_fares.py --write
+  python -I tools/osm_dates.py   # cuándo se editó cada recorrido
+  python -I tools/trust.py --write
   python -I tools/build_walk.py calles.json relieve ecuador.osm.pbf 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -P tools/build_places.py build quito_places.parquet calles.json alone

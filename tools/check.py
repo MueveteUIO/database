@@ -17,6 +17,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import trust  # noqa: E402
 from osm_map import WIDE  # noqa: E402
 from osm_pbf import BOX as CUT  # noqa: E402
 from tiles import WORLD, hilbert, project  # noqa: E402
@@ -25,6 +26,7 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.js
 MODES = {"metro", "trolebus", "ecovia", "corredor", "bus_urbano", "alimentador", "interparroquial"}
 BOX = (-0.45, 0.10, -78.65, -78.20)  # Amaguaña to Calacalí, Lloa to El Quinche
 KY, KX = 110574.0, 111320.0  # metres per degree at the equator
+PLURAL = {"confirmada": "confirmadas", "respaldada": "respaldadas", "debil": "débiles"}
 EDGE = 1500  # metres; a line this close to where the map was cut may go on past it
 
 
@@ -266,6 +268,25 @@ def relief(raw, stops):
     return bad + [f"{p['id']}: no hay relieve ahí" for p in stops if number_at(near, p["lat"], p["lng"]) not in found]
 
 
+def believed(line):
+    """What is wrong with who backs a line (trust.py)."""
+    t = line.get("trust")
+    if not t:
+        return ["nadie dice quién la respalda; corre trust.py"]
+    bad, kinds = [], {w["kind"] for w in t["by"]}
+    if t["level"] not in PLURAL:
+        bad.append(f"nivel {t['level']}")
+    if kinds - trust.WEIGHT.keys():
+        bad.append(f"fuentes desconocidas {sorted(kinds - trust.WEIGHT.keys())}")
+    if kinds <= {"pasajeros", "app"}:
+        bad.append("solo la respaldan comentarios u otras apps: no puede estar en la red")
+    if t["hours"] not in ("municipio", "operadora", "estimado"):
+        bad.append(f"horario según {t['hours']}")
+    if line["verified"] != (t["level"] == "confirmada"):
+        bad.append("verified no dice lo mismo que trust")
+    return bad
+
+
 def main(path):
     d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     bad, gaps = [], {}
@@ -296,6 +317,7 @@ def main(path):
         if l["oneWay"] and "returnShape" in l:
             bad.append(f"{i}: es de un solo sentido y tiene vuelta")
         bad += hours(l)
+        bad += [f"{i}: {b}" for b in believed(l)]
         if "sections" in l:
             bad += sections(l)
         for ids, shape in (("stopIds", "shape"), ("returnStopIds", "returnShape")):
@@ -356,7 +378,8 @@ def main(path):
     back = sum("returnShape" in l for l in d["lines"])
     print(f"{len(lines)} líneas, {len(stops)} paradas, {back} líneas con ida y vuelta propias, "
           f"{sum(l.get('shapeInferred', False) for l in d['lines'])} con recorrido estimado, "
-          f"{sum(l['verified'] for l in d['lines'])} verificadas")
+          f""
+          + ", ".join(f"{n} {PLURAL[k]}" for k, n in collections.Counter(l["trust"]["level"] for l in d["lines"] if "trust" in l).most_common()))
     print(", ".join(f"{m} {n}" for m, n in count.most_common()))
     print(f"{sum('sections' in l for l in d['lines'])} líneas con tarifa por tramo")
     far = sorted(gaps, key=gaps.get, reverse=True)
