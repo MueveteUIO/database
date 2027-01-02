@@ -528,6 +528,7 @@ def main(source, write):
             line["badge"] = f"Alimentador {catalog.FEEDER_BADGES[line['id']]}"
     data["lines"] += [l for l, _ in new if l["id"] not in old]
     for line in data["lines"]:
+        line.update(announced.RENAMED.get(line["id"], {}))
         if line["id"] in announced.HOURS:
             *days, headway, _ = announced.HOURS[line["id"]]
             line.update(hours(days, headway))

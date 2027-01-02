@@ -55,7 +55,7 @@ def to_edge(p):
 
 def streets(raw, stops):
     """What is wrong with the streets file (format in build_walk.py)."""
-    if raw[:5] != b"WALK\x03":
+    if raw[:5] != b"WALK\x04":
         return ["walk_uio.bin: no es un archivo de calles"]
     at = 5
 
@@ -93,7 +93,7 @@ def streets(raw, stops):
     for _ in range(edges):
         a += number()
         b = a + signed()
-        if not (a < nodes and 0 <= b < nodes) or number() > 7 or number() > names:
+        if not (a < nodes and 0 <= b < nodes) or number() > 31 or number() > names:
             return bad + ["walk_uio.bin: un tramo no tiene sentido"]
         for _ in range(2 * number()):
             signed()

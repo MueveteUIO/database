@@ -171,6 +171,9 @@ LINES = {
     "inter_termas_palmeras": ("260", [0, 8, 11, 14, 17, 26, 33, 38, 41, 47]),
     "inter_termas_nacional": ("261", [0, 7, 10, 12, 14, 17, 29, 33, 41, 46]),
     "inter_expresantisana": ("219", [0, 7, 11, 14, 17, 20, 24, 25, 33, 38, 40, 47]),
+    # To Metro San Francisco they charge what they did to La Marín.
+    "inter_termas_san_francisco": ("237", [0, 12, 15, 18, 21, 33, 38, 43, 51]),
+    "inter_expresantisana_san_francisco": ("219", [0, 12, 16, 19, 22, 25, 29, 30, 38, 43, 45, 52]),
     "inter_reina_quinche": ("235", [0, 8, 13, 20, 28, 31, 37, 42, 47, 51, 56, 59]),
     "inter_yaruqui": ("235", [0, 8, 13, 21, 29, 32, 38, 43, 48]),
     "inter_riococa_pifo": ("pifo", [0, 8, 13, 21, 28, 31, 38, 45]),
@@ -209,6 +212,9 @@ UNLISTED = {
     "inter_vingala_giron", "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
     "inter_marco_polo_loreto", "inter_marco_polo_jatumpungo", "inter_marco_polo_san_fernando",
     "inter_marco_polo_cusubamba", "inter_los_chillos_quitumbe", "inter_argelia_hospitalaria",
+    "inter_condorvall_albornoz", "inter_condorvall_fajardo", "inter_condorvall_tubos",
+    "inter_los_chillos_cotogchoa", "inter_los_chillos_fajardo", "inter_amaguana_tambillo",
+    "inter_libvalle_san_francisco",
 }
 
 

@@ -19,7 +19,7 @@ oficial de la Ordenanza Metropolitana 127-2026.
 | Buses eléctricos | USD 0,45 en el borrador de julio y en [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/28/pasaje-de-bus-en-quito-subira-a-40-centavos-desde-enero-estas-seran-las-nuevas-tarifas/); los demás medios no lo mencionan. |
 | Discapacidad | Desaparece la tarifa de 0,10 y se paga la mitad: **0,20**. En la Corte Constitucional desde septiembre. |
 | Cómo lo cuentan los pasajeros | El mismo 1 de enero preguntaban quién aprobó cobrar más de 0,40. Son los tramos del anexo; la app enlaza la tabla y dice a quién llamar. |
-| Universitarios | Pagan completo. La Alcaldía anunció para fines de enero un proyecto de descuento. |
+| Universitarios | Pagan completo. El alcalde anunció el 29 de diciembre una ordenanza de descuento para fines de enero: primero Metro, Trolebús y Ecovía, y después los buses. No dijo cuánto ni desde cuándo, y falta que la apruebe el Concejo ([El Comercio](https://www.elcomercio.com/actualidad/quito/pabel-munoz-anuncia-propuesta-reducir-pasaje-universitarios-quito/)). |
 | Metro | Sigue en **0,45**, según la prensa del 1 de enero. El pasaje integrado de 0,60 con el Trole o la Ecovía no se cobra todavía; lo prevén para el segundo semestre. |
 | Contratos | Los de más de 3.000 buses vencen ese día; el Municipio anunció una prórroga de un año. |
 | GPS de flota (SAE) e información al usuario (SIU) | 2.896 buses ya se conectan al centro de monitoreo, que los ve solo el Municipio. Anuncian para marzo o abril una aplicación con horarios y rutas. No hay GTFS ni GPS público. |
@@ -50,8 +50,8 @@ Fuentes: [La Hora](https://www.lahora.com.ec/quito/pese-a-incumplimientos-y-retr
 
 ## La red vigente
 
-Rehecha el 1 de enero de 2027: **210 líneas y 2.070 paradas**, 3.535 km de
-recorridos. Son 107 buses urbanos, 47 alimentadores, 44 interparroquiales,
+Rehecha el 2 de enero de 2027: **219 líneas y 2.105 paradas**, 3.800 km de
+recorridos. Son 107 buses urbanos, 47 alimentadores, 53 interparroquiales,
 4 circuitos de la Ecovía, 3 del Trolebús, 2 corredores y el Metro.
 
 ### De dónde sale
@@ -62,17 +62,17 @@ recorridos. Son 107 buses urbanos, 47 alimentadores, 44 interparroquiales,
 - **Recorrido**: las calles de la relación de cada línea, unidas en el sentido en
   que circula el bus. Donde falta una calle, se busca el camino más corto que
   respeta los sentidos; en la mayoría de líneas eso es menos del 8 % del trazado.
-- **Ida y vuelta**: 189 líneas tienen los dos sentidos por separado
+- **Ida y vuelta**: 203 líneas tienen los dos sentidos por separado
   (`returnStopIds`, `returnShape`). Las otras 16, incluido el Metro, vuelven por
   las mismas calles, o nadie ha mapeado la vuelta y la ficha lo dice.
 - **Paradas**: primero las que lista la relación. En los tramos sin ninguna se
-  usan las que hay en la acera por donde pasa ese sentido. En 155 líneas hay
+  usan las que hay en la acera por donde pasa ese sentido. En 156 líneas hay
   alguna deducida así: el bus pasa por ahí, pero puede no detenerse.
 - **Nombres**: una parada sin nombre toma el de su esquina.
 
 ### Las calles para caminar
 
-`data/walk_uio.bin` tiene 181.247 esquinas y 224.671 tramos del mismo extracto de
+`data/walk_uio.bin` tiene 183.492 esquinas y 227.250 tramos del mismo extracto de
 OpenStreetMap, en 2,3 MB. La altura viene de los
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM, unos 30 m por
 punto). El satélite ve techos y árboles además del suelo, así que primero se quita
@@ -81,18 +81,28 @@ quebradas quedan como estaban. Una cresta angosta, en cambio, pierde la punta: e
 de las esquinas baja más de 10 m, y las que más bajan están en las afueras. En un
 puente se interpola entre sus extremos.
 
+Cada tramo dice además si es una avenida o su vereda (27.362) o si queda a espaldas
+de todos: senderos, callejones y pasos bajos (6.962). La app prefiere lo primero. Son
+rasgos que se ven en el mapa. **No marcamos barrios como peligrosos**: los robos se
+publican por administración zonal, no por calle
+([mapa de seguridad](https://github.com/juanmasvc-source/mapa-seguridad-quito)), y eso
+no alcanza para decirle a nadie por dónde no ir.
+
+Los túneles de carros de más de 100 m quedan fuera si nadie anotó una vereda. Hasta
+enero de 2027 la app podía mandar a pie por el viaducto 24 de Mayo.
+
 Sirve para no prometer caminatas imposibles. Entre un lugar cualquiera y una parada
 a menos de 1 km, la caminata mediana mide 1,31 veces la línea recta, y una de cada
 diez, 1,64 veces o más. En las quebradas de los valles, el 3 % de esas paradas no se
 alcanza en 1,6 km a pie.
 
-El 52 % de los tramos lleva el nombre de su calle (9.166 nombres distintos). Se
+El 51 % de los tramos lleva el nombre de su calle (9.246 nombres distintos). Se
 prefiere el nombre al código: «Ramírez Dávalos» y no «N22». El mapa dibuja aparte
 muchas veredas y ciclovías, y sin nombre: si van a menos de 20 m de una calle y en
-su misma dirección, toman el de ella. Son 10.778 tramos. Lo que alguien escribió
+su misma dirección, toman el de ella. Son 10.787 tramos. Lo que alguien escribió
 donde no hay nombre («acera», «S/N») se descarta.
 
-En 15.583 esquinas hay algo con qué guiarse, entre 826 señas distintas: iglesias,
+En 15.725 esquinas hay algo con qué guiarse, entre 843 señas distintas: iglesias,
 parques, mercados, hospitales, colegios, gasolineras y algunas cadenas. Solo cuenta lo
 que reconoce quien no es del barrio; un consultorio o una tienda, no. Va una por
 esquina, a menos de 35 m del borde de un lugar o de 28 m de su punto.
@@ -184,7 +194,7 @@ Al probar viajes al azar, siete de cada cien no tenían ruta a plena luz del dí
 siempre por lo mismo: no había ninguna parada a 2,5 km. Lloa, Amaguaña, el camino de Pifo
 a Sangolquí y medio Sangolquí tienen bus, pero OpenStreetMap no lo dibuja.
 
-`tools/announced.py` tiene doce líneas que anunció el Municipio o la propia cooperativa,
+`tools/announced.py` tiene 21 líneas que anunció el Municipio o la propia cooperativa,
 y la prolongación de otras dos: hasta Amaguaña y hasta la Universidad Central. Los puntos por los que pasan salen del anuncio.
 Entre un punto y el siguiente, el recorrido es el camino más corto que respeta los
 sentidos: **es una suposición**. Llevan `shapeInferred: true`, y la app y la web lo avisan
@@ -199,6 +209,9 @@ en la ficha.
 | La Argelia – Conocoto – La Hospitalaria | [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/) (oct-2025) | la misma nota: solo de lunes a viernes |
 | Av. Simón Bolívar: Carapungo – Quitumbe, Carapungo – Cumbayá, Chillogallo – Cumbayá, Terminal Quitumbe – Terminal Carcelén y San Juan de Calderón – Naciones Unidas | Los puntos de la [tabla de tarifas](https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf) de la ordenanza | Ninguna fuente: es una estimación |
 | La Floresta – Universidad Central (Transfloresta) | [El Universo](https://www.eluniverso.com/noticias/ecuador/quito-ruta-cumbaya-universidad-central-nota/) (ene-2024) y Cumbayá al Día (dic-2023), calle por calle | Tumbaco Informado (ene-2024) |
+| Universidad Central – ESPE – Albornoz y – Fajardo (Cóndorvall) | [Mapa de paradas de Rumiñahui](https://www.scribd.com/document/377136111/1-Parada-Final), con la ANT y Quito (sin fecha) | [Folleto de la compañía](https://repositorio.puce.edu.ec/bitstreams/e1729ab5-e390-4366-9ed7-a49cfc8761f6/download): 5:30 a 22:00 de lunes a viernes. La frecuencia es una estimación |
+| La Marín – Los Tubos (Cóndorvall), – Cotogchoa y – Fajardo (Los Chillos), – Amaguaña – Tambillo | [Planos del Municipio](<https://www7.quito.gob.ec/mdmq_ordenanzas/comisiones%20del%20concejo/Movilidad/2017/2017-09-05/1.%20Rutas%20y%20frecuencias/rutas%20y%20frecuencias/Anexo%20II.%20Valle%20de%20los%20Chillos%20(1).pdf>) (sep-2017) | Frecuencia de los mismos planos; el horario, salvo el de Cóndorvall, es una estimación |
+| Metro San Francisco – La Merced, – San Juan de Conocoto y – San Alfonso | [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2025/07/07/cuales-son-las-rutas-de-buses-de-conexion-directa-del-valle-de-los-chillos-con-el-metro-de-quito/) (jul-2025) y [Quito Informa](https://www.quitoinforma.gob.ec/2025/10/22/estas-son-las-rutas-implementadas-para-facilitar-la-movilidad-diaria-de-miles-de-vecinos-en-toda-la-ciudad/) (oct-2025) | las mismas notas: de lunes a viernes, de 6:00 a 18:00 |
 | Los Cuarteles – Amaguaña | [Verdad y Punto](http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html) | [Libertadores del Valle](https://www.cialibertadoresdelvalle.com/rutas.php) |
 
 La página de Marco Polo no dice quién la hizo, así que no podemos asegurar que sea la
@@ -207,6 +220,20 @@ oficial. Cashapamba – Quitumbe se quedó fuera: solo encontramos la propuesta.
 Los buses de la Simón Bolívar llevan más de diez años en la calle y la ordenanza les
 fija precio, pero nadie publica quién lleva cada ruta ni a qué hora. Sus paradas son las
 que alguien mapeó junto a la avenida.
+
+**Cóndorvall y Vingala** son los buses de las universidades al valle. Vingala ya estaba,
+con el nombre que le da el mapa («El Girón»), y nadie la encontraba: ahora dice
+«U. Católica – ESPE – Selva Alegre». El Municipio le programó en 2017 un bus cada 2,7
+minutos con 44 unidades; la app decía cada 10 a 20. Las dos cruzan a otro cantón, y su
+tarifa la fija la ANT: en 2019 era de 0,50 de la Universidad Central a Sangolquí
+([tabla](https://www.mit.gob.ec/wp-content/uploads/downloads/2019/10/ant_tarifas-inter-e-intraprovincial-OCTUBRE-2019.pdf)).
+No encontramos la de 2027.
+
+Los planos de 2017 son imágenes. Los pusimos sobre el mapa con 37 puntos de Vingala, que
+sí está mapeada: el error mediano es de 22 m y el mayor, de 64.
+
+**Metro San Francisco** empezó como plan piloto de 40 días. La nota de octubre de 2025 lo
+da por implementado; no hemos visto nada de 2026 que lo confirme.
 
 Desde el 7 de septiembre de 2026 Transfloresta no para en la entrada al parque de Cumbayá,
 sino en el semáforo cercano a la antigua estación del tren
@@ -218,13 +245,20 @@ Tres líneas de Libertadores del Valle dejaron el horario general, que terminaba
 
 ### Qué falta
 
-- Nono, Cotogchoa, Tambillo, Atahualpa, Perucho y Puéllaro siguen sin bus: no
+- Nono, Atahualpa, Perucho y Puéllaro siguen sin bus: no
   encontramos una fuente que diga por dónde pasa.
 - `tools/check.py` lista las líneas con más de 3 km sin paradas. El bus sí para ahí,
   pero nadie ha mapeado dónde. No las inventamos.
-- Visitar las líneas: solo 17 de 205 tienen `verified: true`, y ninguna por visita.
+- Visitar las líneas: solo 17 de 219 tienen `verified: true`, y ninguna por visita.
 - Los nocturnos, varios alimentadores del sur y la ruta Río Coca – El Labrador, que en
   2025 salía cada 14 minutos.
+- Desde diciembre de 2025 una línea que va a San Pablo llega a Guápulo, cada 15 minutos
+  ([Quito Informa](https://www.quitoinforma.gob.ec/2025/12/02/guapulo-ya-tiene-conexion-con-el-metro-y-ecovia-extension-de-ruta-de-transporte-acerca-a-mas-de-4-700-vecinos/)).
+  La nota no dice de qué operadora es. Guápulo tiene mientras tanto la 021.
+- Cada cuánto pasa de verdad un bus de barrio. Para casi todos usamos 8 minutos en hora
+  pico y 15 el resto. En abril de 2026 varios pasajeros de la 069 contaban esperas de 30
+  a 45 ([Semgyllfor](https://www.tiktok.com/@semgyllfor/video/7633348880414870802)), y la
+  app ya dice de 20 a 35.
 - Quién lleva a Guamaní los domingos, cuando la E1 no sale. Ninguna fuente lo dice;
   dejamos la E1R con el horario general.
 - Si la E1 ya volvió a su ruta: en agosto se suspendió «cerca de un mes» por las obras
@@ -402,7 +436,7 @@ baja. Los precios son los del
 Primicias. El archivo dice «Propuesta»: coincide con lo que la prensa dio por aprobado,
 pero no lo hemos cotejado con el Registro Oficial.
 
-- **41 líneas** tienen `sections`: 34 de las 44 interparroquiales y siete urbanas
+- **43 líneas** tienen `sections`: 36 de las 53 interparroquiales y siete urbanas
   (098, 099, 207, 208, 245, 247 y 248). Las escribe `tools/section_fares.py`.
 - **Cotejado el 1 de enero de 2027** con los cuadros que circulan entre los pasajeros:
   coinciden los de Los Chillos (237, 260, 261 y 262) y los del valle de Tumbaco.
@@ -423,8 +457,8 @@ pero no lo hemos cotejado con el Registro Oficial.
 - **Tres tramos salen dos veces con precios distintos.** Río Coca–Pifo (0,90 y 0,85) y
   Tumbaco–Aeropuerto (1,85 y 1,50): tomamos el más alto. Tumbaco–Puembo (1,15 y 0,60):
   0,60, el que encaja con los tramos vecinos.
-- **Sin dato**, siguen «por confirmar»: Vingala a Selva Alegre (intercantonal, la fija la
-  ANT), Cocotog, las dos de Kinara, las cuatro de Marco Polo, Los Chillos y La
+- **Sin dato**, siguen «por confirmar»: Vingala, Cóndorvall, las dos de Los Chillos por
+  La Loma y la de Tambillo (llegan a otro cantón), San Juan de Conocoto, Cocotog, las dos de Kinara, las cuatro de Marco Polo, Los Chillos y La
   Hospitalaria.
 - **247**: el anexo la describe como un servicio de madrugada. Falta confirmar si todo el
   día cuesta lo mismo.

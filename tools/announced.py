@@ -35,6 +35,15 @@ QUITUMBE = "https://repositorio.puce.edu.ec/server/api/core/bitstreams/ca24a31a-
 # The fare annex of the ordinance: it lists, in order, the places each bus goes by.
 ANNEX = ("https://www.primicias.ec/uploads/files/2026/09/09/"
          "Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf")
+# The city's own map of each bus to Los Chillos, with its fleet and interval.
+CHILLOS_MAPS = ("https://www7.quito.gob.ec/mdmq_ordenanzas/comisiones%20del%20concejo/Movilidad/2017/2017-09-05/"
+                "1.%20Rutas%20y%20frecuencias/rutas%20y%20frecuencias/Anexo%20II.%20Valle%20de%20los%20Chillos%20(1).pdf")
+# The map of stops of Rumiñahui, the ANT and Quito.
+RUMINAHUI = "https://www.scribd.com/document/377136111/1-Parada-Final"
+CONDORVALL = "https://repositorio.puce.edu.ec/bitstreams/e1729ab5-e390-4366-9ed7-a49cfc8761f6/download"
+SAN_FRANCISCO = ("https://www.metroecuador.com.ec/noticias/2025/07/07/"
+                 "cuales-son-las-rutas-de-buses-de-conexion-directa-del-valle-de-los-chillos-con-el-metro-de-quito/")
+SEMGYLLFOR = "https://www.tiktok.com/@semgyllfor/video/7633348880414870802"
 AMAGUANA = "http://programaverdadypunto.blogspot.com/p/amaguana-tv-libertadores-del-valle.html"
 TRANSFLORESTA = {
     "hours": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
@@ -50,7 +59,15 @@ SOURCES = [
     {"name": "Quito Informa – Nueva ruta Lloa – Quitumbe (20-oct-2025)", "url": LLOA},
     {"name": "Quito Informa – Rutas implementadas en el sur y el valle (22-oct-2025)", "url": SOUTH},
     {"name": "PUCE, E. Llumiquinga – Ruta Sangolquí – Conocoto – Quitumbe de la Cooperativa Los Chillos (2018)", "url": QUITUMBE},
+    {"name": "Municipio de Quito – Rutas actuales del Valle de los Chillos, anexo II (sep-2017)", "url": CHILLOS_MAPS},
+    {"name": "Municipio de Rumiñahui, ANT y Municipio de Quito – Rutas Rumiñahui – Quito – Rumiñahui (sin fecha)",
+     "url": RUMINAHUI},
+    {"name": "Cóndorvall – Rutas, paradas y horarios (sin fecha; PUCE)", "url": CONDORVALL},
+    {"name": "Metro Ecuador – Buses del Valle de los Chillos al Metro San Francisco (7-jul-2025)", "url": SAN_FRANCISCO},
+    {"name": "Semgyllfor – Comentarios de pasajeros sobre la espera (abr-2026)", "url": SEMGYLLFOR},
 ]
+
+SCHEDULED = "Frecuencia programada en 2017 por el Municipio; el horario es una estimación."
 
 WEEK = "weekday", "saturday", "sunday"
 COMPANY = "Horario y frecuencia publicados por la compañía."
@@ -63,7 +80,21 @@ HOURS = {
     "inter_libvalle_marin_cuarteles": (("04:45", "22:30"), ("05:30", "22:00"), ("05:30", "22:00"), (8, 10), COMPANY),
     "inter_libvalle_san_pedro": (("05:00", "21:30"), ("05:16", "21:30"), ("05:16", "21:30"), (10, 12), COMPANY),
     "inter_libvalle_giron_conocoto": (("05:00", "22:30"), ("06:00", "21:00"), ("06:00", "21:00"), (10, 10), COMPANY),
+    # Every 2.7 minutes in 2017, with 44 buses.
+    "inter_vingala_giron": (("05:00", "22:00"), ("05:30", "21:00"), ("06:00", "20:00"), (3, 6), SCHEDULED),
+    # Nobody publishes how often it comes. Several riders told the company they
+    # wait 30 to 45 minutes: better to warn than to promise a bus every eight.
+    "bus_semgyllfor_069": (("05:30", "22:00"), ("06:00", "21:00"), ("06:30", "20:30"), (20, 35),
+                           "El horario es aproximado. Frecuencia según varios pasajeros, que en abril de 2026 contaban"
+                           " esperas de 30 a 45 minutos."),
     "inter_transfloresta": (("05:40", "22:00"), ("05:44", "20:30"), ("06:00", "20:00"), (10, 20), POSTED),
+}
+
+# Names people look for and the map does not say: El Girón is the Salesiana, next
+# to the Católica and the Politécnica.
+RENAMED = {
+    "inter_vingala_giron": dict(name="Interparroquial Vingala U. Católica – ESPE – Selva Alegre (Los Chillos)",
+                                badge="Vingala", sign="U. Católica – ESPE – Selva Alegre", avgSpeedKmh=27),
 }
 
 # Lines that go on after the last street somebody mapped: the places that
@@ -157,7 +188,103 @@ def bolivar(id, code, badge, sign, places):
                             " El horario y la frecuencia son una estimación.")
 
 
+# Los Chillos: the city drew these in 2017, and its drawing falls within 65 m of
+# the streets of Vingala, the one that is also mapped.
+CHOCLO = (-0.33400, -78.44040, "Monumento al Choclo")
+SANTA_MARIA = (-0.32998, -78.45120, "Santa María de Sangolquí")
+SAN_RAFAEL = (-0.31084, -78.45167, "San Rafael")
+ENRIQUEZ = [(-0.30092, -78.45998), SAN_RAFAEL, (-0.32048, -78.45021), (-0.32431, -78.44962, "River Mall"), SANTA_MARIA, (-0.33206, -78.44652), CHOCLO]
+TO_FAJARDO = [(-0.33829, -78.44506, "Av. de los Shyris"), (-0.33629, -78.44939), (-0.33529, -78.45193),
+              (-0.33905, -78.45333, "Av. General Enríquez"), (-0.33501, -78.46049), (-0.33302, -78.47026), (-0.33551, -78.47125, "Iglesia de Fajardo")]
+GANGOTENA = [(-0.33763, -78.44434, "Inés Gangotena"), (-0.34255, -78.44342, "Inés Gangotena"),
+             (-0.34719, -78.44463, "Inés Gangotena"), (-0.35147, -78.44321, "Inés Gangotena"),
+             (-0.35692, -78.44152, "Estación Cóndorvall, Inchalillo")]
+# The old road by La Loma de Puengasí, avenida Camilo Ponce Enríquez.
+LOMA = [(-0.22934, -78.50662, "La Marín"), (-0.23262, -78.50445), (-0.23512, -78.51058), (-0.24656, -78.50725),
+        (-0.24129, -78.49846), (-0.24612, -78.49531), (-0.25431, -78.49618), (-0.26263, -78.49548, "Loma de Puengasí"),
+        (-0.27365, -78.49541), (-0.27838, -78.49642)]
+ILALO = [(-0.29290, -78.47898, "Centro de Conocoto"), (-0.29955, -78.48142), (-0.30317, -78.47983), (-0.30524, -78.47522),
+         (-0.30293, -78.46524), (-0.30102, -78.46235)]
+MARIN_TRIANGULO = on(6302544, 6304544, (-0.22934, -78.50662), (-0.29980, -78.45920))
+# By Pérez Guerrero and Patria to the Hospital Militar, and on by El Trébol and
+# the highway as Vingala goes; from ESPE, by avenida Luis Cordero.
+CENTRAL_ESPE = [(-0.20350, -78.50200, "Universidad Central"), (-0.20500, -78.50020), (-0.20760, -78.49730, "El Ejido"),
+                (-0.20980, -78.49430, "Casa de la Cultura"),
+                on(6290054, 6289638, (-0.21500, -78.49100), (-0.31540, -78.44210)),
+                (-0.33009, -78.44334, "Av. Luis Cordero"), CHOCLO]
+
+
+def chillos(id, code, company, badge, sign, places, hours, headway, said, source=CHILLOS_MAPS, operator=None, kmh=22):
+    return dict(
+        id=id, code=code, company=company, operator=operator or f"Compañía {company}", badge=badge, sign=sign,
+        places=places, hours=hours, headway=headway, kmh=kmh, source=source,
+        notes="Nadie ha mapeado esta línea: el recorrido sale de los planos del Municipio de Quito de 2017 y del mapa de"
+              f" paradas de Rumiñahui, y sus paradas son aproximadas. {said}")
+
+
+# Up the viaduct from Cumandá, where three companies go on since July 2025.
+VIADUCT = [(-0.21838, -78.52147, "San Roque"), (-0.22335, -78.51625, "Metro San Francisco, viaducto 24 de Mayo"),
+           (-0.22665, -78.51282, "Redondel de Cumandá"), (-0.22934, -78.51150)]
+
+
+def san_francisco(id, code, company, badge, sign, operator, places, every, kmh):
+    return dict(
+        id=id, code=code, company=company, operator=operator, badge=badge, sign=sign, places=[*VIADUCT, *places],
+        hours=(("06:00", "18:00"), None, None), headway=(every, every), kmh=kmh, source=SAN_FRANCISCO,
+        notes="Solo de lunes a viernes: sube por el viaducto 24 de Mayo hasta el Metro San Francisco y San Roque. Empezó"
+              " como plan piloto en julio de 2025 y en octubre el Municipio la daba por implementada; confirma con el"
+              " conductor que llega hasta allá. Nadie ha mapeado esa parte y sus paradas son aproximadas.")
+
+
+CENTRAL_FARE = (" La tarifa la fija la ANT: en 2019 eran $0.50 de la Universidad Central a Sangolquí; pregunta la de hoy"
+                " antes de subir.")
+CENTRAL_HOURS = ("05:30", "22:00"), ("05:30", "21:00"), ("06:00", "20:00")
+ESTIMATED = ("05:00", "21:00"), ("05:30", "20:30"), ("06:00", "20:00")
+
 ROUTES = [
+    chillos("inter_condorvall_albornoz", "CV-ALB", "Cóndorvall", "Cóndorvall Albornoz", "U. Central – ESPE – Albornoz",
+            [*CENTRAL_ESPE, (-0.33751, -78.43794, "Juan de Salinas"), (-0.34022, -78.43416),
+             (-0.34972, -78.43711, "Iglesia Albornoz")],
+            CENTRAL_HOURS, (10, 15), "De lunes a viernes, el horario que publicó la compañía, sin fecha; el horario del fin"
+            f" de semana y la frecuencia son una estimación.{CENTRAL_FARE}", source=RUMINAHUI, kmh=25),
+    chillos("inter_condorvall_fajardo", "CV-FAJ", "Cóndorvall", "Cóndorvall Fajardo", "U. Central – ESPE – Fajardo",
+            [*CENTRAL_ESPE, *TO_FAJARDO],
+            CENTRAL_HOURS, (10, 15), "De lunes a viernes, el horario que publicó la compañía, sin fecha; el horario del fin"
+            f" de semana y la frecuencia son una estimación.{CENTRAL_FARE}", source=RUMINAHUI, kmh=25),
+    chillos("inter_condorvall_tubos", "CV-TUB", "Cóndorvall", "Cóndorvall Los Tubos",
+            "La Marín – San Rafael – Inchalillo – Los Tubos",
+            [MARIN_TRIANGULO, *ENRIQUEZ, *GANGOTENA, (-0.36690, -78.43786), (-0.40399, -78.43173, "Los Tubos")],
+            (("05:30", "20:00"), ("05:30", "20:00"), ("06:00", "19:00")), (12, 15),
+            "El horario es el que publicó la compañía, sin fecha; la frecuencia, la programada en 2017."),
+    chillos("inter_los_chillos_cotogchoa", "LCH-COT", "Los Chillos", "Los Chillos Cotogchoa",
+            "La Marín – La Loma – Conocoto – Sangolquí – Cotogchoa",
+            [*LOMA, (-0.28724, -78.48596), (-0.29158, -78.48465), *ILALO, *ENRIQUEZ, (-0.33751, -78.43794, "Juan de Salinas"),
+             (-0.34022, -78.43416), (-0.34461, -78.43429, "Av. General Rumiñahui"), (-0.34650, -78.43801), (-0.34578, -78.44601, "1 de Mayo"),
+             (-0.34480, -78.45495, "Av. General Rumiñahui"), (-0.34908, -78.45493, "Av. General Enríquez"),
+             (-0.35714, -78.45736, "Av. General Enríquez"), (-0.36175, -78.45632, "Fernando Daquilema"), (-0.36806, -78.45303, "Cotogchoa")],
+            ESTIMATED, (4, 8), SCHEDULED, operator="Cooperativa Los Chillos", kmh=18),
+    chillos("inter_los_chillos_fajardo", "LCH-FAJ", "Los Chillos", "Los Chillos Fajardo",
+            "La Marín – La Loma – Conocoto – Sangolquí – Fajardo",
+            [*LOMA, (-0.28678, -78.48919), *ILALO, *ENRIQUEZ[:4], (-0.33009, -78.44334, "Av. Luis Cordero"),
+             CHOCLO, *TO_FAJARDO, (-0.33538, -78.47436), (-0.33022, -78.47529), (-0.33384, -78.47965, "Entrada a Fajardo"),
+             (-0.34106, -78.48431, "Fajardo"), (-0.34606, -78.48579), (-0.34818, -78.48058, "Fajardo alto")],
+            ESTIMATED, (8, 15), SCHEDULED, operator="Cooperativa Los Chillos", kmh=18),
+    san_francisco("inter_termas_san_francisco", "TT-SF", "Termas Turis", "Termas Turis San Francisco",
+                  "Metro San Francisco – El Tingo – La Merced", "Compañía Termas Turis",
+                  [on(6309690, 6309253, (-0.22934, -78.50662), (-0.29233, -78.39615))], 10, 24),
+    san_francisco("inter_libvalle_san_francisco", "LV-SF", "Libertadores del Valle", "Libertadores San Francisco",
+                  "Metro San Francisco – San Juan de Conocoto", "Compañía Libertadores del Valle",
+                  [on(6307747, 6307882, (-0.22934, -78.50662), (-0.29880, -78.48040)),
+                   (-0.30203, -78.48229, "Entrada a San Juan"), (-0.30496, -78.49632, "San Juan de Conocoto")], 15, 20),
+    san_francisco("inter_expresantisana_san_francisco", "EXP-SF", "Expresantisana", "Expresantisana San Francisco",
+                  "Metro San Francisco – Píntag – San Alfonso", "Compañía Expresantisana",
+                  [on(6302544, 6304544, (-0.22934, -78.50662), (-0.40161, -78.37017))], 30, 25),
+    chillos("inter_amaguana_tambillo", "AMG-T", "Amaguaña", "Amaguaña Tambillo",
+            "La Marín – ESPE – Amaguaña – Uyumbicho – Tambillo",
+            [MARIN_COLIBRI, (-0.33349, -78.44261), (-0.34265, -78.45189), (-0.34754, -78.46068, "Vía Amaguaña Sangolquí"), (-0.35302, -78.46525),
+             (-0.35817, -78.46933, "Jacinto Jijón y Caamaño"), (-0.37560, -78.50600, "Parque de Amaguaña"), (-0.38515, -78.52162, "Uyumbicho"),
+             (-0.40511, -78.54506, "Tambillo")],
+            ESTIMATED, (4, 8), SCHEDULED, operator="Operadora por confirmar", kmh=27),
     bolivar("inter_bolivar_carapungo_quitumbe", "SB01", "Simón Bolívar Quitumbe", "Carapungo – Simón Bolívar – Quitumbe",
             [CARAPUNGO, GUALO, ZAMBIZA, NAYON, HORMIGONERA, RUTA_VIVA, CHILLOS, PUENGASI, FORESTAL, LA_ARGELIA, BUSTAMANTE, GUAJALO,
              (-0.28540, -78.54300, "Quicentro Sur"), QUITUMBE_TERMINAL]),
