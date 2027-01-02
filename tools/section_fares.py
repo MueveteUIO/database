@@ -1,16 +1,17 @@
-"""Prices the lines that charge by section, from 1 January 2027.
+"""Prices the lines that charge by section.
 
     python -I tools/section_fares.py [--write]
 
 A bus to the valleys or the rural parishes costs more the further it goes. The
-prices are the ones in annex 1.2 of the ordinance (SOURCE), which gives them
-between places ("Marín - Conocoto 0,45"), not between stops. So every stop takes
-the place it is at, or the one the bus reached last, and a ride costs what the
-annex says between the place where it starts and the place where it ends.
+prices are the ones in annex 1.2 of the ordinance (SOURCE), or the national
+agency's (ANT) for the buses that leave the district. Both give them between
+places ("Marín - Conocoto 0,45"), not between stops. So every stop takes the
+place it is at, or the one the bus reached last, and a ride costs what the annex
+says between the place where it starts and the place where it ends.
 
 Each priced line gets `sections`:
 
-    validFrom, source
+    validFrom, source, sourceName
     points             the places, in the order of `stopIds`
     stops, returnStops the place of each entry of `stopIds` / `returnStopIds`
     full, reduced      dollars between two places, both ways: full[from][to]
@@ -19,6 +20,9 @@ Two rules fill what the annex leaves open:
 
 - A ride it does not list costs the minimum of its route, and never less than a
   shorter ride inside it that is listed.
+  Some tables (`splits`) do not give the other rides the minimum: there it also
+  costs no less than what splitting a listed ride would save. Chillogallo to
+  Cumbayá is 1,20 and to La Forestal 0,40, so from there to Cumbayá it is 0,80.
 - Where it lists a ride twice with two prices, the one that fits its neighbours
   wins, and if both fit, the higher: better to carry too much than too little.
 
@@ -32,10 +36,30 @@ import sys
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "transit_uio.json"
 FROM = "2027-01-01"
 SOURCE = {
-    "name": "Subanexo 1.2 – Resumen de tarifas 2027, subsistema combinado rural (publicado por Primicias)",
-    "url": "https://www.primicias.ec/uploads/files/2026/09/09/Anexo-1.2-_Resumen-Tarifas-Subsistemas-Combinado-Rural-Propuesta.SD.pdf",
-    "accessed": "2026-12-23",
+    "name": "Ordenanza 127-2026 en el Registro Oficial – Tarifas del subsistema combinado y rural (10-sep-2026)",
+    "url": "https://lupa.com.ec/wp-content/uploads/2026/11/Ordenanza-No-127-2026.pdf",
+    "accessed": "2027-01-02",
 }
+
+# The annex has Transfloresta at 0,40 up to La Floresta, where it ended. What it
+# charges up to Universidad Central is the company's own notice.
+ANNEX = "anexo de la Ordenanza 127-2026, en el Registro Oficial 1632"
+TRANSFLORESTA = {
+    "name": "aviso de Transfloresta del 1 de enero de 2027",
+    "url": "https://www.facebook.com/story.php?story_fbid=1829212635874168&id=100063563471486",
+}
+
+# The buses between Quito and Rumiñahui or Mejía leave the district, so the
+# national agency sets their price, not the ordinance: 25 % more since August.
+# It only lists rides from the ends. Who boards along the highway pays here as
+# from the end: the annex gives no other price.
+ANT = {
+    "name": "anexo 1 de la Resolución 020-DIR-2026-ANT, en el Registro Oficial 359",
+    "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzk2M2NlYTctYjY5OC00MjBiLTg1ZmYtZTc5MmNmNDc5ZGI5LnBkZiJ9",
+    "accessed": "2027-01-02",
+    "from": "2026-08-01",
+}
+VALLEY = {"source": ANT, "min": "43/22"}  # the lowest it lists in the valley
 
 # The airport ladder is the same from Río Coca and from Quitumbe.
 AIRPORT = {
@@ -118,52 +142,200 @@ TABLES = {
     "098": {"points": "Luz y Vida, Paradas intermedias, El Jardín", "Luz y Vida": "El Jardín 70"},
     "Lloa": {"points": "Quitumbe, La Mena 2, El Cinto, Lloa",
              "Lloa": "Quitumbe 65/32, La Mena 2 50, El Cinto 40", "Quitumbe": "La Mena 2 40"},
+    "24": {"points": "Babilonia, Morán, Paradas intermedias, El Ejido", "Babilonia": "El Ejido 75", "Morán": "El Ejido 50"},
+    "61": {"splits": True, "points": "Caspigasi, San Antonio, Pomasqui, Pusuquí, El Condado, Miraflores",
+           "Miraflores": "El Condado 40, Pusuquí 40, Pomasqui 50, San Antonio 60, Caspigasi 70"},
+    "Panecillo": {"splits": True, "points": "Panecillo, El Condado, Pusuquí, Pomasqui, San Antonio, Caspigasi",
+                  "Panecillo": "El Condado 40, Pusuquí 40, Pomasqui 50, San Antonio 50, Caspigasi 60"},
+    # On Simón Bolívar the annex only prices the rides from one end of each
+    # line. The ones from Quitumbe come from the lines that share the avenue:
+    # Terminal Quitumbe – Terminal Carcelén and, for the nearer ones, Chillogallo.
+    "SB01": {"splits": True, "points": "Carapungo, Nayón, Av. Interoceánica, Ruta Viva, Autopista Rumiñahui, Loma de Puengasí, La Forestal, Guajaló, Quicentro Sur, Quitumbe",
+             "Carapungo": "Nayón 40, Av. Interoceánica 40, Ruta Viva 60, Autopista Rumiñahui 80, Loma de Puengasí 90, La Forestal 95, Guajaló 125, Quicentro Sur 130, Quitumbe 140",
+             "Quitumbe": "Guajaló 40, La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Av. Interoceánica 80"},
+    "SB02 Carapungo": {"points": "Carapungo, Gualo, Zámbiza, Nayón, Av. Interoceánica, Cumbayá",
+                       "Cumbayá": "Carapungo 60, Zámbiza 45, Nayón 40, Av. Interoceánica 40"},
+    "SB02 Chillogallo": {"splits": True, "points": "Chillogallo, Guajaló, La Forestal, Loma de Puengasí, Autopista Rumiñahui, Ruta Viva, Cumbayá",
+                         "Chillogallo": "La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Cumbayá 120",
+                         "Guajaló": "Cumbayá 110", "Loma de Puengasí": "Autopista Rumiñahui 40",
+                         "Autopista Rumiñahui": "Ruta Viva 40", "Ruta Viva": "Cumbayá 40"},
+    "Terminales": {"splits": True, "points": "Terminal Quitumbe, Guajaló, La Forestal, Loma de Puengasí, Autopista Rumiñahui, Ruta Viva, Av. Interoceánica, Gualo, Terminal Carcelén",
+                   "Terminal Quitumbe": "Guajaló 40, La Forestal 40, Loma de Puengasí 45, Autopista Rumiñahui 60, Ruta Viva 80, Av. Interoceánica 80, Gualo 110, Terminal Carcelén 150",
+                   # As to Carapungo.
+                   "Terminal Carcelén": "Av. Interoceánica 40, Ruta Viva 60, Autopista Rumiñahui 80, Loma de Puengasí 90, La Forestal 95, Guajaló 125"},
+    "NNUU": {"points": "San Juan, Carapungo, Puente de Gualo, Av. El Inca, Río Coca, Naciones Unidas",
+             "San Juan": "Carapungo 40, Puente de Gualo 45, Av. El Inca 55, Río Coca 60, Naciones Unidas 70",
+             "Carapungo": "Av. El Inca 50, Río Coca 55, Naciones Unidas 60", "Puente de Gualo": "Naciones Unidas 50"},
+    "Transfloresta": {"source": TRANSFLORESTA, "points": "Universidad Central, La Floresta y Guápulo, Cumbayá",
+                      "Universidad Central": "Cumbayá 45"},
+    "ANT Vingala": {**VALLEY, "points": "Universidad Católica, San Rafael, Sangolquí, San Fernando",
+                    "Universidad Católica": "San Rafael 65, Sangolquí 72, San Fernando 86"},
+    # It calls the end of this line Chaupitena, beside the entrance to Fajardo.
+    "ANT Universidad Central": {**VALLEY, "points": "Universidad Central, San Rafael, Sangolquí, Fajardo",
+                                "Universidad Central": "San Rafael 65, Sangolquí 72, Fajardo 86"},
+    "ANT Los Tubos": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Inchalillo, Los Tubos",
+                      "La Marín": "San Rafael 58, Sangolquí 65, Inchalillo 72, Los Tubos 86"},
+    "ANT Loreto": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Selva Alegre, Loreto",
+                   "La Marín": "San Rafael 58, Sangolquí 65, Selva Alegre 72, Loreto 86"},
+    "ANT San Fernando": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Selva Alegre, San Fernando",
+                         "La Marín": "San Rafael 58, Sangolquí 65, Selva Alegre 72, San Fernando 79/40"},
+    "ANT La Loma": {**VALLEY, "points": "La Marín, Conocoto, San Rafael, Sangolquí, Fajardo o Cotogchoa",
+                    "La Marín": "San Rafael 65, Sangolquí 72, Fajardo o Cotogchoa 79/40",
+                    "Conocoto": "San Rafael 43/22, Sangolquí 50"},
+    "ANT Quitumbe": {**VALLEY, "splits": True, "points": "Quitumbe, Conocoto, San Rafael, Sangolquí",
+                     "Quitumbe": "San Rafael 86, Sangolquí 101", "Conocoto": "San Rafael 43/22, Sangolquí 50"},
+    # La Marín to Amaguaña stays in the district: it is the one of table 242.
+    "ANT Tambillo": {**VALLEY, "points": "La Marín, San Rafael, Sangolquí, Amaguaña, Uyumbicho, Tambillo",
+                     "La Marín": "San Rafael 58, Sangolquí 65, Amaguaña 80, Uyumbicho 86, Tambillo 93/47",
+                     "San Rafael": "Amaguaña 50, Uyumbicho 65, Tambillo 72",
+                     "Sangolquí": "Amaguaña 43/22, Uyumbicho 50, Tambillo 58",
+                     "Amaguaña": "Uyumbicho 43/22, Tambillo 43/22"},
+    "ANT Cusubamba": {**VALLEY, "splits": True, "points": "Sangolquí, La Concepción, Píntag, Itulcachi, Pifo, Yaruquí, Checa, El Quinche, Cusubamba",
+                      "Sangolquí": "La Concepción 50, Píntag 58, Itulcachi 93/47, Pifo 101, Yaruquí 129/65, Checa 129/65, El Quinche 180, Cusubamba 216",
+                      "Yaruquí": "Cusubamba 50"},
     "40": {"points": "Todo el recorrido"},
+    "233": {"points": "La Cruz y Zabala, Carapungo, Río Coca", "La Cruz y Zabala": "Río Coca 70"},
+    "El Común": {"points": "El Común, Carapungo, Av. El Inca, Río Coca, Naciones Unidas",
+                 "El Común": "Carapungo 40, Av. El Inca 45, Río Coca 50, Naciones Unidas 60"},
+    "Collas": {"min": 60, "points": "Terminal Carcelén, Entrada a Llano Grande, Calderón, Collas, Aeropuerto",
+               "Terminal Carcelén": "Entrada a Llano Grande 60, Calderón 120, Collas 185, Aeropuerto 245"},
+    "4 de Abril": {"points": "4 de Abril, Santa Rosa de Pomasqui, Ciudad Bicentenario, Carapungo",
+                   "4 de Abril": "Carapungo 60", "Santa Rosa de Pomasqui": "Carapungo 45"},
     "45": {"min": 45, "points": "Todo el recorrido"},
 }
 
-# Line -> table, and the entry of `stopIds` where each of its points begins.
+# Line -> table, and the stop where each of its points begins: its id, or
+# "@lat,lng" for the nearest one; "@" is the first.
 # {"Cumbayá": "Lumbisí"}: the point has another name on this line.
 LINES = {
-    "inter_libvalle_marin_cuarteles": ("242", [0, 7, 14, 24, 32, 36, 40, 41]),
-    "inter_libvalle_san_pedro": ("240", [0, 8, 15, 22, 27, 29, 34, 44, 48]),
-    "inter_libvalle_ontaneda": ("241", [0, 7, 16, 24]),
-    "inter_libvalle_giron_conocoto": ("239", [0, 7, 13, 21, 31, 33]),
-    "inter_termas_merced": ("237", [0, 7, 10, 13, 16, 28, 33, 38, 46]),
-    "inter_termas_giron": ("262", [0, 7, 13, 16, 19, 22, 34, 39, 44, 52]),
-    "inter_termas_palmeras": ("260", [0, 8, 11, 14, 17, 26, 33, 38, 41, 47]),
-    "inter_termas_nacional": ("261", [0, 7, 10, 12, 14, 17, 29, 33, 41, 46]),
-    "inter_expresantisana": ("219", [0, 7, 11, 14, 17, 20, 24, 25, 33, 38, 40, 47]),
-    "inter_reina_quinche": ("235", [0, 8, 13, 20, 28, 31, 37, 42, 47, 51, 56, 59]),
-    "inter_yaruqui": ("235", [0, 8, 13, 21, 29, 32, 38, 43, 48]),
-    "inter_riococa_pifo": ("pifo", [0, 8, 13, 21, 28, 31, 38, 45]),
-    "inter_puembo": ("puembo", [0, 8, 13, 21, 30, 32, 36]),
-    "inter_tumbaco_collaqui": ("227", [0, 8, 13, 21, 27]),
-    "inter_tumbaco_arenal": ("228", [0, 8, 13, 18]),
-    "inter_tumbaco_lumbisi": ("229", [0, 8, 13, 17]),
-    "inter_tumbaco_morita": ("230", [0, 8, 13, 20, 26]),
-    "inter_puembo_aeropuerto": ("199 Río Coca", [0, 13, 18, 28, 34, 39, 43]),
-    "inter_reina_quinche_aeropuerto": ("199 Quitumbe", [0, 24, 27, 31, 34, 39, 44, 48], {"Cumbayá": "Lumbisí"}),
-    "inter_quitumbe_cumbaya_naiq": ("199 Quitumbe", [0, 24, 27, 43, 53, 58, 62, 65]),
-    "inter_pichincha_quinche": ("234", [0, 5, 9, 13, 25, 29, 48, 55, 64]),
-    "inter_lloa_quitumbe": ("Lloa", [0, 5, 7, 8]),
-    "inter_oyacoto": ("CA1", [0, 8, 11, 19, 24]),
-    "bus_llano_grande_248": ("248", [0, 2, 18]),
-    "bus_san_juan_de_calderon_245": ("245", [0, 1, 16]),
-    "bus_san_juan_de_calderon_247": ("247", [0, 2, 33]),
-    "bus_transporsel_098": ("098", [0, 1, 22]),
-    "inter_transfloresta": ("40", [0]),
-    "inter_sotranor_chiviqui": ("40", [0]),
-    "inter_sotranor_rumihuayco": ("40", [0]),
-    "inter_sotranor_arenal": ("40", [0]),
-    "inter_sotranor_santa_ines": ("40", [0]),
-    "inter_caraburo": ("45", [0]),
+    "inter_libvalle_marin_cuarteles": ("242",
+        "inter_la_marin inter_puente_1 inter_las_gradas inter_6_de_junio inter_lumiloma inter_las_cabinas inter_yanahuaico "
+        "inter_parque_de_amaguana"),
+    "inter_libvalle_san_pedro": ("240",
+        "inter_la_marin inter_puente_1 inter_las_gradas inter_entrada_a_la_paz inter_el_triangulo_2 inter_iglesia_de_capelo "
+        "inter_la_escuela_de_san_pedro inter_colegio_telmo_hidalgo inter_estadio_de_santa_isabel"),
+    "inter_libvalle_ontaneda": ("241", "inter_la_marin inter_puente_1 inter_las_gradas inter_entrada_ontaneda"),
+    "inter_libvalle_giron_conocoto": ("239",
+        "inter_las_universidades bus_el_trebol inter_puente_1 inter_las_gradas inter_conjunto_6_de_junio inter_parada_final"),
+    "inter_termas_merced": ("237",
+        "inter_la_marin inter_puente_1 inter_puente_4 inter_puente_7 inter_el_triangulo_1 inter_tingo inter_angamarca_a "
+        "inter_4_esquinas_alangasi inter_parque_la_merced"),
+    "inter_termas_giron": ("262",
+        "inter_las_universidades bus_el_trebol inter_puente_1 inter_puente_4 inter_puente_7 inter_el_triangulo_1 inter_tingo "
+        "inter_angamarca_a inter_4_esquinas_alangasi inter_parque_la_merced"),
+    "inter_termas_palmeras": ("260",
+        "inter_la_marin inter_puente_1 inter_puente_4 inter_puente_7 inter_farina_2 inter_parque_san_carlos "
+        "inter_puerto_rico_y_av_rio_ushimana inter_parque_alangasi_2 inter_entrada_la_cocha inter_de_los_esparragos_la_merced"),
+    "inter_termas_nacional": ("261",
+        "inter_la_marin inter_puente_1 inter_puente_3 inter_puente_5 inter_puente_7 inter_el_triangulo_1 "
+        "inter_escuela_alejando_andrade inter_escuela_de_guangopolo inter_estadio_toglla inter_cununyacu"),
+    "inter_expresantisana": ("219",
+        "inter_la_marin inter_puente_1 inter_puente_4 inter_puente_7 inter_farina inter_super_market inter_el_colibri "
+        "inter_cashapamba inter_entrada_alangasi inter_san_juan_de_la_tola inter_jerrusalem inter_antisana_pintag_4"),
+    # To Metro San Francisco they charge what they did to La Marín.
+    "inter_termas_san_francisco": ("237",
+        "bus_san_roque_4 inter_puente_1 inter_puente_4 inter_puente_7 inter_el_triangulo_1 inter_tingo inter_angamarca_a "
+        "inter_4_esquinas_alangasi inter_parque_la_merced"),
+    "inter_expresantisana_san_francisco": ("219",
+        "bus_san_roque_4 inter_puente_1 inter_puente_4 inter_puente_7 inter_farina inter_super_market inter_el_colibri "
+        "inter_cashapamba inter_entrada_alangasi inter_san_juan_de_la_tola inter_jerrusalem inter_antisana_pintag_4"),
+    "inter_reina_quinche": ("235",
+        "inter_rio_coca ali_el_condor ali_cumbaya inter_ventura_mall inter_la_villa_vega "
+        "inter_parada_bus_y_de_puembo_sentido_oriente inter_el_timbre inter_la_linea_2 inter_el_timbre_3 inter_velvet "
+        "inter_aserradero inter_la_hacienda_2"),
+    "inter_yaruqui": ("235",
+        "inter_rio_coca ali_el_condor ali_el_cebollar inter_ventura_mall inter_la_villa_vega "
+        "inter_parada_bus_y_de_puembo_sentido_oriente inter_el_timbre inter_la_linea_2 inter_el_timbre_3"),
+    "inter_riococa_pifo": ("pifo",
+        "inter_rio_coca ali_el_condor ali_el_cebollar inter_ventura_mall inter_la_villa_vega "
+        "inter_parada_bus_y_de_puembo_sentido_oriente inter_el_timbre inter_colluma"),
+    "inter_puembo": ("puembo",
+        "inter_rio_coca ali_el_condor ali_el_cebollar inter_ventura_mall inter_la_providencia_la_providemcia "
+        "inter_parada_bus_y_de_puembo_sentido_oriente inter_chiche"),
+    "inter_tumbaco_collaqui": ("227", "inter_rio_coca ali_el_condor ali_el_cebollar inter_ventura_mall inter_eloy_alfaro"),
+    "inter_tumbaco_arenal": ("228", "inter_rio_coca ali_el_condor ali_el_cebollar inter_ventura_mall"),
+    "inter_tumbaco_lumbisi": ("229", "inter_rio_coca ali_el_condor ali_el_cebollar inter_ingreso_a_lumbisi"),
+    "inter_tumbaco_morita": ("230", "inter_rio_coca ali_el_condor ali_cumbaya inter_ventura_mall inter_complejo_policia"),
+    "inter_puembo_aeropuerto": ("199 Río Coca",
+        "inter_rio_coca ali_el_cebollar inter_ventura_mall inter_parada_bus_y_de_puembo_sentido_oriente inter_el_timbre "
+        "inter_la_linea_2 inter_los_pinos"),
+    "inter_reina_quinche_aeropuerto": ("199 Quitumbe",
+        "inter_terminal_quitumbe bus_el_desvio inter_inicio_ruta_viva inter_octava_transversal inter_avenida_universitaria "
+        "inter_el_timbre inter_la_linea_2 inter_los_pinos", {"Cumbayá": "Lumbisí"}),
+    "inter_quitumbe_cumbaya_naiq": ("199 Quitumbe",
+        "inter_quitumbe inter_el_desvio inter_entrada_san_juan inter_ventura_mall_2 inter_y_de_puembo inter_el_timbre_2 "
+        "inter_la_linea inter_los_pinos"),
+    "inter_pichincha_quinche": ("234",
+        "ali_terminal_la_ofelia ali_puente_carcelen ali_yanbal_2 inter_puente_de_carcelen inter_peaje "
+        "inter_puente_de_guayllabamba inter_los_pinos_2 inter_de_guayza inter_el_colegio_2"),
+    "inter_lloa_quitumbe": ("Lloa", "inter_quitumbe ali_mena_2 inter_el_cinto inter_lloa"),
+    "inter_oyacoto": ("CA1", "inter_terminal_oyacoto inter_tablon inter_lizardo_becerra bus_sin_nombre_2 inter_de_los_geranios_y_de_los_mostajos"),
+    "bus_llano_grande_248": ("248", "bus_llano_grande bus_salida_a_la_panamericana bus_terminal_rio_coca"),
+    "bus_san_juan_de_calderon_245": ("245", "ali_terminal_la_ofelia ali_ponciano bus_ana_maria"),
+    "bus_san_juan_de_calderon_247": ("247", "bus_san_juan_de_calderon_2 bus_parada_9_2 bus_san_roque_4"),
+    "bus_transporsel_098": ("098", "bus_luz_y_vida bus_taxi_ruta_99c bus_jardin_2"),
+    "bus_transporsel_099": ("24", "bus_san_juan_de_calderon bus_taxi_ruta_99c ali_aki bus_perez_guerrero_2", {"Babilonia": "San Juan y Babilonia"}),
+    "bus_transhemisfericos_207": ("61",
+        "bus_pululahua bus_parada_127 bus_parada_106 bus_parada_112 bus_sagrado_corazon bus_parada_89", {"Caspigasi": "Pululahua y Caspigasi"}),
+    "bus_transhemisfericos_208": ("Panecillo",
+        "bus_panecillo bus_rumicuru bus_parada_114 bus_parada_110 bus_parada_105 bus_pululahua_2", {"Caspigasi": "Pululahua y Caspigasi"}),
+    "inter_bolivar_carapungo_quitumbe": ("SB01",
+        "inter_carapungo_2 inter_nayon ali_el_condor inter_entrada_san_juan inter_intercambiador_autopista_ruminahui "
+        "bus_las_vallas bus_puente_de_la_forestal inter_el_puente ali_moran_valverde bus_quitallacta"),
+    "inter_bolivar_carapungo_cumbaya": ("SB02 Carapungo",
+        "inter_carapungo_2 inter_puente_de_gualo inter_zambiza inter_nayon ali_el_condor ali_el_cebollar"),
+    "inter_bolivar_chillogallo_cumbaya": ("SB02 Chillogallo",
+        "bus_chillogallo_3 eco_puente_de_guajalo inter_forestal bus_la_loma inter_intercambiador_autopista_ruminahui "
+        "inter_inicio_ruta_viva ali_el_cebollar"),
+    "inter_bolivar_terminales": ("Terminales",
+        "inter_quitumbe eco_puente_de_guajalo inter_forestal bus_la_loma inter_intercambiador_autopista_ruminahui "
+        "inter_inicio_ruta_viva inter_perla_quitena inter_puente_de_gualo ali_yanbal"),
+    "inter_bolivar_san_juan_nnuu": ("NNUU",
+        "bus_san_juan_de_calderon bus_carapungo inter_puente_de_gualo ali_de_las_palmeras ali_terminal_rio_coca "
+        "inter_club_de_leones"),
+    "inter_transfloresta": ("Transfloresta", "inter_colegio_juan_montalvo inter_la_floresta inter_el_cebollar_2"),
+    "inter_sotranor_chiviqui": ("40", "inter_gaspar_de_carvajal"),
+    "inter_vingala_giron": ("ANT Vingala", "inter_las_universidades inter_el_triangulo_1 inter_espe inter_san_fernando"),
+    "inter_condorvall_albornoz": ("ANT Universidad Central", "inter_universidad_central inter_el_triangulo_1 inter_espe"),
+    "inter_condorvall_fajardo": ("ANT Universidad Central", "inter_universidad_central inter_el_triangulo_1 inter_espe inter_panorama_gardens"),
+    "inter_condorvall_tubos": ("ANT Los Tubos", "inter_la_marin inter_farina inter_river_mall inter_estacion_condorvall_inchalillo inter_los_tubos"),
+    "inter_marco_polo_loreto": ("ANT Loreto", "inter_la_marin inter_farina inter_espe inter_entrada_a_selva_alegre inter_loreto"),
+    "inter_marco_polo_jatumpungo": ("ANT San Fernando", "inter_la_marin inter_farina inter_espe inter_entrada_a_selva_alegre inter_san_fernando"),
+    "inter_marco_polo_san_fernando": ("ANT San Fernando", "inter_la_marin inter_farina inter_espe inter_entrada_a_selva_alegre inter_san_fernando"),
+    "inter_marco_polo_cusubamba": ("ANT Cusubamba",
+        "inter_av_general_enriquez_y_rio_sucumbios inter_concepcion inter_redondel_de_pintag inter_via_sangolqui_pifo_pifo "
+        "inter_pifo_aeropuerto inter_san_carlos inter_velvet inter_entrada_al_estadio inter_santa_rosa_de_cusubamba"),
+    "inter_los_chillos_quitumbe": ("ANT Quitumbe", "inter_quitumbe inter_el_redondel inter_el_triangulo_2 inter_santa_maria_bus_to_san_fernando"),
+    "inter_los_chillos_cotogchoa": ("ANT La Loma",
+        "inter_la_marin_3 inter_el_redondel inter_el_triangulo_2 inter_river_mall inter_fernando_daquilema", {"Fajardo o Cotogchoa": "Cotogchoa"}),
+    "inter_los_chillos_fajardo": ("ANT La Loma",
+        "inter_la_marin_3 inter_el_redondel inter_el_triangulo_2 inter_river_mall inter_panorama_gardens", {"Fajardo o Cotogchoa": "Fajardo"}),
+    "inter_amaguana_tambillo": ("ANT Tambillo",
+        "inter_la_marin inter_farina inter_espe inter_jacinto_jijon_y_caamano inter_uyumbicho inter_tambillo"),
+    "inter_sotranor_rumihuayco": ("40", "inter_gaspar_de_carvajal"),
+    "inter_sotranor_arenal": ("40", "inter_mercado_el_arenal"),
+    "inter_sotranor_santa_ines": ("40", "inter_cumbaya_3"),
+    "inter_calderon_la_cruz": ("233", "@-0.0659,-78.4254 @-0.1084,-78.4533 @-0.1609,-78.4710"),
+    "inter_bolivar_el_comun_nnuu": ("El Común", "@-0.0564,-78.4507 @-0.1082,-78.4590 @-0.1501,-78.4527 @-0.1625,-78.4741 @-0.1770,-78.4788"),
+    "inter_carcelen_aeropuerto": ("Collas", "@-0.1007,-78.4693 @-0.1079,-78.4478 @-0.1047,-78.4253 @-0.0886,-78.3968 @-0.1348,-78.3584"),
+    "inter_transhemisfericos_carapungo": ("4 de Abril", "@0.0075,-78.4540 @-0.0538,-78.4549 @-0.0655,-78.4534 @-0.1082,-78.4590"),
+    "inter_calderon_el_cisne": ("40", "@"),
+    "inter_calderon_san_juan_loma": ("40", "@"),
+    "inter_yaruqui_oyambarillo": ("40", "@"),
+    "inter_tumbaco_comuna_central": ("40", "@"),
+    "inter_tumbaco_plazapamba": ("45", "@"),
+    "inter_libvalle_cataguango": ("40", "@"),
+    "inter_caraburo": ("45", "inter_chunguli"),
 }
 # Rural lines the annex says nothing about: their price stays "por confirmar".
 UNLISTED = {
-    "inter_vingala_giron", "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
-    "inter_marco_polo_loreto", "inter_marco_polo_jatumpungo", "inter_marco_polo_san_fernando",
-    "inter_marco_polo_cusubamba", "inter_los_chillos_quitumbe", "inter_argelia_hospitalaria",
+    "inter_cocotog", "inter_kinara_capilla", "inter_kinara_gualo",
+    "inter_argelia_hospitalaria", "inter_libvalle_san_francisco", "inter_calderon_bicentenario",
+    "inter_guadalajara_pomasqui", "inter_guadalajara_la_bota", "inter_transsirena_babilonia", "inter_transsirena_marianitas",
+    "inter_transsirena_bonanza", "inter_transhemisfericos_rumicucho", "inter_bolivar_eternit_granados",
+    "inter_quinche_cusubamba", "inter_tumbaco_tola_chica",
+    # It lists these two, but to another end than the contract's.
+    "inter_libvalle_magdalena", "inter_libvalle_san_miguel",
 }
 
 
@@ -173,29 +345,42 @@ def listed(name):
     if "like" in table:
         out.update(listed(table["like"]))
     for a, row in table.items():
-        if a in ("points", "min", "like"):
+        if a in ("points", "min", "like", "source", "splits"):
             continue
         for cell in row.split(", "):
             b, price = cell.rsplit(" ", 1)
-            full, _, half = price.partition("/")
-            out[a, b] = out[b, a] = int(full), int(half or int(full) // 2)
+            out[a, b] = out[b, a] = cents(price)
     return out
+
+
+def cents(price):
+    """'90/42' -> (90, 42); without the second, half: '45' -> (45, 22)"""
+    full, _, half = str(price).partition("/")
+    return int(full), int(half or int(full) // 2)
 
 
 def matrix(name):
     """The points of a table and its two price matrices, in cents."""
     points, known = TABLES[name]["points"].split(", "), listed(name)
-    least = TABLES[name].get("min", 40)
+    least = cents(TABLES[name].get("min", 40))
     strange = {p for pair in known for p in pair} - set(points)
     if strange and "like" not in TABLES[name]:
         raise SystemExit(f"{name}: {sorted(strange)} no está entre sus puntos")
     n = len(points)
-    cells = [[(least, least // 2)] * n for _ in range(n)]
+    price = lambda a, b: known.get((points[a], points[b]))
+    def saved(i, j):
+        if not TABLES[name].get("splits"):
+            return []
+        far = [price(k, j)[0] - price(k, i)[0] for k in range(i) if price(k, j) and price(k, i)]
+        far += [price(i, k)[0] - price(j, k)[0] for k in range(j + 1, n) if price(i, k) and price(j, k)]
+        longer = [price(a, b)[0] for a in range(i + 1) for b in range(j, n) if price(a, b)]
+        return [cents(min([c, *longer])) for c in far]
+    cells = [[least] * n for _ in range(n)]
     for wide in range(1, n):
         for i in range(n - wide):
             j = i + wide
-            inside = [(least, least // 2)] + [cells[a][b] for a in range(i, j + 1) for b in range(a, j + 1) if b - a < wide]
-            cells[i][j] = cells[j][i] = known.get((points[i], points[j])) or max(inside)
+            inside = [least] + [cells[a][b] for a in range(i, j + 1) for b in range(a, j + 1) if b - a < wide]
+            cells[i][j] = cells[j][i] = known.get((points[i], points[j])) or max(inside + saved(i, j))
     return points, [[c[0] for c in row] for row in cells], [[c[1] for c in row] for row in cells]
 
 
@@ -222,15 +407,26 @@ def way_back(out, back, zone):
     return path[::-1]
 
 
+def place_of(start, ids, stops):
+    if start[0] != "@":
+        return ids.index(start)
+    if start == "@":
+        return 0
+    lat, lng = map(float, start[1:].split(","))
+    return min(range(len(ids)), key=lambda i: math.hypot(stops[ids[i]]["lat"] - lat, stops[ids[i]]["lng"] - lng))
+
+
 def sections(line, stops):
     table, starts, *names = LINES[line["id"]]
+    own = TABLES[table].get("source")
     points, full, half = matrix(table)
+    starts = [place_of(x, line["stopIds"], stops) for x in starts.split()]
     n = len(starts)  # a shorter line of the same table
-    if starts != sorted(set(starts)) or starts[0] != 0 or n > len(points) or starts[-1] >= len(line["stopIds"]):
+    if starts != sorted(set(starts)) or starts[0] != 0 or n > len(points):
         raise SystemExit(f"{line['id']}: sus puntos no caben en sus paradas")
     zone = zones(starts, len(line["stopIds"]))
     out = {
-        "validFrom": FROM, "source": SOURCE["url"],
+        "validFrom": own.get("from", FROM) if own else FROM, "source": own["url"] if own else SOURCE["url"], "sourceName": own["name"] if own else ANNEX,
         "points": [(names[0] if names else {}).get(p, p) for p in points[:n]],
         "stops": zone,
     }
@@ -263,8 +459,9 @@ def main(write):
                 first = [f"{s['points'][z]}: {stops[ids[s[way].index(z)]]['name']}" for z in dict.fromkeys(s[way])]
                 print("   ", "→" if way == "stops" else "←", " | ".join(first))
     sources = d["meta"]["sources"]
-    if SOURCE["url"] not in {s["url"] for s in sources}:
-        sources.append(SOURCE)
+    for s in (SOURCE, {k: ANT[k] for k in ("name", "url", "accessed")}):
+        if s["url"] not in {x["url"] for x in sources}:
+            sources.append(s)
     if write:
         DATA.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 

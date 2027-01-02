@@ -25,6 +25,9 @@ scripts/db psql
 - **Red o tarifas**: `data/transit_uio.json` es la única fuente; la app lleva una
   copia para funcionar sin conexión. Un cambio de precio es una entrada nueva con
   `validFrom`, y se cierra la anterior con `validUntil`.
+- **Qué tan seguro es un dato**: [docs/FUENTES.md](docs/FUENTES.md) dice cuánto vale cada tipo de
+  fuente, y `tools/trust.py` hace la cuenta para cada línea y la deja en `trust`. Una línea que
+  solo respaldan comentarios u otras apps no pasa `tools/check.py`.
 - **Tarifas por tramo**: los buses a los valles y las parroquias cobran según dónde se
   sube y dónde se baja. Los precios y el inicio de cada tramo están en
   `tools/section_fares.py`; el programa los escribe en `sections`, dentro de cada línea.
@@ -34,7 +37,12 @@ scripts/db psql
   `cityHolidays`: las del Municipio tienen su propia regla (`migrations/V005`).
 - **Recorridos y paradas**: se rehacen con el mapa de OpenStreetMap, no a mano.
   `tools/catalog.py` dice qué relación dibuja cada sentido de cada línea, y
-  `tools/announced.py` tiene las líneas que se anunciaron y nadie ha mapeado.
+  `tools/announced.py` tiene las líneas que se anunciaron y nadie ha mapeado. Las de
+  `tools/contracts.py` salen de los contratos de las compañías con el Municipio: calle por
+  calle (`tools/by_street.py`), con su horario oficial.
+- **Paradas aproximadas**: donde nadie ha mapeado paradas, `update_lines.py` pone esquinas
+  por las que pasa el bus, con `approx: true`.
+
 
   ```bash
   python -I tools/osm_pbf.py ecuador-latest.osm.pbf calles.json  # de download.geofabrik.de
@@ -43,6 +51,8 @@ scripts/db psql
   python -I tools/trunk_lines.py --write
   python -I tools/name_stops.py calles.json --write
   python -I tools/section_fares.py --write
+  python -I tools/osm_dates.py   # cuándo se editó cada recorrido
+  python -I tools/trust.py --write
   python -I tools/build_walk.py calles.json relieve ecuador.osm.pbf 2026-12-21   # fecha del mapa
   python -I tools/build_known.py ecuador-latest.osm.pbf 2026-12-21
   python -P tools/build_places.py build quito_places.parquet calles.json alone
@@ -59,7 +69,8 @@ scripts/db psql
 - **Caminatas**: `data/walk_uio.bin` son las calles a menos de 2 km de una parada,
   con su nombre y su altura, para que la app calcule caminatas reales y las explique
   calle por calle sin conexión. Una vereda dibujada aparte toma el nombre de la calle
-  que acompaña, y los puentes peatonales van marcados. En las esquinas va también
+  que acompaña, y van marcados los puentes peatonales, las avenidas y lo que queda
+  a espaldas de todos (senderos, callejones, pasos bajos). En las esquinas va también
   con qué guiarse («la iglesia San Blas», «el mercado»): qué cuenta y cómo se dice
   está en `tools/landmarks.py`. `relieve` es una carpeta con los
   [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Quito
@@ -101,6 +112,13 @@ Las probabilidades de partida (2 % y 5 %) y los CV por modo son supuestos, no
 mediciones.
 
 De dónde sale cada dato y qué falta verificar: [docs/INVESTIGACION.md](docs/INVESTIGACION.md).
+
+## Lo que corrigen los pasajeros
+
+`live.correction` guarda si el bus para de verdad en un sitio y qué ruta falta, con un voto por
+teléfono y día. No cambia la red sola: `live.stop_votes` junta las paradas con 3 votos o más y
+quien cuida los datos las revisa con las reglas de [docs/FUENTES.md](docs/FUENTES.md). Se borran
+al año.
 
 ## Privacidad
 

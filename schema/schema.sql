@@ -104,6 +104,7 @@ CREATE FUNCTION live.purge() RETURNS void
     AS $$
   delete from live.report where expires_at < now() - interval '30 days';
   delete from live.ride where on_day < current_date - 120;
+  delete from live.correction where on_day < current_date - 365;
 $$;
 
 
@@ -125,6 +126,25 @@ CREATE FUNCTION live.reports_near(lat double precision, lng double precision, ra
   order by r.reported_at desc
   limit 300;
 $_$;
+
+
+--
+-- Name: submit_correction(text, bytea, text, text, text); Type: FUNCTION; Schema: live; Owner: -
+--
+
+CREATE FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text DEFAULT NULL::text, p_line text DEFAULT NULL::text, p_sign text DEFAULT NULL::text) RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended(encode(p_contributor, 'hex'), 0));
+  if (select count(*) from live.correction c where c.contributor = p_contributor) >= 40 then
+    raise exception 'too many corrections' using errcode = 'MU002';
+  end if;
+  insert into live.correction (kind, stop_id, line_id, sign, contributor)
+  values (p_kind, p_stop, p_line, regexp_replace(btrim(p_sign), '\s+', ' ', 'g'), p_contributor)
+  on conflict (contributor, stop_id, line_id, sign) do update set kind = excluded.kind;
+end $$;
 
 
 --
@@ -252,6 +272,7 @@ CREATE TABLE network.stop (
     modes text[] NOT NULL,
     "position" public.geography(Point,4326) NOT NULL,
     active boolean DEFAULT true NOT NULL,
+    approx boolean DEFAULT false NOT NULL,
     CONSTRAINT stop_name_check CHECK ((name <> ''::text))
 );
 
@@ -271,7 +292,7 @@ CREATE FUNCTION network.bundle() RETURNS jsonb
                      WHEN fare.confirmed THEN NULL::boolean
                      ELSE false
                  END)) ORDER BY fare.ord) AS jsonb_agg
-            FROM network.fare), 'stops', ( SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', stop.id, 'name', stop.name, 'parish', stop.parish, 'modes', to_jsonb(stop.modes), 'lat', public.st_y((stop."position")::public.geometry), 'lng', public.st_x((stop."position")::public.geometry))) ORDER BY stop.ord) AS jsonb_agg
+            FROM network.fare), 'stops', ( SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id', stop.id, 'name', stop.name, 'parish', stop.parish, 'modes', to_jsonb(stop.modes), 'lat', public.st_y((stop."position")::public.geometry), 'lng', public.st_x((stop."position")::public.geometry), 'approx', NULLIF(stop.approx, false))) ORDER BY stop.ord) AS jsonb_agg
             FROM network.stop
            WHERE stop.active), 'lines', ( SELECT jsonb_agg(((l.details || jsonb_strip_nulls(jsonb_build_object('id', l.id, 'mode', l.mode, 'oneWay', l.one_way, 'verified', l.verified, 'headwayMin', jsonb_build_object('peak', l.headway_peak_min, 'offPeak', l.headway_off_min), 'avgSpeedKmh', l.avg_speed_kmh, 'stopIds', ( SELECT jsonb_agg(line_stop.stop_id ORDER BY line_stop.seq) AS jsonb_agg
                     FROM network.line_stop
@@ -343,7 +364,7 @@ CREATE FUNCTION network.minute_of_day(at timestamp with time zone) RETURNS integ
 
 CREATE FUNCTION network.headway_min(l network.line, at timestamp with time zone) RETURNS numeric
     LANGUAGE sql IMMUTABLE
-    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) < (6)::numeric) AND (NOT network.is_holiday(((at AT TIME ZONE 'America/Guayaquil'::text))::date)) AND (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169)))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
+    RETURN CASE WHEN ((EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) = (7)::numeric) OR network.is_holiday(((at AT TIME ZONE 'America/Guayaquil'::text))::date)) THEN COALESCE((((l).details #>> '{weekendHeadwayMin,sunday}'::text[]))::numeric, (l).headway_off_min) WHEN (EXTRACT(isodow FROM (at AT TIME ZONE 'America/Guayaquil'::text)) = (6)::numeric) THEN COALESCE((((l).details #>> '{weekendHeadwayMin,saturday}'::text[]))::numeric, (l).headway_off_min) WHEN (((network.minute_of_day(at) >= 360) AND (network.minute_of_day(at) <= 539)) OR ((network.minute_of_day(at) >= 990) AND (network.minute_of_day(at) <= 1169))) THEN (l).headway_peak_min ELSE (l).headway_off_min END;
 
 
 --
@@ -366,14 +387,16 @@ begin
     set generated_on = excluded.generated_on, meta = excluded.meta, imported_at = now();
 
   update network.stop set active = false where active;
-  insert into network.stop (id, ord, name, parish, modes, position)
+  insert into network.stop (id, ord, name, parish, modes, position, approx)
   select s ->> 'id', ord, s ->> 'name', s ->> 'parish',
          array(select jsonb_array_elements_text(s -> 'modes')),
-         st_makepoint((s ->> 'lng')::float8, (s ->> 'lat')::float8)::geography
+         st_makepoint((s ->> 'lng')::float8, (s ->> 'lat')::float8)::geography,
+         coalesce((s ->> 'approx')::boolean, false)
   from jsonb_array_elements(bundle -> 'stops') with ordinality t(s, ord)
   on conflict (id) do update
     set ord = excluded.ord, name = excluded.name, parish = excluded.parish,
-        modes = excluded.modes, position = excluded.position, active = true;
+        modes = excluded.modes, position = excluded.position,
+        approx = excluded.approx, active = true;
 
   delete from network.line_stop;
   update network.line set active = false where active;
@@ -470,6 +493,29 @@ CREATE TABLE live.alert (
 
 
 --
+-- Name: correction; Type: TABLE; Schema: live; Owner: -
+--
+
+CREATE TABLE live.correction (
+    id uuid DEFAULT uuidv7() NOT NULL,
+    kind text NOT NULL,
+    stop_id text,
+    line_id text,
+    sign text,
+    on_day date DEFAULT ((now() AT TIME ZONE 'America/Guayaquil'::text))::date NOT NULL,
+    contributor bytea NOT NULL,
+    CONSTRAINT correction_check CHECK (
+CASE
+    WHEN (kind = 'falta_ruta'::text) THEN ((sign IS NOT NULL) AND (stop_id IS NULL) AND (line_id IS NULL))
+    ELSE ((sign IS NULL) AND (stop_id IS NOT NULL))
+END),
+    CONSTRAINT correction_contributor_check CHECK ((length(contributor) = 32)),
+    CONSTRAINT correction_kind_check CHECK ((kind = ANY (ARRAY['para'::text, 'no_para'::text, 'falta_ruta'::text]))),
+    CONSTRAINT correction_sign_check CHECK (((length(sign) >= 3) AND (length(sign) <= 80)))
+);
+
+
+--
 -- Name: ride; Type: TABLE; Schema: live; Owner: -
 --
 
@@ -543,6 +589,22 @@ CREATE TABLE live.report_kind (
 
 
 --
+-- Name: stop_votes; Type: VIEW; Schema: live; Owner: -
+--
+
+CREATE VIEW live.stop_votes AS
+ SELECT stop_id,
+    line_id,
+    (count(*) FILTER (WHERE (kind = 'para'::text)))::integer AS yes,
+    (count(*) FILTER (WHERE (kind = 'no_para'::text)))::integer AS no,
+    (count(DISTINCT on_day))::integer AS days
+   FROM live.correction
+  WHERE (stop_id IS NOT NULL)
+  GROUP BY stop_id, line_id
+ HAVING (count(*) >= 3);
+
+
+--
 -- Name: mode; Type: TABLE; Schema: network; Owner: -
 --
 
@@ -559,6 +621,22 @@ CREATE TABLE network.mode (
 
 ALTER TABLE ONLY live.alert
     ADD CONSTRAINT alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: correction correction_contributor_stop_id_line_id_sign_key; Type: CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_contributor_stop_id_line_id_sign_key UNIQUE NULLS NOT DISTINCT (contributor, stop_id, line_id, sign);
+
+
+--
+-- Name: correction correction_pkey; Type: CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_pkey PRIMARY KEY (id);
 
 
 --
@@ -641,6 +719,13 @@ CREATE INDEX alert_during_idx ON live.alert USING gist (during);
 
 
 --
+-- Name: correction_day_idx; Type: INDEX; Schema: live; Owner: -
+--
+
+CREATE INDEX correction_day_idx ON live.correction USING btree (on_day);
+
+
+--
 -- Name: report_contributor_idx; Type: INDEX; Schema: live; Owner: -
 --
 
@@ -687,6 +772,22 @@ CREATE INDEX line_stop_stop_idx ON network.line_stop USING btree (stop_id);
 --
 
 CREATE INDEX stop_position_idx ON network.stop USING gist ("position") WHERE active;
+
+
+--
+-- Name: correction correction_line_id_fkey; Type: FK CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_line_id_fkey FOREIGN KEY (line_id) REFERENCES network.line(id);
+
+
+--
+-- Name: correction correction_stop_id_fkey; Type: FK CONSTRAINT; Schema: live; Owner: -
+--
+
+ALTER TABLE ONLY live.correction
+    ADD CONSTRAINT correction_stop_id_fkey FOREIGN KEY (stop_id) REFERENCES network.stop(id);
 
 
 --
@@ -789,6 +890,14 @@ GRANT ALL ON FUNCTION live.purge() TO muevete_api;
 
 REVOKE ALL ON FUNCTION live.reports_near(lat double precision, lng double precision, radius_m integer, at timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION live.reports_near(lat double precision, lng double precision, radius_m integer, at timestamp with time zone) TO muevete_api;
+
+
+--
+-- Name: FUNCTION submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text); Type: ACL; Schema: live; Owner: -
+--
+
+REVOKE ALL ON FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text) FROM PUBLIC;
+GRANT ALL ON FUNCTION live.submit_correction(p_kind text, p_contributor bytea, p_stop text, p_line text, p_sign text) TO muevete_api;
 
 
 --

@@ -17,9 +17,9 @@ RELATIONS = {
     "eco_e3": (2025942, 12110437), "eco_e4": (12113855, 12113856),
     "corr_ccn": (2021069, 85969), "corr_suroccidental": (2907995, 1271364),
     "ali_q08_calderon": (6427507, 6427516), "ali_q025_carapungo": (6427446, 6427473),
-    "ali_q024_carcelen": (6427385, 6427423), "ali_q07_guamani": (6423398, 6423446),
+    "ali_q024_carcelen": (6427385, 6427423),
     "ali_q12_chillogallo": (6427437, 6427504), "ali_q22_cumbaya": (6425344, 6425597),
-    "ali_riococa_carcelen": (3595144, None), "ali_q17_giron": (86026, 3590637),
+    "ali_q17_giron": (86026, 3590637),
     "ali_carapungo_eloyalfaro": (3589574, None),
     "inter_vingala_giron": (6290054, 6289638), "inter_libvalle_giron_conocoto": (6306045, 6306014),
     "inter_libvalle_marin_cuarteles": (6280581, 6291852), "inter_tumbaco_morita": (6292413, 6292467),
@@ -78,8 +78,8 @@ RELATIONS = {
 # Feeders carry no company: riders name them after where they go.
 FEEDER_BADGES = {
     "ali_q08_calderon": "Calderón", "ali_q025_carapungo": "Carapungo", "ali_q024_carcelen": "Carcelén Bajo",
-    "ali_q07_guamani": "Guamaní", "ali_q12_chillogallo": "Chillogallo", "ali_q22_cumbaya": "Cumbayá",
-    "ali_riococa_carcelen": "Terminal Carcelén", "ali_q17_giron": "Girón del Sur",
+    "ali_q12_chillogallo": "Chillogallo", "ali_q22_cumbaya": "Cumbayá",
+    "ali_q17_giron": "Girón del Sur",
     "ali_carapungo_eloyalfaro": "Carapungo por Eloy Alfaro",
 }
 
@@ -99,6 +99,9 @@ HUBS = {
     "Río Coca": (EPMTPQ, "#E57373", "ali_terminal_rio_coca"),
     "Quitumbe": (EPMTPQ, "#E57373", "trole_terminal_terrestre_quitumbe"),
     "Capulí": (EPMTPQ, "#E57373", "eco_capuli"),
+    "Guamaní": (EPMTPQ, "#E57373", "eco_sur_guamani"),
+    "La Magdalena": (EPMTPQ, "#7CB342", "metro_la_magdalena"),
+    "Terminal Carcelén": (EPMTPQ, "#7CB342", "inter_terminal_carcelen"),
 }
 
 
@@ -128,37 +131,32 @@ NEW = [
     feeder("La Ofelia", "Mitad del Mundo", "SNR11", 6422872, 6422916),
     feeder("La Ofelia", "Calacalí", "SNR3", 6427565, 6427553),
     feeder("Seminario Mayor", "El Placer", "Q053", 6422607, 6422624),
-    feeder("El Labrador", "Rumiñahui", "Q03", 6435307, 6433757),
-    feeder("El Labrador", "Kennedy", "Q04", 6435311, 6435317),
-    feeder("El Labrador", "Comité del Pueblo", "Q05", 6435320, 6435323,
+    feeder("El Labrador", "Rumiñahui", "NO3", 6435307, 6433757),
+    feeder("El Labrador", "Kennedy", "NO4", 6435311, 6435317),
+    feeder("El Labrador", "Comité del Pueblo", "NO5", 6435320, 6435323,
            "Alimentador Comité desde El Labrador"),
-    feeder("El Labrador", "Laureles", "Q06", 6435329, 6423482),
-    feeder("El Labrador", "Cotocollao", "Q10", 6433746, 6433756),
-    feeder("Río Coca", "Monteserrín", "Q-17", 6427241, 6427271),
-    feeder("Río Coca", "La Luz", "Q-18", 6425647, 6425666),
-    feeder("Río Coca", "Agua Clara", "Q-19", 6425215, 6425238),
-    feeder("Río Coca", "Comité del Pueblo", "Q-20", 6425265, 6425321,
+    feeder("El Labrador", "Laureles", "NO6", 6435329, 6423482),
+    feeder("El Labrador", "Cotocollao", "NO10", 6433746, 6433756),
+    feeder("Río Coca", "Monteserrín", "RC17", 6427241, 6427271),
+    feeder("Río Coca", "La Luz", "RC18", 6425647, 6425666),
+    feeder("Río Coca", "Agua Clara", "RC19", 6425215, 6425238),
+    feeder("Río Coca", "Comité del Pueblo", "RC20", 6425265, 6425321,
            "Alimentador Comité desde Río Coca"),
-    feeder("Río Coca", "Zámbiza", "Q-23", 6427309, 6427362),
-    feeder("Río Coca", "Nayón", "Q-24", 6427277, 6427307),
-    feeder("Río Coca", "6 de Julio", "Q-25", 6425178, 6425211),
-    feeder("Río Coca", "Carapungo por Simón Bolívar", "CA-SB", 3589651, 3589652),
+    feeder("Río Coca", "Zámbiza", "RC23", 6427309, 6427362),
+    feeder("Río Coca", "Nayón", "RC24", 6427277, 6427307),
+    feeder("Río Coca", "6 de Julio", "RC25", 6425178, 6425211),
+    feeder("Río Coca", "Carapungo por Simón Bolívar", "RC28", 3589651, 3589652),
     # ------------------------------------------------ feeders, south
-    feeder("El Recreo", "Solanda", "Q11", 3586047, 3586048),
-    feeder("El Recreo", "Oriente Quiteño", "Q13", 6433745, 6433738),
-    feeder("El Recreo", "Lucha de los Pobres", "Q14", 6423343, 6423296),
-    feeder("El Recreo", "Ferroviaria", "Q15", 6423468, 6423460),
-    feeder("El Recreo", "Forestal", "FOR", 3586060, 3586240),
-    feeder("Morán Valverde", "Camal Metropolitano", "Q02", 6427388, 6427431),
-    feeder("Morán Valverde", "San Martín", "Q07", 6433353, 6433371),
-    feeder("Quitumbe", "Ciudadela del Ejército", "A4", 3583307, 3583308),
-    feeder("Quitumbe", "La Merced", "A5", 3585115, 3585116),
-    feeder("Quitumbe", "Cornejo", "A8", 3585113, 3585114),
-    feeder("Quitumbe", "Paquisha", "PAQ", 3586293, 3586294),
-    feeder("Quitumbe", "La Joya", "A01", 6422641, 6422521),
-    feeder("Quitumbe", "La Cocha", "A77", 6423258, 6422876),
-    feeder("Quitumbe", "Martha Bucaram", "A112", 6422786, 6422766),
-    feeder("Capulí", "Caupicho", "CAU", 3586308, 3586352),
+    feeder("El Recreo", "Solanda", "RE11", 3586047, 3586048),
+    feeder("El Recreo", "Oriente Quiteño", "RE13", 6433745, 6433738),
+    feeder("El Recreo", "Lucha de los Pobres", "RE14", 6423343, 6423296),
+    feeder("El Recreo", "Ferroviaria", "RE15", 6423468, 6423460),
+    feeder("Morán Valverde", "Martha Bucaram", "MV08", 3586767, 3586766),
+    feeder("Quitumbe", "Ciudadela del Ejército", "QT55", 3583307, 3583308),
+    feeder("Quitumbe", "La Merced", "QT59", 3585115, 3585116),
+    feeder("Quitumbe", "Cornejo", "QT61", 3585113, 3585114),
+    feeder("Quitumbe", "Los Cóndores", "QT60", 3584927, 3584926),
+    feeder("Capulí", "Caupicho", "CP56", 3586308, 3586352),
     # ------------------------------------------------ valleys and parishes
     valley("Puembo", "Puembo Aeropuerto", "Río Coca – Aeropuerto", "PUE-A", 6277651, 6286981, (15, 30), 28,
            "inter_puembo_aeropuerto"),
@@ -238,10 +236,32 @@ NEW = [
           6425312, 6425326),
     urban("Transplaneta", "Transplaneta Terranova", "La Marín – Venecia – Terranova – Ciudad Jardín", "078C",
           6425353, 6425499),
+    # On the city's list of 2021 and not among the routes it changed in October
+    # 2025. R9, R13, R14, R15 and R20 stay out: it shortened them, and nobody
+    # says where they turn round now.
+    urban("Central Norte", "Central Norte Mena del Hierro", "La Y – Mena del Hierro", "041", 6422820, 6422844),
+    urban("Pichincha", "Pichincha El Pintado", "La Dolorosa – El Pintado", "057", 6433362, 6433392),
+    urban("San Francisco de Chillogallo", "San Francisco La Merced", "La Merced – IESS", "R11", 6423292, 6422867),
+    urban("Serviagosto", "Serviagosto", "Buenaventura de Chillogallo – Plaza Artigas", "R18", 6427673, 6427694),
     # The other direction (6428353) is drawn on streets of another line.
     urban("Vencedores de Pichincha", "Vencedores Jesús del Gran Poder",
           "La Magdalena – Jesús del Gran Poder – Bellavista", "054A", 6428376, None),
 ]
+
+# Lines that left the dataset, and why. The operator lists every feeder it runs
+# (announced.FEEDER_TOOL): one it leaves out, or runs from another station, is
+# not there however well mapped it is.
+GONE = {
+    "ali_q07_guamani": "la operadora ya no la lista; la Ecovía E1 hace ese tramo",
+    "ali_riococa_carcelen": "la operadora la tiene desde El Labrador (NO2)",
+    "ali_moran_valverde_camal_metropolitano": "la operadora ya no la lista",
+    "ali_moran_valverde_san_martin": "la operadora la retiró de su lista",
+    "ali_el_recreo_forestal": "sale de La Magdalena (MG16)",
+    "ali_quitumbe_paquisha": "sale de Guamaní (GI66)",
+    "ali_quitumbe_la_joya": "sale de Guamaní (GI58)",
+    "ali_quitumbe_la_cocha": "sale de Capulí (CP57)",
+    "ali_quitumbe_martha_bucaram": "sale de Morán Valverde (MV08)",
+}
 
 # Lines whose first relation goes from the second name of their sign to the
 # first: the two swap places.
@@ -252,3 +272,27 @@ SWAPPED = {
 # Where a relation covers more than its line: (latitude, longitude) of the
 # station where the way there starts.
 STARTS_AT = {"trole_c6": (-0.25248, -78.521407)}
+
+# The ends of a route as people say them: the map shortens some, and a name that
+# two neighbourhoods share has to say which.
+SPOKEN = {
+    "Ejido": "El Ejido", "Camal": "El Camal", "Edén": "El Edén", "Trébol": "El Trébol", "Pintado": "El Pintado",
+    "Beaterio": "El Beaterio", "Panecillo": "El Panecillo", "Planada": "La Planada", "Magdalena": "La Magdalena",
+    "Ofelia": "La Ofelia", "Esperanza": "La Esperanza", "Colón": "La Colón", "Roldós": "La Roldós",
+    "2 Puentes": "Dos Puentes", "E. Olímpico": "Estadio Olímpico", "UCE": "Universidad Central",
+    "Terminal la Magdalena": "Terminal La Magdalena", "Ciudadela el Ejército": "Ciudadela del Ejército",
+}
+
+
+def spoken(line):
+    """The sign of [line] with its places as people call them.
+
+    >>> spoken({"id": "x", "sign": "Magdalena – 2 Puentes – Ofelia"})
+    'La Magdalena – Dos Puentes – La Ofelia'
+    >>> spoken({"id": "bus_san_juan_de_calderon_247", "sign": "San Juan – San Roque"})
+    'San Juan de Calderón – San Roque'
+    """
+    places = [SPOKEN.get(p, p) for p in line["sign"].split(" – ")]
+    if line["id"] == "bus_san_juan_de_calderon_247" and places[0] == "San Juan":
+        places[0] = "San Juan de Calderón"  # not the one above the old town
+    return " – ".join(places)

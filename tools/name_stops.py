@@ -6,6 +6,9 @@ script reads the street the bus runs on and the nearest cross street: "Av.
 Mariscal Sucre y Machala". Names that exist are kept, tidied: capitals,
 accents, "Y" -> "y", and the marks mappers add to tell directions apart.
 
+On a long road many corners would read the same. The ones we named then say what
+is next to them: "Antisana, cerca de Escuela San Juan", or the neighbourhood.
+
 Ids never change. Idempotent.
 
 Usage: python -I tools/name_stops.py <streets.json> [--write]
@@ -26,8 +29,16 @@ CALLED = {
     "bus_parada_cci": "CCI", "bus_q10_cotocollao": "Cotocollao", "bus_r3_setramas": "Setramas",
     "inter_oyacoto_sector_1_integrado_trole_termina": "Oyacoto Sector 1", "inter_2km_ofelia": "La Ofelia",
     "bus_issac_barrero": "Isaac Barrera", "inter_lizardo_berrera": "Lizardo Becerra", "bus_amuru_nan_trole": "Amaru Ñan",
+    "trole_terminal_terrestre_quitumbe": "Quitumbe", "trole_ecovia_el_recreo": "El Recreo",
+    "eco_sur_el_recreo": "El Recreo", "eco_sur_guamani": "Guamaní", "eco_de_las_universidades": "Las Universidades",
     "inter_neptal_y_godoy": "Neptaly Godoy", "inter_colegio_san_vicente_paul": "Colegio San Vicente de Paúl",
 }
+
+AREAS = {"Barrio", "Sector", "Urbanización"}
+# What is still there in ten years, and big enough to see from a bus.
+SIGHTS = {"Balneario", "Bomberos", "Cancha", "Casa comunal", "Cementerio", "Centro comercial",
+          "Colegio", "Coliseo", "Estadio", "Gasolinera", "Hacienda", "Hospital", "Iglesia", "Instituto", "Mercado", "Mirador",
+          "Monumento", "Museo", "Parque", "Plaza", "Policía", "Recinto militar", "Terminal", "Universidad"}
 
 NAMELESS = re.compile(
     r"^(parada s/n.*|la joya - cutuglagua - .*|parada|no hay parada|na|bus|bus r?\d+|r?\d+|e8g|sn\d*|sin nombre( \d+)?|parada final|final|terminal|parada \d+|parada buses|parada de bus|parada sin nombre|parque de xxx"
@@ -80,6 +91,13 @@ class Corners:
             if t["highway"] in st.DRIVABLE:
                 for a, b in zip(w["nodes"], w["nodes"][1:]):
                     self.named.add(self.pos[a], self.pos[b], w)
+        self.places = []  # (position, name, whether it is an area)
+        for file in ("known_uio.json", "sites_uio.json"):
+            known = json.loads((st.DATA.parent / file).read_text(encoding="utf-8"))
+            for name, kind, lat, lng, *_ in known["places"]:
+                kind = known["kinds"][kind][0]
+                if kind in AREAS | SIGHTS:
+                    self.places.append((st.xy((lat / 1e5, lng / 1e5)), name, kind in AREAS))
         self.routes = {}
         for line in data["lines"]:
             if line.get("shapeInferred"):
@@ -127,12 +145,45 @@ class Corners:
         a, b = st.street(main), st.street(cross[1])
         return st.title(f"{a} {'e' if re.match(r'^(i|hi)[^aeo]', b, re.I) else 'y'} {b}")
 
+    def beside(self, stop):
+        """The same corner told by what is next to it, best first."""
+        here = st.xy((stop["lat"], stop["lng"]))
+        street = re.split(r" [ye] |, ", stop["name"])[0]
+        near = sorted((st.dist(here, at) * (1 if area else 1.5), name, area) for at, name, area in self.places
+                      if st.dist(here, at) < 500 and len(name) < 34)
+        for _, name, area in near:
+            if st.key(name) != st.key(street):
+                yield f"{street}, {name}" if area else f"{street}, cerca de {name}"
+        for d, *_, w in self.named.near(here, 500):
+            if not st.is_code(w["tags"]["name"]) and st.key(w["tags"]["name"]) != st.key(street):
+                yield f"{street}, cerca de {st.street(w['tags']['name'])}"
+
     def village(self, stop, ref):
         """Where the streets have no name: the closest one that has."""
         parish = re.sub(r" \(.*", "", stop.get("parish") or "")
         far = (h[-1]["tags"]["name"] for h in self.named.near(ref, 700))
         far = next((n for n in far if not st.is_code(n)), None)
         return f"{parish}, cerca de {st.street(far)}" if far else parish
+
+
+def tell_apart(corners, stops):
+    """Two corners 150 m apart or more do not share a name if we gave it."""
+    taken = {}
+    for s in stops:
+        taken.setdefault(s["name"], []).append(st.xy((s["lat"], s["lng"])))
+    told = 0
+    for s in stops:
+        here = st.xy((s["lat"], s["lng"]))
+        free = lambda name: all(st.dist(here, o) < 150 for o in taken.get(name, ()))
+        if free(s["name"]) or not s.get("approx") and corners.name(s) != s["name"]:
+            continue
+        new = next(filter(free, corners.beside(s)), None)
+        if new:
+            taken[s["name"]].remove(here)
+            taken.setdefault(new, []).append(here)
+            s["name"] = new
+            told += 1
+    return told
 
 
 def main(path, write):
@@ -152,7 +203,8 @@ def main(path, write):
         if new != old:
             print(f"{s['id']:34} {old:45} {new}")
         s["name"] = new
-    print(f"\n{named} con esquina, {tidied} corregidas")
+    told = tell_apart(corners, data["stops"])
+    print(f"\n{named} con esquina, {tidied} corregidas, {told} repetidas con una seña")
     if write:
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         st.DATA.write_text(text, encoding="utf-8", newline="\n")
