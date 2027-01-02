@@ -272,3 +272,27 @@ SWAPPED = {
 # Where a relation covers more than its line: (latitude, longitude) of the
 # station where the way there starts.
 STARTS_AT = {"trole_c6": (-0.25248, -78.521407)}
+
+# The ends of a route as people say them: the map shortens some, and a name that
+# two neighbourhoods share has to say which.
+SPOKEN = {
+    "Ejido": "El Ejido", "Camal": "El Camal", "Edén": "El Edén", "Trébol": "El Trébol", "Pintado": "El Pintado",
+    "Beaterio": "El Beaterio", "Panecillo": "El Panecillo", "Planada": "La Planada", "Magdalena": "La Magdalena",
+    "Ofelia": "La Ofelia", "Esperanza": "La Esperanza", "Colón": "La Colón", "Roldós": "La Roldós",
+    "2 Puentes": "Dos Puentes", "E. Olímpico": "Estadio Olímpico", "UCE": "Universidad Central",
+    "Terminal la Magdalena": "Terminal La Magdalena", "Ciudadela el Ejército": "Ciudadela del Ejército",
+}
+
+
+def spoken(line):
+    """The sign of [line] with its places as people call them.
+
+    >>> spoken({"id": "x", "sign": "Magdalena – 2 Puentes – Ofelia"})
+    'La Magdalena – Dos Puentes – La Ofelia'
+    >>> spoken({"id": "bus_san_juan_de_calderon_247", "sign": "San Juan – San Roque"})
+    'San Juan de Calderón – San Roque'
+    """
+    places = [SPOKEN.get(p, p) for p in line["sign"].split(" – ")]
+    if line["id"] == "bus_san_juan_de_calderon_247" and places[0] == "San Juan":
+        places[0] = "San Juan de Calderón"  # not the one above the old town
+    return " – ".join(places)
